@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 8: Insurance Risk | Financial Risk Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary-medium: #16213e;
+            --accent-cyan: #00d4ff;
+            --accent-blue: #4facfe;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .solvency-gauge {
+            width: 250px;
+            height: 250px;
+            position: relative;
+        }
+        
+        .gauge-ring {
+            fill: none;
+            stroke-width: 25;
+            stroke-linecap: round;
+        }
+        
+        .gauge-bg {
+            stroke: rgba(255,255,255,0.1);
+        }
+        
+        .gauge-fill {
+            stroke: var(--accent-cyan);
+            stroke-dasharray: 565;
+            stroke-dashoffset: 565;
+            transition: stroke-dashoffset 1s ease, stroke 0.5s ease;
+        }
+        
+        .risk-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.2);
+            outline: none;
+        }
+        
+        .risk-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            cursor: pointer;
+        }
+        
+        .compliance-item {
+            transition: all 0.3s;
+        }
+        
+        .compliance-item.pass {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .compliance-item.fail {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+        
+        .underwriting-step {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .underwriting-step:hover {
+            transform: scale(1.02);
+        }
+        
+        .underwriting-step.active {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        pre code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+        
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background: var(--glass-bg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                </div>
+                <span class="font-bold">Back to Dashboard</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="../chapter7-insurance-principles/index.html" class="nav-link">Previous</a>
+                <span class="text-cyan-400">Chapter 8 of 8</span>
+                <a href="../certifications/index.html" class="nav-link flex items-center gap-2">
+                    Certifications
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block px-4 py-2 bg-orange-500/20 rounded-full text-orange-400 text-sm mb-6">
+                Module 8
+            </div>
+            <h1 class="text-5xl font-bold mb-6">
+                <span class="gradient-text">Insurance Risk Management</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Master underwriting, solvency margins, and IRDAI regulations that govern the Indian insurance industry.
+            </p>
+        </div>
+    </section>
+
+    <!-- Solvency Margin Calculator -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">Solvency Margin Calculator</h2>
+                <p class="text-gray-400 mb-8 text-center">IRDAI requires insurers to maintain a minimum solvency ratio of 150%. Calculate your company's solvency position.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Inputs -->
+                    <div class="space-y-6">
+                        <div class="bg-black/30 rounded-xl p-4">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-bold text-cyan-400">Available Solvency Margin (ASM)</span>
+                                <span id="asmValue">Rs 500 Cr</span>
+                            </div>
+                            <input type="range" min="100" max="1000" value="500" class="risk-slider" id="asmSlider" oninput="updateSolvency()">
+                            <p class="text-xs text-gray-500 mt-2">Net assets available to meet obligations (Capital + Reserves - Intangibles)</p>
+                        </div>
+                        
+                        <div class="bg-black/30 rounded-xl p-4">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-bold text-pink-400">Required Solvency Margin (RSM)</span>
+                                <span id="rsmValue">Rs 300 Cr</span>
+                            </div>
+                            <input type="range" min="100" max="800" value="300" class="risk-slider" id="rsmSlider" oninput="updateSolvency()">
+                            <p class="text-xs text-gray-500 mt-2">Minimum capital based on premium income and claims reserves</p>
+                        </div>
+                        
+                        <div class="bg-black/30 rounded-xl p-4">
+                            <h4 class="font-bold mb-3">RSM Components</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">20% of Net Premium</span>
+                                    <span id="premiumComponent">Rs 100 Cr</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">30% of Net Claims</span>
+                                    <span id="claimsComponent">Rs 150 Cr</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Mathematical Reserves</span>
+                                    <span id="reservesComponent">Rs 50 Cr</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Gauge Display -->
+                    <div class="flex flex-col items-center justify-center">
+                        <svg class="solvency-gauge" viewBox="0 0 200 200">
+                            <circle class="gauge-ring gauge-bg" cx="100" cy="100" r="90"/>
+                            <circle class="gauge-ring gauge-fill" id="solvencyGauge" cx="100" cy="100" r="90" 
+                                    transform="rotate(-90 100 100)"/>
+                            <text x="100" y="90" text-anchor="middle" fill="white" font-size="36" font-weight="bold" id="solvencyRatio">167%</text>
+                            <text x="100" y="115" text-anchor="middle" fill="#9ca3af" font-size="14">Solvency Ratio</text>
+                            <text x="100" y="135" text-anchor="middle" fill="#10b981" font-size="12" id="solvencyStatus">COMPLIANT</text>
+                        </svg>
+                        
+                        <div class="mt-6 w-full bg-black/30 rounded-xl p-4">
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div>
+                                    <p class="text-xs text-gray-400">Minimum Required</p>
+                                    <p class="text-lg font-bold text-yellow-400">150%</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400">Your Ratio</p>
+                                    <p class="text-lg font-bold text-cyan-400" id="yourRatio">167%</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-gray-400">Buffer</p>
+                                    <p class="text-lg font-bold" id="buffer">+17%</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 p-4 rounded-xl w-full" id="solvencyAdvice">
+                            <p class="text-sm text-center text-green-400">Your solvency ratio exceeds the IRDAI minimum. The company is well-capitalized.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Underwriting Process -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">The Underwriting Process</h2>
+                <p class="text-gray-400 mb-8 text-center">Click each step to understand how insurers assess and price risk.</p>
+                
+                <div class="grid md:grid-cols-5 gap-4 mb-8">
+                    <div class="underwriting-step glass-card p-4 text-center border-2 border-transparent" onclick="showUnderwritingStep(1)">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center mx-auto mb-3">
+                            <span class="text-xl font-bold">1</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-blue-400">Application</h4>
+                        <p class="text-xs text-gray-400 mt-1">Proposal form received</p>
+                    </div>
+                    
+                    <div class="underwriting-step glass-card p-4 text-center border-2 border-transparent" onclick="showUnderwritingStep(2)">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center mx-auto mb-3">
+                            <span class="text-xl font-bold">2</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-green-400">Risk Assessment</h4>
+                        <p class="text-xs text-gray-400 mt-1">Evaluate risk factors</p>
+                    </div>
+                    
+                    <div class="underwriting-step glass-card p-4 text-center border-2 border-transparent" onclick="showUnderwritingStep(3)">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-center mx-auto mb-3">
+                            <span class="text-xl font-bold">3</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-yellow-400">Classification</h4>
+                        <p class="text-xs text-gray-400 mt-1">Standard/Substandard</p>
+                    </div>
+                    
+                    <div class="underwriting-step glass-card p-4 text-center border-2 border-transparent" onclick="showUnderwritingStep(4)">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center mx-auto mb-3">
+                            <span class="text-xl font-bold">4</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-purple-400">Pricing</h4>
+                        <p class="text-xs text-gray-400 mt-1">Calculate premium</p>
+                    </div>
+                    
+                    <div class="underwriting-step glass-card p-4 text-center border-2 border-transparent" onclick="showUnderwritingStep(5)">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-red-500 to-rose-500 flex items-center justify-center mx-auto mb-3">
+                            <span class="text-xl font-bold">5</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-red-400">Decision</h4>
+                        <p class="text-xs text-gray-400 mt-1">Accept/Modify/Decline</p>
+                    </div>
+                </div>
+                
+                <div id="underwritingDetails" class="bg-black/30 rounded-xl p-6 hidden">
+                    <div id="underwritingContent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IRDAI Compliance Checker -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">IRDAI Compliance Checker</h2>
+                <p class="text-gray-400 mb-8 text-center">Check if an insurance company meets key IRDAI regulatory requirements.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Compliance Items -->
+                    <div class="space-y-4">
+                        <div class="compliance-item glass-card p-4 border-2 border-transparent" id="comp1">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" id="check1" class="w-5 h-5" onchange="updateCompliance()">
+                                    <div>
+                                        <h4 class="font-bold">Solvency Ratio ≥ 150%</h4>
+                                        <p class="text-xs text-gray-400">Minimum capital adequacy requirement</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm" id="status1">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="compliance-item glass-card p-4 border-2 border-transparent" id="comp2">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" id="check2" class="w-5 h-5" onchange="updateCompliance()">
+                                    <div>
+                                        <h4 class="font-bold">Paid-up Capital ≥ Rs 100 Cr</h4>
+                                        <p class="text-xs text-gray-400">Minimum capital for life/general insurance</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm" id="status2">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="compliance-item glass-card p-4 border-2 border-transparent" id="comp3">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" id="check3" class="w-5 h-5" onchange="updateCompliance()">
+                                    <div>
+                                        <h4 class="font-bold">Investment Norms Compliance</h4>
+                                        <p class="text-xs text-gray-400">Approved investments as per IRDAI guidelines</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm" id="status3">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="compliance-item glass-card p-4 border-2 border-transparent" id="comp4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" id="check4" class="w-5 h-5" onchange="updateCompliance()">
+                                    <div>
+                                        <h4 class="font-bold">Reinsurance Arrangements</h4>
+                                        <p class="text-xs text-gray-400">Adequate reinsurance coverage in place</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm" id="status4">-</span>
+                            </div>
+                        </div>
+                        
+                        <div class="compliance-item glass-card p-4 border-2 border-transparent" id="comp5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" id="check5" class="w-5 h-5" onchange="updateCompliance()">
+                                    <div>
+                                        <h4 class="font-bold">Grievance Redressal Mechanism</h4>
+                                        <p class="text-xs text-gray-400">IGMS registration and complaint handling</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm" id="status5">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Compliance Score -->
+                    <div class="flex flex-col items-center justify-center">
+                        <div class="text-center mb-6">
+                            <div class="text-8xl font-bold gradient-text" id="complianceScore">0%</div>
+                            <p class="text-gray-400 mt-2">Compliance Score</p>
+                        </div>
+                        
+                        <div class="w-full bg-black/30 rounded-xl p-6">
+                            <h4 class="font-bold mb-4 text-center" id="complianceStatus">Check items to calculate compliance</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-400">Items Compliant:</span>
+                                    <span id="itemsCompliant">0 / 5</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-400">Risk Level:</span>
+                                    <span id="riskLevel" class="text-gray-400">Not Assessed</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 p-4 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-xl border border-cyan-500/30 w-full">
+                            <h4 class="font-bold text-sm mb-2">Key IRDAI Regulations:</h4>
+                            <ul class="text-xs text-gray-400 space-y-1">
+                                <li>• Insurance Act, 1938 (as amended)</li>
+                                <li>• IRDAI Act, 1999</li>
+                                <li>• Insurance Rules, 1939</li>
+                                <li>• Various IRDAI Regulations & Circulars</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Types of Insurance Risks -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">Types of Insurance Risks</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-blue-500">
+                        <h4 class="font-bold text-blue-400 mb-2">Underwriting Risk</h4>
+                        <p class="text-xs text-gray-400">Risk of inadequate premium pricing leading to losses. Mitigated by proper risk assessment and actuarial analysis.</p>
+                    </div>
+                    
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-green-500">
+                        <h4 class="font-bold text-green-400 mb-2">Reserving Risk</h4>
+                        <p class="text-xs text-gray-400">Risk that reserves are insufficient to pay future claims. Requires accurate estimation of IBNR claims.</p>
+                    </div>
+                    
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-yellow-500">
+                        <h4 class="font-bold text-yellow-400 mb-2">Investment Risk</h4>
+                        <p class="text-xs text-gray-400">Risk of losses on invested premiums. Asset-liability matching is crucial.</p>
+                    </div>
+                    
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-red-500">
+                        <h4 class="font-bold text-red-400 mb-2">Catastrophe Risk</h4>
+                        <p class="text-xs text-gray-400">Risk of large-scale events (earthquakes, floods) causing massive claims. Managed through reinsurance.</p>
+                    </div>
+                    
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-purple-500">
+                        <h4 class="font-bold text-purple-400 mb-2">Reinsurance Risk</h4>
+                        <p class="text-xs text-gray-400">Risk that reinsurer fails to pay. Counterparty credit risk assessment is essential.</p>
+                    </div>
+                    
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-pink-500">
+                        <h4 class="font-bold text-pink-400 mb-2">Operational Risk</h4>
+                        <p class="text-xs text-gray-400">Risk from internal processes, people, systems failures. Similar to banking operational risk.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Python Code Section -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Python: Insurance Risk Analysis</h2>
+                <p class="text-gray-400 mb-6">Complete implementation for solvency calculation and underwriting risk assessment.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">Solvency Margin Calculator</h3>
+                        <div class="bg-black/50 rounded-lg p-4 overflow-x-auto">
+                            <pre class="text-sm text-green-400"><code>class SolvencyCalculator:
+    """
+    Calculate solvency margin as per IRDAI norms
+    Minimum required: 150% (1.5x)
+    """
+    
+    MINIMUM_SOLVENCY_RATIO = 1.50  # 150%
+    
+    def __init__(self, company_type='life'):
+        self.company_type = company_type
+    
+    def calculate_rsm_life(self, math_reserves, sum_at_risk):
+        """
+        Required Solvency Margin for Life Insurance
+        RSM = Higher of:
+        - 5% of Mathematical Reserves
+        - 0.3% of Sum at Risk
+        """
+        rsm_reserves = math_reserves * 0.05
+        rsm_sum_at_risk = sum_at_risk * 0.003
+        
+        return max(rsm_reserves, rsm_sum_at_risk)
+    
+    def calculate_rsm_general(self, net_premium, net_claims):
+        """
+        Required Solvency Margin for General Insurance
+        RSM = Higher of:
+        - 20% of Net Premium Income
+        - 30% of Net Incurred Claims
+        """
+        rsm_premium = net_premium * 0.20
+        rsm_claims = net_claims * 0.30
+        
+        return max(rsm_premium, rsm_claims)
+    
+    def calculate_asm(self, share_capital, reserves, 
+                      retained_earnings, intangibles=0):
+        """
+        Available Solvency Margin
+        ASM = Net Assets available to meet obligations
+        """
+        asm = share_capital + reserves + retained_earnings - intangibles
+        return asm
+    
+    def calculate_solvency_ratio(self, asm, rsm):
+        """
+        Solvency Ratio = ASM / RSM
+        Must be >= 150%
+        """
+        if rsm <= 0:
+            return float('inf')
+        
+        ratio = asm / rsm
+        
+        return {
+            'asm': asm,
+            'rsm': rsm,
+            'solvency_ratio': round(ratio * 100, 2),
+            'compliant': ratio >= self.MINIMUM_SOLVENCY_RATIO,
+            'buffer': round((ratio - self.MINIMUM_SOLVENCY_RATIO) * 100, 2),
+            'status': self._get_status(ratio)
+        }
+    
+    def _get_status(self, ratio):
+        if ratio >= 2.0:
+            return 'Excellent - Well Capitalized'
+        elif ratio >= 1.5:
+            return 'Compliant - Adequate Capital'
+        elif ratio >= 1.25:
+            return 'Warning - Capital Stress'
+        else:
+            return 'Critical - Regulatory Action Required'
+
+# Example: Life Insurance Company
+calculator = SolvencyCalculator('life')
+
+# Calculate RSM
+math_reserves = 5000  # Rs 5000 Cr
+sum_at_risk = 100000  # Rs 1 Lakh Cr
+rsm = calculator.calculate_rsm_life(math_reserves, sum_at_risk)
+
+# Calculate ASM
+asm = calculator.calculate_asm(
+    share_capital=200,
+    reserves=300,
+    retained_earnings=150,
+    intangibles=50
+)
+
+# Calculate Solvency Ratio
+result = calculator.calculate_solvency_ratio(asm, rsm)
+
+print("=== Solvency Analysis ===")
+print(f"Available Solvency Margin: Rs {result['asm']} Cr")
+print(f"Required Solvency Margin: Rs {result['rsm']} Cr")
+print(f"Solvency Ratio: {result['solvency_ratio']}%")
+print(f"Status: {result['status']}")
+print(f"Buffer over minimum: {result['buffer']}%")</code></pre>
+                        </div>
+                        <button onclick="copyCode(this)" class="mt-4 px-4 py-2 text-sm bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all">
+                            Copy Code
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">Underwriting Risk Assessment</h3>
+                        <div class="bg-black/50 rounded-lg p-4 overflow-x-auto">
+                            <pre class="text-sm text-green-400"><code>class UnderwritingRiskAssessor:
+    """
+    Assess underwriting risk for insurance proposals
+    """
+    
+    def __init__(self):
+        self.risk_factors = {}
+    
+    def assess_life_risk(self, age, health_score, occupation_class,
+                         sum_assured, smoker=False):
+        """
+        Assess life insurance underwriting risk
+        Returns risk class and premium loading
+        """
+        base_risk = 1.0
+        
+        # Age factor (higher risk for older ages)
+        if age < 30:
+            age_factor = 0.8
+        elif age < 45:
+            age_factor = 1.0
+        elif age < 55:
+            age_factor = 1.3
+        else:
+            age_factor = 1.8
+        
+        # Health score (1-10, 10 being excellent)
+        health_factor = 2.0 - (health_score / 10)
+        
+        # Occupation class (1-4, 1 being safest)
+        occupation_factor = 0.8 + (occupation_class * 0.2)
+        
+        # Smoker loading
+        smoker_factor = 1.5 if smoker else 1.0
+        
+        # Sum assured factor (higher SA = more scrutiny)
+        sa_factor = 1.0 if sum_assured < 10000000 else 1.2
+        
+        # Calculate total risk score
+        risk_score = (base_risk * age_factor * health_factor * 
+                     occupation_factor * smoker_factor * sa_factor)
+        
+        # Determine risk class
+        if risk_score < 1.0:
+            risk_class = 'Preferred'
+            decision = 'Accept at standard rates'
+        elif risk_score < 1.5:
+            risk_class = 'Standard'
+            decision = 'Accept at standard rates'
+        elif risk_score < 2.5:
+            risk_class = 'Substandard'
+            decision = 'Accept with loading'
+        else:
+            risk_class = 'Decline'
+            decision = 'Decline or postpone'
+        
+        return {
+            'risk_score': round(risk_score, 2),
+            'risk_class': risk_class,
+            'decision': decision,
+            'premium_loading': f'{max(0, (risk_score - 1) * 100):.0f}%',
+            'factors': {
+                'age': age_factor,
+                'health': health_factor,
+                'occupation': occupation_factor,
+                'smoker': smoker_factor
+            }
+        }
+    
+    def calculate_loss_ratio(self, claims_incurred, premium_earned):
+        """
+        Loss Ratio = Claims / Premium
+        Target: < 70% for profitability
+        """
+        if premium_earned <= 0:
+            return float('inf')
+        
+        loss_ratio = (claims_incurred / premium_earned) * 100
+        
+        return {
+            'loss_ratio': round(loss_ratio, 2),
+            'status': 'Profitable' if loss_ratio < 70 else 'Unprofitable',
+            'combined_ratio_estimate': round(loss_ratio + 30, 2)  # Adding expense ratio
+        }
+    
+    def calculate_combined_ratio(self, loss_ratio, expense_ratio):
+        """
+        Combined Ratio = Loss Ratio + Expense Ratio
+        < 100% = Underwriting Profit
+        > 100% = Underwriting Loss
+        """
+        combined = loss_ratio + expense_ratio
+        
+        return {
+            'loss_ratio': loss_ratio,
+            'expense_ratio': expense_ratio,
+            'combined_ratio': combined,
+            'underwriting_result': 'Profit' if combined < 100 else 'Loss',
+            'margin': round(100 - combined, 2)
+        }
+
+# Example usage
+assessor = UnderwritingRiskAssessor()
+
+# Assess a life insurance proposal
+proposal = assessor.assess_life_risk(
+    age=45,
+    health_score=7,
+    occupation_class=2,
+    sum_assured=5000000,
+    smoker=False
+)
+
+print("=== Underwriting Assessment ===")
+print(f"Risk Score: {proposal['risk_score']}")
+print(f"Risk Class: {proposal['risk_class']}")
+print(f"Decision: {proposal['decision']}")
+print(f"Premium Loading: {proposal['premium_loading']}")
+
+# Calculate loss ratio
+loss = assessor.calculate_loss_ratio(
+    claims_incurred=650,
+    premium_earned=1000
+)
+print(f"\n=== Loss Ratio Analysis ===")
+print(f"Loss Ratio: {loss['loss_ratio']}%")
+print(f"Status: {loss['status']}")
+
+# Combined ratio
+combined = assessor.calculate_combined_ratio(65, 28)
+print(f"\n=== Combined Ratio ===")
+print(f"Combined Ratio: {combined['combined_ratio']}%")
+print(f"Underwriting: {combined['underwriting_result']}")</code></pre>
+                        </div>
+                        <button onclick="copyCode(this)" class="mt-4 px-4 py-2 text-sm bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all">
+                            Copy Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary & Navigation -->
+    <section class="py-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Chapter Summary</h2>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">1</div>
+                        <p class="text-gray-300"><strong class="text-white">Solvency Margin</strong> is the excess of assets over liabilities. IRDAI requires minimum 150% ratio.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">2</div>
+                        <p class="text-gray-300"><strong class="text-white">Underwriting</strong> is the process of assessing risk and determining appropriate premium pricing.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">3</div>
+                        <p class="text-gray-300"><strong class="text-white">Loss Ratio</strong> (Claims/Premium) should be below 70% for profitability. Combined ratio below 100% indicates underwriting profit.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">4</div>
+                        <p class="text-gray-300"><strong class="text-white">IRDAI</strong> regulates the Indian insurance industry with requirements for capital, investments, and consumer protection.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-xl p-6 border border-green-500/30 mb-8">
+                    <h3 class="font-bold text-green-400 text-xl mb-2">Congratulations!</h3>
+                    <p class="text-gray-300">You have completed all 8 modules of the Financial Risk Masterclass. You now have a solid foundation in banking and insurance risk management.</p>
+                </div>
+                
+                <div class="flex justify-between items-center pt-6 border-t border-white/10">
+                    <a href="../chapter7-insurance-principles/index.html" class="px-6 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition-all">
+                        Previous: Insurance Principles
+                    </a>
+                    <a href="../certifications/index.html" class="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        View Certifications
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-white/10">
+        <div class="max-w-6xl mx-auto text-center text-gray-500">
+            <p>Financial Risk Masterclass | Based on Paper 20B</p>
+        </div>
+    </footer>
+
+    <script>
+        // Solvency Calculator
+        function updateSolvency() {
+            const asm = parseInt(document.getElementById('asmSlider').value);
+            const rsm = parseInt(document.getElementById('rsmSlider').value);
+            
+            document.getElementById('asmValue').textContent = `Rs ${asm} Cr`;
+            document.getElementById('rsmValue').textContent = `Rs ${rsm} Cr`;
+            
+            // Update RSM components (simplified)
+            document.getElementById('premiumComponent').textContent = `Rs ${Math.round(rsm * 0.33)} Cr`;
+            document.getElementById('claimsComponent').textContent = `Rs ${Math.round(rsm * 0.5)} Cr`;
+            document.getElementById('reservesComponent').textContent = `Rs ${Math.round(rsm * 0.17)} Cr`;
+            
+            const ratio = (asm / rsm) * 100;
+            const buffer = ratio - 150;
+            
+            document.getElementById('solvencyRatio').textContent = `${Math.round(ratio)}%`;
+            document.getElementById('yourRatio').textContent = `${Math.round(ratio)}%`;
+            document.getElementById('buffer').textContent = `${buffer >= 0 ? '+' : ''}${Math.round(buffer)}%`;
+            document.getElementById('buffer').className = `text-lg font-bold ${buffer >= 0 ? 'text-green-400' : 'text-red-400'}`;
+            
+            // Update gauge (565 is full circle circumference)
+            const maxRatio = 250; // Cap at 250%
+            const offset = 565 - (Math.min(ratio, maxRatio) / maxRatio) * 565;
+            const gauge = document.getElementById('solvencyGauge');
+            gauge.style.strokeDashoffset = offset;
+            
+            // Update status
+            const status = document.getElementById('solvencyStatus');
+            const advice = document.getElementById('solvencyAdvice');
+            
+            if (ratio >= 150) {
+                status.textContent = 'COMPLIANT';
+                status.setAttribute('fill', '#10b981');
+                gauge.style.stroke = '#10b981';
+                advice.innerHTML = '<p class="text-sm text-center text-green-400">Your solvency ratio exceeds the IRDAI minimum. The company is well-capitalized.</p>';
+            } else if (ratio >= 125) {
+                status.textContent = 'WARNING';
+                status.setAttribute('fill', '#f59e0b');
+                gauge.style.stroke = '#f59e0b';
+                advice.innerHTML = '<p class="text-sm text-center text-yellow-400">Solvency ratio below 150%. Immediate action required to raise capital or reduce liabilities.</p>';
+            } else {
+                status.textContent = 'CRITICAL';
+                status.setAttribute('fill', '#ef4444');
+                gauge.style.stroke = '#ef4444';
+                advice.innerHTML = '<p class="text-sm text-center text-red-400">Critical solvency position. IRDAI may impose restrictions on new business.</p>';
+            }
+        }
+        
+        // Underwriting Steps
+        const underwritingSteps = {
+            1: {
+                title: 'Step 1: Application Receipt',
+                color: 'text-blue-400',
+                content: `
+                    <p class="text-gray-300 mb-4">The underwriting process begins when a proposal form is received from the applicant.</p>
+                    <h4 class="font-bold mb-2">Key Information Collected:</h4>
+                    <ul class="space-y-1 text-sm text-gray-400">
+                        <li>• Personal details (age, gender, occupation)</li>
+                        <li>• Health history and current conditions</li>
+                        <li>• Family medical history</li>
+                        <li>• Lifestyle factors (smoking, alcohol, hobbies)</li>
+                        <li>• Financial information (income, existing insurance)</li>
+                    </ul>
+                `
+            },
+            2: {
+                title: 'Step 2: Risk Assessment',
+                color: 'text-green-400',
+                content: `
+                    <p class="text-gray-300 mb-4">The underwriter evaluates all risk factors to determine the likelihood of a claim.</p>
+                    <h4 class="font-bold mb-2">Assessment Methods:</h4>
+                    <ul class="space-y-1 text-sm text-gray-400">
+                        <li>• Medical examination (for high sum assured)</li>
+                        <li>• Blood tests and ECG</li>
+                        <li>• Verification of income documents</li>
+                        <li>• Background checks</li>
+                        <li>• Actuarial mortality/morbidity tables</li>
+                    </ul>
+                `
+            },
+            3: {
+                title: 'Step 3: Risk Classification',
+                color: 'text-yellow-400',
+                content: `
+                    <p class="text-gray-300 mb-4">Based on assessment, the applicant is classified into a risk category.</p>
+                    <h4 class="font-bold mb-2">Risk Classes:</h4>
+                    <ul class="space-y-1 text-sm text-gray-400">
+                        <li>• <strong class="text-green-400">Preferred:</strong> Better than average risk - may get discount</li>
+                        <li>• <strong class="text-cyan-400">Standard:</strong> Average risk - standard premium</li>
+                        <li>• <strong class="text-yellow-400">Substandard:</strong> Higher risk - premium loading applied</li>
+                        <li>• <strong class="text-red-400">Uninsurable:</strong> Risk too high - declined</li>
+                    </ul>
+                `
+            },
+            4: {
+                title: 'Step 4: Premium Pricing',
+                color: 'text-purple-400',
+                content: `
+                    <p class="text-gray-300 mb-4">The premium is calculated based on risk class and other factors.</p>
+                    <h4 class="font-bold mb-2">Premium Components:</h4>
+                    <ul class="space-y-1 text-sm text-gray-400">
+                        <li>• <strong>Pure Premium:</strong> Expected claims cost</li>
+                        <li>• <strong>Loading:</strong> Additional charge for substandard risks</li>
+                        <li>• <strong>Expenses:</strong> Administrative and commission costs</li>
+                        <li>• <strong>Profit Margin:</strong> Insurer's expected profit</li>
+                        <li>• <strong>Contingency:</strong> Buffer for unexpected losses</li>
+                    </ul>
+                `
+            },
+            5: {
+                title: 'Step 5: Underwriting Decision',
+                color: 'text-red-400',
+                content: `
+                    <p class="text-gray-300 mb-4">Final decision is made on whether to accept the risk and on what terms.</p>
+                    <h4 class="font-bold mb-2">Possible Decisions:</h4>
+                    <ul class="space-y-1 text-sm text-gray-400">
+                        <li>• <strong class="text-green-400">Accept:</strong> Issue policy at standard rates</li>
+                        <li>• <strong class="text-yellow-400">Accept with Loading:</strong> Higher premium for higher risk</li>
+                        <li>• <strong class="text-orange-400">Accept with Exclusions:</strong> Certain conditions not covered</li>
+                        <li>• <strong class="text-red-400">Postpone:</strong> Wait for condition to improve</li>
+                        <li>• <strong class="text-red-400">Decline:</strong> Risk too high to insure</li>
+                    </ul>
+                `
+            }
+        };
+        
+        function showUnderwritingStep(step) {
+            const data = underwritingSteps[step];
+            const details = document.getElementById('underwritingDetails');
+            const content = document.getElementById('underwritingContent');
+            
+            document.querySelectorAll('.underwriting-step').forEach((el, idx) => {
+                el.classList.toggle('active', idx === step - 1);
+            });
+            
+            details.classList.remove('hidden');
+            content.innerHTML = `
+                <h3 class="text-xl font-bold mb-4 ${data.color}">${data.title}</h3>
+                ${data.content}
+            `;
+            
+            gsap.from(content, { opacity: 0, y: 20, duration: 0.5 });
+        }
+        
+        // Compliance Checker
+        function updateCompliance() {
+            let compliant = 0;
+            
+            for (let i = 1; i <= 5; i++) {
+                const checkbox = document.getElementById(`check${i}`);
+                const item = document.getElementById(`comp${i}`);
+                const status = document.getElementById(`status${i}`);
+                
+                if (checkbox.checked) {
+                    compliant++;
+                    item.classList.add('pass');
+                    item.classList.remove('fail');
+                    status.textContent = 'PASS';
+                    status.className = 'text-sm text-green-400';
+                } else {
+                    item.classList.remove('pass');
+                    item.classList.add('fail');
+                    status.textContent = 'FAIL';
+                    status.className = 'text-sm text-red-400';
+                }
+            }
+            
+            const score = (compliant / 5) * 100;
+            document.getElementById('complianceScore').textContent = `${score}%`;
+            document.getElementById('itemsCompliant').textContent = `${compliant} / 5`;
+            
+            const statusEl = document.getElementById('complianceStatus');
+            const riskEl = document.getElementById('riskLevel');
+            
+            if (score === 100) {
+                statusEl.textContent = 'Fully Compliant';
+                statusEl.className = 'font-bold mb-4 text-center text-green-400';
+                riskEl.textContent = 'Low';
+                riskEl.className = 'text-green-400';
+            } else if (score >= 60) {
+                statusEl.textContent = 'Partially Compliant - Action Required';
+                statusEl.className = 'font-bold mb-4 text-center text-yellow-400';
+                riskEl.textContent = 'Medium';
+                riskEl.className = 'text-yellow-400';
+            } else {
+                statusEl.textContent = 'Non-Compliant - Regulatory Risk';
+                statusEl.className = 'font-bold mb-4 text-center text-red-400';
+                riskEl.textContent = 'High';
+                riskEl.className = 'text-red-400';
+            }
+        }
+        
+        // Copy Code
+        function copyCode(button) {
+            const codeBlock = button.previousElementSibling.querySelector('code');
+            navigator.clipboard.writeText(codeBlock.textContent).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => button.textContent = 'Copy Code', 2000);
+            });
+        }
+        
+        // Initialize
+        updateSolvency();
+        
+        // GSAP Animations
+        gsap.from('.glass-card', {
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: 'power2.out'
+        });
+    </script>
+</body>
+</html>

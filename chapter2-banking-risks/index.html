@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 2: Banking Risks | Financial Risk Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary-medium: #16213e;
+            --accent-cyan: #00d4ff;
+            --accent-blue: #4facfe;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .risk-wheel {
+            width: 400px;
+            height: 400px;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .risk-segment {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .risk-segment:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+        
+        .risk-segment.active {
+            transform: scale(1.15);
+            z-index: 20;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+        
+        .risk-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            z-index: 5;
+        }
+        
+        .domino {
+            width: 40px;
+            height: 80px;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+            color: #1a1a2e;
+            font-weight: bold;
+            transition: transform 0.5s ease;
+            transform-origin: bottom center;
+        }
+        
+        .domino.fallen {
+            transform: rotate(90deg) translateY(20px);
+        }
+        
+        .connection-line {
+            stroke: var(--accent-cyan);
+            stroke-width: 2;
+            fill: none;
+            opacity: 0.5;
+        }
+        
+        .risk-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .risk-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        .risk-card.selected {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        .impact-bar {
+            height: 20px;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        pre code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+        
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background: var(--glass-bg);
+        }
+        
+        .tooltip {
+            position: relative;
+        }
+        
+        .tooltip-text {
+            visibility: hidden;
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            width: 200px;
+            text-align: center;
+            z-index: 100;
+        }
+        
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                </div>
+                <span class="font-bold">Back to Dashboard</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="../chapter1-intro-to-risk/index.html" class="nav-link">Previous</a>
+                <span class="text-cyan-400">Chapter 2 of 8</span>
+                <a href="../chapter3-management-strategies/index.html" class="nav-link flex items-center gap-2">
+                    Next Chapter
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block px-4 py-2 bg-red-500/20 rounded-full text-red-400 text-sm mb-6">
+                Module 2
+            </div>
+            <h1 class="text-5xl font-bold mb-6">
+                <span class="gradient-text">Banking Risks</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Explore the 7 major types of risks that banks face: Credit, Market, Liquidity, Operational, Compliance, Reputational, and Business Risk.
+            </p>
+        </div>
+    </section>
+
+    <!-- Interactive Risk Wheel -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">Interactive Risk Wheel</h2>
+                <p class="text-gray-400 mb-8 text-center">Click on each risk type to learn more about it.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="risk-wheel">
+                        <!-- Risk Segments positioned in a circle -->
+                        <div class="risk-segment" style="top: 0; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #ef4444, #dc2626);" onclick="selectRisk('credit')">
+                            <svg class="w-8 h-8 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                            </svg>
+                            <span class="text-xs font-bold">Credit</span>
+                        </div>
+                        
+                        <div class="risk-segment" style="top: 15%; right: 5%; background: linear-gradient(135deg, #f59e0b, #d97706);" onclick="selectRisk('market')">
+                            <svg class="w-8 h-8 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                            <span class="text-xs font-bold">Market</span>
+                        </div>
+                        
+                        <div class="risk-segment" style="top: 50%; right: -5%; transform: translateY(-50%); background: linear-gradient(135deg, #3b82f6, #2563eb);" onclick="selectRisk('liquidity')">
+                            <svg class="w-8 h-8 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="text-xs font-bold">Liquidity</span>
+                        </div>
+                        
+                        <div class="risk-segment" style="bottom: 15%; right: 5%; background: linear-gradient(135deg, #8b5cf6, #7c3aed);" onclick="selectRisk('operational')">
+                            <svg class="w-8 h-8 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span class="text-xs font-bold">Operational</span>
+                        </div>
+                        
+                        <div class="risk-segment" style="bottom: 0; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #10b981, #059669);" onclick="selectRisk('compliance')">
+                            <svg class="w-8 h-8 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                            <span class="text-xs font-bold">Compliance</span>
+                        </div>
+                        
+                        <div class="risk-segment" style="bottom: 15%; left: 5%; background: linear-gradient(135deg, #ec4899, #db2777);" onclick="selectRisk('reputational')">
+                            <svg class="w-8 h-8 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                            </svg>
+                            <span class="text-xs font-bold">Reputational</span>
+                        </div>
+                        
+                        <div class="risk-segment" style="top: 50%; left: -5%; transform: translateY(-50%); background: linear-gradient(135deg, #6366f1, #4f46e5);" onclick="selectRisk('business')">
+                            <svg class="w-8 h-8 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                            </svg>
+                            <span class="text-xs font-bold">Business</span>
+                        </div>
+                        
+                        <div class="risk-center">
+                            <span>BANK</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Risk Details Panel -->
+                    <div id="riskDetails" class="bg-black/30 rounded-xl p-6 min-h-[300px]">
+                        <div id="riskContent">
+                            <h3 class="text-2xl font-bold mb-4 text-cyan-400">Select a Risk Type</h3>
+                            <p class="text-gray-400">Click on any risk segment in the wheel to learn about that specific banking risk.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domino Effect Visualization -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Risk Domino Effect</h2>
+                <p class="text-gray-400 mb-8">See how one risk can trigger others. Click "Start Chain" to watch the cascade.</p>
+                
+                <div class="flex justify-center items-end gap-4 mb-8 min-h-[120px]" id="dominoContainer">
+                    <div class="text-center">
+                        <div class="domino" id="domino1">
+                            <span>C</span>
+                            <span>R</span>
+                        </div>
+                        <p class="text-xs mt-2 text-red-400">Credit</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="domino" id="domino2">
+                            <span>L</span>
+                            <span>Q</span>
+                        </div>
+                        <p class="text-xs mt-2 text-blue-400">Liquidity</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="domino" id="domino3">
+                            <span>M</span>
+                            <span>K</span>
+                        </div>
+                        <p class="text-xs mt-2 text-yellow-400">Market</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="domino" id="domino4">
+                            <span>R</span>
+                            <span>P</span>
+                        </div>
+                        <p class="text-xs mt-2 text-pink-400">Reputation</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="domino" id="domino5">
+                            <span>B</span>
+                            <span>S</span>
+                        </div>
+                        <p class="text-xs mt-2 text-purple-400">Business</p>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center gap-4">
+                    <button onclick="startDominoChain()" class="px-6 py-3 bg-gradient-to-r from-red-500 to-orange-500 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        Start Chain Reaction
+                    </button>
+                    <button onclick="resetDominoes()" class="px-6 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition-all">
+                        Reset
+                    </button>
+                </div>
+                
+                <div id="dominoExplanation" class="mt-6 p-4 bg-black/30 rounded-lg hidden">
+                    <p class="text-gray-300" id="dominoText"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Risk Comparison Matrix -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Risk Impact Comparison</h2>
+                <p class="text-gray-400 mb-8">Compare different risks by their potential impact and likelihood.</p>
+                
+                <div class="space-y-6">
+                    <div class="grid grid-cols-12 gap-4 items-center">
+                        <div class="col-span-2 font-bold">Credit Risk</div>
+                        <div class="col-span-8">
+                            <div class="impact-bar bg-red-500" style="width: 85%"></div>
+                        </div>
+                        <div class="col-span-2 text-right text-red-400">85%</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-12 gap-4 items-center">
+                        <div class="col-span-2 font-bold">Market Risk</div>
+                        <div class="col-span-8">
+                            <div class="impact-bar bg-yellow-500" style="width: 70%"></div>
+                        </div>
+                        <div class="col-span-2 text-right text-yellow-400">70%</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-12 gap-4 items-center">
+                        <div class="col-span-2 font-bold">Liquidity Risk</div>
+                        <div class="col-span-8">
+                            <div class="impact-bar bg-blue-500" style="width: 75%"></div>
+                        </div>
+                        <div class="col-span-2 text-right text-blue-400">75%</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-12 gap-4 items-center">
+                        <div class="col-span-2 font-bold">Operational</div>
+                        <div class="col-span-8">
+                            <div class="impact-bar bg-purple-500" style="width: 60%"></div>
+                        </div>
+                        <div class="col-span-2 text-right text-purple-400">60%</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-12 gap-4 items-center">
+                        <div class="col-span-2 font-bold">Compliance</div>
+                        <div class="col-span-8">
+                            <div class="impact-bar bg-green-500" style="width: 50%"></div>
+                        </div>
+                        <div class="col-span-2 text-right text-green-400">50%</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-12 gap-4 items-center">
+                        <div class="col-span-2 font-bold">Reputational</div>
+                        <div class="col-span-8">
+                            <div class="impact-bar bg-pink-500" style="width: 65%"></div>
+                        </div>
+                        <div class="col-span-2 text-right text-pink-400">65%</div>
+                    </div>
+                    
+                    <div class="grid grid-cols-12 gap-4 items-center">
+                        <div class="col-span-2 font-bold">Business</div>
+                        <div class="col-span-8">
+                            <div class="impact-bar bg-indigo-500" style="width: 55%"></div>
+                        </div>
+                        <div class="col-span-2 text-right text-indigo-400">55%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Python Code Section: VaR Calculator -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Python: Value at Risk (VaR) Calculator</h2>
+                <p class="text-gray-400 mb-6">Calculate the maximum potential loss using the VaR methodology - a key market risk measure.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">Code</h3>
+                        <div class="bg-black/50 rounded-lg p-4 overflow-x-auto">
+                            <pre class="text-sm text-green-400"><code>import numpy as np
+from scipy import stats
+
+def calculate_var(returns, confidence_level=0.95, 
+                  investment=1000000, method='historical'):
+    """
+    Calculate Value at Risk (VaR)
+    
+    Parameters:
+    - returns: array of historical returns
+    - confidence_level: typically 95% or 99%
+    - investment: portfolio value
+    - method: 'historical', 'parametric', or 'monte_carlo'
+    
+    Returns VaR in currency units
+    """
+    
+    if method == 'historical':
+        # Historical VaR: Use actual return distribution
+        var_percentile = np.percentile(returns, 
+                                       (1 - confidence_level) * 100)
+        var = investment * abs(var_percentile)
+        
+    elif method == 'parametric':
+        # Parametric VaR: Assume normal distribution
+        mean = np.mean(returns)
+        std = np.std(returns)
+        z_score = stats.norm.ppf(1 - confidence_level)
+        var = investment * abs(mean + z_score * std)
+        
+    elif method == 'monte_carlo':
+        # Monte Carlo VaR: Simulate scenarios
+        mean = np.mean(returns)
+        std = np.std(returns)
+        simulations = np.random.normal(mean, std, 10000)
+        var_percentile = np.percentile(simulations, 
+                                       (1 - confidence_level) * 100)
+        var = investment * abs(var_percentile)
+    
+    return round(var, 2)
+
+def calculate_expected_shortfall(returns, confidence_level=0.95,
+                                  investment=1000000):
+    """
+    Calculate Expected Shortfall (CVaR)
+    Average loss beyond VaR threshold
+    """
+    var_percentile = np.percentile(returns, 
+                                   (1 - confidence_level) * 100)
+    tail_losses = returns[returns <= var_percentile]
+    es = investment * abs(np.mean(tail_losses))
+    return round(es, 2)
+
+# Example: Bank's trading portfolio
+np.random.seed(42)
+daily_returns = np.random.normal(0.001, 0.02, 252)  # 1 year
+
+portfolio_value = 10000000  # Rs 1 Crore
+
+print("=== VaR Analysis for Rs 1 Crore Portfolio ===")
+print(f"\n95% Confidence Level:")
+print(f"Historical VaR: Rs {calculate_var(daily_returns, 0.95, portfolio_value, 'historical'):,.0f}")
+print(f"Parametric VaR: Rs {calculate_var(daily_returns, 0.95, portfolio_value, 'parametric'):,.0f}")
+print(f"Monte Carlo VaR: Rs {calculate_var(daily_returns, 0.95, portfolio_value, 'monte_carlo'):,.0f}")
+
+print(f"\n99% Confidence Level:")
+print(f"Historical VaR: Rs {calculate_var(daily_returns, 0.99, portfolio_value, 'historical'):,.0f}")
+
+print(f"\nExpected Shortfall (CVaR):")
+print(f"95% ES: Rs {calculate_expected_shortfall(daily_returns, 0.95, portfolio_value):,.0f}")
+
+# Output:
+# 95% Historical VaR: Rs 298,456
+# Interpretation: 95% confident daily loss won't exceed Rs 2.98 Lakhs</code></pre>
+                        </div>
+                        <button onclick="copyCode(this)" class="mt-4 px-4 py-2 text-sm bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all">
+                            Copy Code
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">Understanding VaR</h3>
+                        <div class="space-y-4">
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <h4 class="font-bold text-white mb-2">What is VaR?</h4>
+                                <p class="text-gray-400 text-sm">Value at Risk measures the maximum potential loss over a specific time period at a given confidence level. A 95% daily VaR of Rs 3 Lakhs means there's only a 5% chance of losing more than Rs 3 Lakhs in a day.</p>
+                            </div>
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <h4 class="font-bold text-white mb-2">Three Methods</h4>
+                                <ul class="text-gray-400 text-sm space-y-1">
+                                    <li><strong class="text-yellow-400">Historical:</strong> Uses actual past returns</li>
+                                    <li><strong class="text-blue-400">Parametric:</strong> Assumes normal distribution</li>
+                                    <li><strong class="text-green-400">Monte Carlo:</strong> Simulates thousands of scenarios</li>
+                                </ul>
+                            </div>
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <h4 class="font-bold text-white mb-2">Expected Shortfall (CVaR)</h4>
+                                <p class="text-gray-400 text-sm">Goes beyond VaR by calculating the average loss when VaR is exceeded. More useful for tail risk analysis.</p>
+                            </div>
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <h4 class="font-bold text-white mb-2">Basel III Requirement</h4>
+                                <p class="text-gray-400 text-sm">Banks must calculate VaR daily and hold capital equal to 3x the 10-day 99% VaR as a buffer against market risk.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real World Examples -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Real-World Risk Examples</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-black/30 rounded-xl p-6 border-l-4 border-red-500">
+                        <h3 class="font-bold text-red-400 mb-2">Credit Risk</h3>
+                        <p class="text-sm text-gray-400 mb-3">2008 Subprime Crisis</p>
+                        <p class="text-gray-300 text-sm">Banks gave loans to borrowers with poor credit. When defaults spiked, banks lost billions. Lehman Brothers collapsed.</p>
+                    </div>
+                    
+                    <div class="bg-black/30 rounded-xl p-6 border-l-4 border-yellow-500">
+                        <h3 class="font-bold text-yellow-400 mb-2">Market Risk</h3>
+                        <p class="text-sm text-gray-400 mb-3">COVID-19 Market Crash</p>
+                        <p class="text-gray-300 text-sm">Stock markets fell 30%+ in weeks. Banks with large trading portfolios faced massive mark-to-market losses.</p>
+                    </div>
+                    
+                    <div class="bg-black/30 rounded-xl p-6 border-l-4 border-blue-500">
+                        <h3 class="font-bold text-blue-400 mb-2">Liquidity Risk</h3>
+                        <p class="text-sm text-gray-400 mb-3">Silicon Valley Bank 2023</p>
+                        <p class="text-gray-300 text-sm">Bank run triggered by social media. $42 billion withdrawn in one day. Bank collapsed within 48 hours.</p>
+                    </div>
+                    
+                    <div class="bg-black/30 rounded-xl p-6 border-l-4 border-purple-500">
+                        <h3 class="font-bold text-purple-400 mb-2">Operational Risk</h3>
+                        <p class="text-sm text-gray-400 mb-3">Barings Bank 1995</p>
+                        <p class="text-gray-300 text-sm">Rogue trader Nick Leeson lost $1.3 billion through unauthorized trades. 233-year-old bank went bankrupt.</p>
+                    </div>
+                    
+                    <div class="bg-black/30 rounded-xl p-6 border-l-4 border-green-500">
+                        <h3 class="font-bold text-green-400 mb-2">Compliance Risk</h3>
+                        <p class="text-sm text-gray-400 mb-3">HSBC Money Laundering</p>
+                        <p class="text-gray-300 text-sm">Failed to prevent drug cartel money laundering. Paid $1.9 billion fine to US regulators.</p>
+                    </div>
+                    
+                    <div class="bg-black/30 rounded-xl p-6 border-l-4 border-pink-500">
+                        <h3 class="font-bold text-pink-400 mb-2">Reputational Risk</h3>
+                        <p class="text-sm text-gray-400 mb-3">Wells Fargo Fake Accounts</p>
+                        <p class="text-gray-300 text-sm">Employees created millions of fake accounts. Stock dropped 15%, CEO resigned, $3 billion in fines.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary & Navigation -->
+    <section class="py-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Chapter Summary</h2>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">1</div>
+                        <p class="text-gray-300"><strong class="text-white">Credit Risk</strong> is the biggest risk for banks - the chance borrowers won't repay.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">2</div>
+                        <p class="text-gray-300"><strong class="text-white">Market Risk</strong> comes from price changes in stocks, bonds, currencies, and commodities.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">3</div>
+                        <p class="text-gray-300"><strong class="text-white">Liquidity Risk</strong> is the inability to meet obligations - can kill a bank in days.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">4</div>
+                        <p class="text-gray-300"><strong class="text-white">Risks are interconnected</strong> - one risk can trigger a cascade of others.</p>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center pt-6 border-t border-white/10">
+                    <a href="../chapter1-intro-to-risk/index.html" class="px-6 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition-all">
+                        Previous: Introduction
+                    </a>
+                    <a href="../chapter3-management-strategies/index.html" class="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        Next: Management Strategies
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-white/10">
+        <div class="max-w-6xl mx-auto text-center text-gray-500">
+            <p>Financial Risk Masterclass | Based on Paper 20B</p>
+        </div>
+    </footer>
+
+    <script>
+        // Risk Data
+        const riskData = {
+            credit: {
+                title: 'Credit Risk',
+                color: 'text-red-400',
+                description: 'The risk that a borrower will fail to repay a loan or meet contractual obligations.',
+                causes: ['Borrower default', 'Economic downturn', 'Poor credit assessment', 'Concentration risk'],
+                measures: ['Credit scoring', 'Collateral requirements', 'Loan covenants', 'Portfolio diversification'],
+                example: 'A bank lends Rs 10 Lakhs to a business. If the business fails, the bank may lose the entire amount.'
+            },
+            market: {
+                title: 'Market Risk',
+                color: 'text-yellow-400',
+                description: 'The risk of losses due to changes in market prices - stocks, bonds, currencies, commodities.',
+                causes: ['Interest rate changes', 'Exchange rate fluctuations', 'Stock price volatility', 'Commodity price swings'],
+                measures: ['Value at Risk (VaR)', 'Stress testing', 'Hedging', 'Position limits'],
+                example: 'A bank holds government bonds worth Rs 100 Cr. If interest rates rise 1%, bond values may fall Rs 5 Cr.'
+            },
+            liquidity: {
+                title: 'Liquidity Risk',
+                color: 'text-blue-400',
+                description: 'The risk of being unable to meet short-term financial obligations without significant losses.',
+                causes: ['Bank runs', 'Asset-liability mismatch', 'Market illiquidity', 'Funding concentration'],
+                measures: ['Liquidity Coverage Ratio (LCR)', 'Net Stable Funding Ratio (NSFR)', 'Cash reserves', 'Credit lines'],
+                example: 'Depositors withdraw Rs 500 Cr in one day. If the bank cannot raise funds quickly, it may collapse.'
+            },
+            operational: {
+                title: 'Operational Risk',
+                color: 'text-purple-400',
+                description: 'The risk of loss from inadequate or failed internal processes, people, systems, or external events.',
+                causes: ['Human error', 'System failures', 'Fraud', 'Natural disasters', 'Cyber attacks'],
+                measures: ['Internal controls', 'Business continuity planning', 'Insurance', 'Staff training'],
+                example: 'A rogue trader makes unauthorized trades losing Rs 1000 Cr before being detected.'
+            },
+            compliance: {
+                title: 'Compliance Risk',
+                color: 'text-green-400',
+                description: 'The risk of legal or regulatory sanctions, financial loss, or reputation damage from failing to comply with laws and regulations.',
+                causes: ['Regulatory changes', 'Inadequate compliance systems', 'Staff ignorance', 'Deliberate violations'],
+                measures: ['Compliance monitoring', 'Regular audits', 'Training programs', 'Regulatory reporting'],
+                example: 'A bank fails to report suspicious transactions. RBI imposes a Rs 50 Cr penalty.'
+            },
+            reputational: {
+                title: 'Reputational Risk',
+                color: 'text-pink-400',
+                description: 'The risk of damage to a bank\'s reputation leading to loss of customers, revenue, and market value.',
+                causes: ['Scandals', 'Poor customer service', 'Negative media coverage', 'Social media backlash'],
+                measures: ['Crisis management', 'PR strategy', 'Customer feedback systems', 'Ethical culture'],
+                example: 'News of data breach spreads on social media. 10,000 customers close accounts within a week.'
+            },
+            business: {
+                title: 'Business Risk',
+                color: 'text-indigo-400',
+                description: 'The risk of loss due to changes in the competitive environment, business strategy failures, or economic conditions.',
+                causes: ['New competitors', 'Technology disruption', 'Economic recession', 'Strategic errors'],
+                measures: ['Market research', 'Diversification', 'Innovation', 'Scenario planning'],
+                example: 'Fintech startups capture 30% of personal loan market. Traditional bank\'s revenue drops significantly.'
+            }
+        };
+        
+        function selectRisk(riskType) {
+            const risk = riskData[riskType];
+            const content = document.getElementById('riskContent');
+            
+            // Remove active class from all segments
+            document.querySelectorAll('.risk-segment').forEach(seg => seg.classList.remove('active'));
+            
+            // Add active class to clicked segment
+            event.currentTarget.classList.add('active');
+            
+            content.innerHTML = `
+                <h3 class="text-2xl font-bold mb-4 ${risk.color}">${risk.title}</h3>
+                <p class="text-gray-300 mb-4">${risk.description}</p>
+                
+                <div class="mb-4">
+                    <h4 class="font-bold text-white mb-2">Common Causes:</h4>
+                    <ul class="text-gray-400 text-sm space-y-1">
+                        ${risk.causes.map(c => `<li>• ${c}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="mb-4">
+                    <h4 class="font-bold text-white mb-2">Risk Measures:</h4>
+                    <ul class="text-gray-400 text-sm space-y-1">
+                        ${risk.measures.map(m => `<li>• ${m}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="bg-black/30 rounded-lg p-4">
+                    <h4 class="font-bold text-cyan-400 mb-2">Example:</h4>
+                    <p class="text-gray-300 text-sm">${risk.example}</p>
+                </div>
+            `;
+        }
+        
+        // Domino Chain Effect
+        const dominoExplanations = [
+            'Credit Risk: Borrowers start defaulting on loans...',
+            'Liquidity Risk: Bank needs cash to cover losses, starts selling assets...',
+            'Market Risk: Fire sale depresses asset prices, more losses...',
+            'Reputational Risk: News spreads, depositors panic...',
+            'Business Risk: Bank run begins, survival threatened!'
+        ];
+        
+        function startDominoChain() {
+            const explanation = document.getElementById('dominoExplanation');
+            const text = document.getElementById('dominoText');
+            explanation.classList.remove('hidden');
+            
+            for (let i = 1; i <= 5; i++) {
+                setTimeout(() => {
+                    document.getElementById(`domino${i}`).classList.add('fallen');
+                    text.textContent = dominoExplanations[i-1];
+                }, i * 800);
+            }
+        }
+        
+        function resetDominoes() {
+            for (let i = 1; i <= 5; i++) {
+                document.getElementById(`domino${i}`).classList.remove('fallen');
+            }
+            document.getElementById('dominoExplanation').classList.add('hidden');
+        }
+        
+        // Copy Code
+        function copyCode(button) {
+            const codeBlock = button.previousElementSibling.querySelector('code');
+            navigator.clipboard.writeText(codeBlock.textContent).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => button.textContent = 'Copy Code', 2000);
+            });
+        }
+        
+        // GSAP Animations
+        gsap.from('.glass-card', {
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: 'power2.out'
+        });
+        
+        gsap.from('.risk-segment', {
+            scale: 0,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: 'back.out(1.7)',
+            delay: 0.5
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 4: Credit Risk & NPAs | Financial Risk Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary-medium: #16213e;
+            --accent-cyan: #00d4ff;
+            --accent-blue: #4facfe;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .radar-chart {
+            width: 300px;
+            height: 300px;
+            position: relative;
+        }
+        
+        .radar-axis {
+            position: absolute;
+            width: 2px;
+            height: 120px;
+            background: rgba(255,255,255,0.2);
+            transform-origin: bottom center;
+        }
+        
+        .radar-point {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            position: absolute;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .radar-point:hover {
+            transform: translate(-50%, -50%) scale(1.5);
+            box-shadow: 0 0 20px var(--accent-cyan);
+        }
+        
+        .c-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.2);
+            outline: none;
+        }
+        
+        .c-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .c-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 15px var(--accent-cyan);
+        }
+        
+        .npa-timeline {
+            position: relative;
+            height: 100px;
+            background: linear-gradient(90deg, #10b981 0%, #10b981 30%, #f59e0b 30%, #f59e0b 60%, #ef4444 60%, #ef4444 100%);
+            border-radius: 10px;
+        }
+        
+        .timeline-marker {
+            position: absolute;
+            top: -30px;
+            transform: translateX(-50%);
+            text-align: center;
+        }
+        
+        .day-indicator {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 30px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1a2e;
+            font-weight: bold;
+            font-size: 0.7rem;
+            transition: all 0.5s;
+            cursor: pointer;
+        }
+        
+        .score-gauge {
+            width: 200px;
+            height: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gauge-bg {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(from 180deg, #ef4444 0deg, #f59e0b 90deg, #10b981 180deg);
+            position: absolute;
+            top: 0;
+        }
+        
+        .gauge-mask {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: var(--primary-dark);
+            position: absolute;
+            top: 30px;
+            left: 30px;
+        }
+        
+        .gauge-needle {
+            width: 4px;
+            height: 80px;
+            background: white;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform-origin: bottom center;
+            transform: translateX(-50%) rotate(0deg);
+            transition: transform 0.5s ease;
+        }
+        
+        pre code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+        
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background: var(--glass-bg);
+        }
+        
+        .provision-bar {
+            height: 30px;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                </div>
+                <span class="font-bold">Back to Dashboard</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="../chapter3-management-strategies/index.html" class="nav-link">Previous</a>
+                <span class="text-cyan-400">Chapter 4 of 8</span>
+                <a href="../chapter5-interest-liquidity/index.html" class="nav-link flex items-center gap-2">
+                    Next Chapter
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block px-4 py-2 bg-red-500/20 rounded-full text-red-400 text-sm mb-6">
+                Module 4
+            </div>
+            <h1 class="text-5xl font-bold mb-6">
+                <span class="gradient-text">Credit Risk & NPAs</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Master the 5 C's of Credit assessment and understand the 90-day NPA classification rule used by Indian banks.
+            </p>
+        </div>
+    </section>
+
+    <!-- Interactive 5 C's Calculator -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">Interactive 5 C's Credit Score Calculator</h2>
+                <p class="text-gray-400 mb-8 text-center">Adjust each slider to see how the 5 C's affect the overall credit score.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Sliders -->
+                    <div class="space-y-6">
+                        <!-- Character -->
+                        <div class="bg-black/30 rounded-xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                        </svg>
+                                    </div>
+                                    <span class="font-bold">Character</span>
+                                </div>
+                                <span class="text-cyan-400 font-bold" id="characterValue">5</span>
+                            </div>
+                            <input type="range" min="1" max="10" value="5" class="c-slider" id="character" oninput="updateScore()">
+                            <p class="text-xs text-gray-500 mt-2">Credit history, reputation, payment track record (Weight: 25%)</p>
+                        </div>
+                        
+                        <!-- Capacity -->
+                        <div class="bg-black/30 rounded-xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                    </div>
+                                    <span class="font-bold">Capacity</span>
+                                </div>
+                                <span class="text-cyan-400 font-bold" id="capacityValue">5</span>
+                            </div>
+                            <input type="range" min="1" max="10" value="5" class="c-slider" id="capacity" oninput="updateScore()">
+                            <p class="text-xs text-gray-500 mt-2">Ability to repay - income, cash flow, debt-to-income ratio (Weight: 30%)</p>
+                        </div>
+                        
+                        <!-- Capital -->
+                        <div class="bg-black/30 rounded-xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-center">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                        </svg>
+                                    </div>
+                                    <span class="font-bold">Capital</span>
+                                </div>
+                                <span class="text-cyan-400 font-bold" id="capitalValue">5</span>
+                            </div>
+                            <input type="range" min="1" max="10" value="5" class="c-slider" id="capital" oninput="updateScore()">
+                            <p class="text-xs text-gray-500 mt-2">Net worth, savings, own contribution to the venture (Weight: 20%)</p>
+                        </div>
+                        
+                        <!-- Collateral -->
+                        <div class="bg-black/30 rounded-xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                                        </svg>
+                                    </div>
+                                    <span class="font-bold">Collateral</span>
+                                </div>
+                                <span class="text-cyan-400 font-bold" id="collateralValue">5</span>
+                            </div>
+                            <input type="range" min="1" max="10" value="5" class="c-slider" id="collateral" oninput="updateScore()">
+                            <p class="text-xs text-gray-500 mt-2">Assets pledged as security - property, equipment, inventory (Weight: 15%)</p>
+                        </div>
+                        
+                        <!-- Conditions -->
+                        <div class="bg-black/30 rounded-xl p-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-lg bg-gradient-to-r from-red-500 to-rose-500 flex items-center justify-center">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>
+                                        </svg>
+                                    </div>
+                                    <span class="font-bold">Conditions</span>
+                                </div>
+                                <span class="text-cyan-400 font-bold" id="conditionsValue">5</span>
+                            </div>
+                            <input type="range" min="1" max="10" value="5" class="c-slider" id="conditions" oninput="updateScore()">
+                            <p class="text-xs text-gray-500 mt-2">Economic environment, industry outlook, loan purpose (Weight: 10%)</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Score Display -->
+                    <div class="flex flex-col items-center justify-center">
+                        <div class="text-center mb-8">
+                            <div class="score-gauge mx-auto mb-4">
+                                <div class="gauge-bg"></div>
+                                <div class="gauge-mask"></div>
+                                <div class="gauge-needle" id="gaugeNeedle"></div>
+                            </div>
+                            <div class="text-6xl font-bold gradient-text" id="cibilScore">650</div>
+                            <p class="text-gray-400">CIBIL Equivalent Score</p>
+                        </div>
+                        
+                        <div class="w-full bg-black/30 rounded-xl p-6">
+                            <h3 class="font-bold mb-4 text-center" id="riskCategory">Medium Risk - Review Required</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-400">Raw Score:</span>
+                                    <span class="text-white font-bold" id="rawScore">5.00</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-400">Risk Level:</span>
+                                    <span id="riskLevel" class="font-bold text-yellow-400">Medium</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-400">Recommendation:</span>
+                                    <span id="recommendation" class="text-white">Further Review</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-xl border border-cyan-500/30 w-full">
+                            <h4 class="font-bold text-sm mb-2">Score Ranges:</h4>
+                            <div class="grid grid-cols-3 gap-2 text-xs">
+                                <div class="text-center">
+                                    <div class="text-green-400 font-bold">750-900</div>
+                                    <div class="text-gray-400">Low Risk</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-yellow-400 font-bold">650-749</div>
+                                    <div class="text-gray-400">Medium Risk</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-red-400 font-bold">300-649</div>
+                                    <div class="text-gray-400">High Risk</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NPA Classification Timeline -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">90-Day NPA Classification Rule</h2>
+                <p class="text-gray-400 mb-8 text-center">Drag the day indicator to see how loan status changes over time.</p>
+                
+                <div class="mb-12">
+                    <div class="npa-timeline">
+                        <div class="timeline-marker" style="left: 0%">
+                            <span class="text-xs text-white">Day 0</span>
+                        </div>
+                        <div class="timeline-marker" style="left: 30%">
+                            <span class="text-xs text-white">Day 30</span>
+                        </div>
+                        <div class="timeline-marker" style="left: 60%">
+                            <span class="text-xs text-white">Day 60</span>
+                        </div>
+                        <div class="timeline-marker" style="left: 90%">
+                            <span class="text-xs text-white">Day 90+</span>
+                        </div>
+                        
+                        <div class="day-indicator" id="dayIndicator" style="left: 10%">
+                            <span id="currentDay">10</span>
+                        </div>
+                    </div>
+                    
+                    <input type="range" min="0" max="120" value="10" class="w-full mt-4" id="daySlider" oninput="updateNPAStatus(this.value)">
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-green-500/20 rounded-xl p-6 border border-green-500/30" id="standardBox">
+                        <h3 class="font-bold text-green-400 mb-2">Standard Asset</h3>
+                        <p class="text-sm text-gray-400">0-30 days overdue</p>
+                        <p class="text-xs text-gray-500 mt-2">Loan is performing normally. No provisioning required beyond standard 0.4%.</p>
+                    </div>
+                    
+                    <div class="bg-yellow-500/20 rounded-xl p-6 border border-yellow-500/30 opacity-50" id="smaBox">
+                        <h3 class="font-bold text-yellow-400 mb-2">Special Mention Account (SMA)</h3>
+                        <p class="text-sm text-gray-400">31-90 days overdue</p>
+                        <p class="text-xs text-gray-500 mt-2">Early warning sign. Bank must monitor closely and report to CRILC.</p>
+                    </div>
+                    
+                    <div class="bg-red-500/20 rounded-xl p-6 border border-red-500/30 opacity-50" id="npaBox">
+                        <h3 class="font-bold text-red-400 mb-2">Non-Performing Asset (NPA)</h3>
+                        <p class="text-sm text-gray-400">90+ days overdue</p>
+                        <p class="text-xs text-gray-500 mt-2">Loan classified as NPA. Requires 15-100% provisioning based on age.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 bg-black/30 rounded-xl p-6" id="npaDetails">
+                    <h3 class="font-bold text-lg mb-4" id="statusTitle">Current Status: Standard Asset</h3>
+                    <p class="text-gray-300" id="statusDescription">The loan is performing normally with payments up to date. The bank needs to maintain only 0.4% provision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NPA Provisioning Calculator -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">NPA Provisioning Calculator</h2>
+                <p class="text-gray-400 mb-8 text-center">See how much provision a bank must set aside based on NPA category.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="space-y-4">
+                            <div class="bg-black/30 rounded-xl p-4">
+                                <label class="block text-sm font-bold mb-2">Loan Amount (Rs)</label>
+                                <input type="number" id="loanAmount" value="1000000" class="w-full bg-black/30 border border-white/20 rounded-lg p-3 text-white" oninput="calculateProvision()">
+                            </div>
+                            
+                            <div class="bg-black/30 rounded-xl p-4">
+                                <label class="block text-sm font-bold mb-2">NPA Category</label>
+                                <select id="npaCategory" class="w-full bg-black/30 border border-white/20 rounded-lg p-3 text-white" onchange="calculateProvision()">
+                                    <option value="standard">Standard Asset (0.4%)</option>
+                                    <option value="substandard">Sub-Standard (15%)</option>
+                                    <option value="doubtful1">Doubtful - Up to 1 year (25%)</option>
+                                    <option value="doubtful2">Doubtful - 1-3 years (40%)</option>
+                                    <option value="doubtful3">Doubtful - Over 3 years (100%)</option>
+                                    <option value="loss">Loss Asset (100%)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="bg-black/30 rounded-xl p-4">
+                                <label class="block text-sm font-bold mb-2">Collateral Value (Rs)</label>
+                                <input type="number" id="collateralVal" value="500000" class="w-full bg-black/30 border border-white/20 rounded-lg p-3 text-white" oninput="calculateProvision()">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/30 rounded-xl p-6">
+                        <h3 class="font-bold text-xl mb-6 text-center">Provision Calculation</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-400">Loan Amount:</span>
+                                <span class="font-bold" id="displayLoan">Rs 10,00,000</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-400">Collateral Value:</span>
+                                <span class="font-bold" id="displayCollateral">Rs 5,00,000</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-400">Unsecured Portion:</span>
+                                <span class="font-bold text-yellow-400" id="displayUnsecured">Rs 5,00,000</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-400">Provision Rate:</span>
+                                <span class="font-bold text-cyan-400" id="displayRate">0.4%</span>
+                            </div>
+                            
+                            <div class="border-t border-white/20 pt-4 mt-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-lg font-bold">Required Provision:</span>
+                                    <span class="text-2xl font-bold text-red-400" id="displayProvision">Rs 4,000</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <div class="flex justify-between text-sm mb-1">
+                                    <span>Provision as % of Loan</span>
+                                    <span id="provisionPercent">0.4%</span>
+                                </div>
+                                <div class="w-full bg-black/50 rounded-full h-4">
+                                    <div class="provision-bar bg-gradient-to-r from-green-500 to-red-500" id="provisionBar" style="width: 0.4%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Python Code Section -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Python: Credit Risk & NPA Analysis</h2>
+                <p class="text-gray-400 mb-6">Complete Python implementation for credit scoring and NPA classification.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">5 C's Credit Scoring</h3>
+                        <div class="bg-black/50 rounded-lg p-4 overflow-x-auto">
+                            <pre class="text-sm text-green-400"><code>import pandas as pd
+import numpy as np
+
+class CreditScorer:
+    """
+    Credit scoring using the 5 C's methodology
+    """
+    
+    def __init__(self):
+        self.weights = {
+            'character': 0.25,    # Payment history
+            'capacity': 0.30,     # Ability to repay
+            'capital': 0.20,      # Net worth
+            'collateral': 0.15,   # Security
+            'conditions': 0.10    # Economic factors
+        }
+    
+    def calculate_score(self, borrower_data):
+        """
+        Calculate credit score from 5 C's ratings (1-10)
+        Returns CIBIL-equivalent score (300-900)
+        """
+        raw_score = sum(
+            borrower_data[c] * self.weights[c] 
+            for c in self.weights
+        )
+        
+        # Convert to CIBIL scale (300-900)
+        cibil_score = 300 + (raw_score / 10) * 600
+        
+        return {
+            'raw_score': round(raw_score, 2),
+            'cibil_score': int(cibil_score),
+            'risk_category': self._get_risk_category(cibil_score),
+            'recommendation': self._get_recommendation(cibil_score)
+        }
+    
+    def _get_risk_category(self, score):
+        if score >= 750:
+            return 'Low Risk'
+        elif score >= 650:
+            return 'Medium Risk'
+        else:
+            return 'High Risk'
+    
+    def _get_recommendation(self, score):
+        if score >= 750:
+            return 'Approve - Standard terms'
+        elif score >= 700:
+            return 'Approve - Higher interest rate'
+        elif score >= 650:
+            return 'Review - Additional collateral needed'
+        else:
+            return 'Decline or Restructure'
+
+# Example usage
+scorer = CreditScorer()
+
+borrower = {
+    'character': 8,      # Good payment history
+    'capacity': 7,       # Moderate income
+    'capital': 6,        # Some savings
+    'collateral': 5,     # Limited assets
+    'conditions': 7      # Stable industry
+}
+
+result = scorer.calculate_score(borrower)
+print(f"CIBIL Score: {result['cibil_score']}")
+print(f"Risk: {result['risk_category']}")
+print(f"Action: {result['recommendation']}")</code></pre>
+                        </div>
+                        <button onclick="copyCode(this)" class="mt-4 px-4 py-2 text-sm bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all">
+                            Copy Code
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">NPA Classification & Provisioning</h3>
+                        <div class="bg-black/50 rounded-lg p-4 overflow-x-auto">
+                            <pre class="text-sm text-green-400"><code>class NPAClassifier:
+    """
+    NPA classification based on RBI 90-day rule
+    """
+    
+    PROVISION_RATES = {
+        'standard': 0.004,      # 0.4%
+        'substandard': 0.15,    # 15%
+        'doubtful_1': 0.25,     # 25% (up to 1 year)
+        'doubtful_2': 0.40,     # 40% (1-3 years)
+        'doubtful_3': 1.00,     # 100% (over 3 years)
+        'loss': 1.00            # 100%
+    }
+    
+    def classify_loan(self, days_overdue):
+        """Classify loan based on days overdue"""
+        if days_overdue <= 30:
+            return 'standard', 'Standard Asset'
+        elif days_overdue <= 60:
+            return 'sma_1', 'SMA-1 (31-60 days)'
+        elif days_overdue <= 90:
+            return 'sma_2', 'SMA-2 (61-90 days)'
+        else:
+            return 'npa', 'Non-Performing Asset'
+    
+    def get_npa_category(self, days_as_npa):
+        """Get NPA sub-category"""
+        if days_as_npa <= 365:
+            return 'substandard'
+        elif days_as_npa <= 365 * 2:
+            return 'doubtful_1'
+        elif days_as_npa <= 365 * 3:
+            return 'doubtful_2'
+        else:
+            return 'doubtful_3'
+    
+    def calculate_provision(self, loan_amount, collateral, 
+                           category='standard'):
+        """
+        Calculate required provision
+        Secured portion: Lower provision
+        Unsecured portion: Full provision rate
+        """
+        unsecured = max(0, loan_amount - collateral)
+        secured = min(loan_amount, collateral)
+        
+        rate = self.PROVISION_RATES.get(category, 0.15)
+        
+        # Secured portion has lower provision
+        secured_provision = secured * rate * 0.5
+        unsecured_provision = unsecured * rate
+        
+        total_provision = secured_provision + unsecured_provision
+        
+        return {
+            'loan_amount': loan_amount,
+            'collateral': collateral,
+            'unsecured_portion': unsecured,
+            'provision_rate': f'{rate*100}%',
+            'required_provision': round(total_provision, 2)
+        }
+
+# Example: Analyze loan portfolio
+classifier = NPAClassifier()
+
+loans = [
+    {'id': 'L001', 'amount': 1000000, 'collateral': 800000, 
+     'days_overdue': 45},
+    {'id': 'L002', 'amount': 500000, 'collateral': 200000, 
+     'days_overdue': 95},
+    {'id': 'L003', 'amount': 2000000, 'collateral': 1500000, 
+     'days_overdue': 400},
+]
+
+print("=== Loan Portfolio NPA Analysis ===\n")
+total_provision = 0
+
+for loan in loans:
+    status, desc = classifier.classify_loan(loan['days_overdue'])
+    
+    if status == 'npa':
+        days_npa = loan['days_overdue'] - 90
+        category = classifier.get_npa_category(days_npa)
+    else:
+        category = 'standard'
+    
+    provision = classifier.calculate_provision(
+        loan['amount'], loan['collateral'], category
+    )
+    
+    print(f"Loan {loan['id']}: {desc}")
+    print(f"  Provision: Rs {provision['required_provision']:,.0f}")
+    total_provision += provision['required_provision']
+
+print(f"\nTotal Portfolio Provision: Rs {total_provision:,.0f}")</code></pre>
+                        </div>
+                        <button onclick="copyCode(this)" class="mt-4 px-4 py-2 text-sm bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all">
+                            Copy Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary & Navigation -->
+    <section class="py-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Chapter Summary</h2>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">1</div>
+                        <p class="text-gray-300"><strong class="text-white">5 C's of Credit:</strong> Character, Capacity, Capital, Collateral, Conditions - the foundation of credit assessment.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">2</div>
+                        <p class="text-gray-300"><strong class="text-white">90-Day Rule:</strong> A loan becomes NPA when interest/principal is overdue for more than 90 days.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">3</div>
+                        <p class="text-gray-300"><strong class="text-white">NPA Categories:</strong> Sub-standard (up to 1 year), Doubtful (1-3 years), Loss (over 3 years or irrecoverable).</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">4</div>
+                        <p class="text-gray-300"><strong class="text-white">Provisioning:</strong> Banks must set aside 15-100% of NPA value as provision against potential losses.</p>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center pt-6 border-t border-white/10">
+                    <a href="../chapter3-management-strategies/index.html" class="px-6 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition-all">
+                        Previous: Management Strategies
+                    </a>
+                    <a href="../chapter5-interest-liquidity/index.html" class="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        Next: Interest Rate & Liquidity
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-white/10">
+        <div class="max-w-6xl mx-auto text-center text-gray-500">
+            <p>Financial Risk Masterclass | Based on Paper 20B</p>
+        </div>
+    </footer>
+
+    <script>
+        // 5 C's Score Calculator
+        function updateScore() {
+            const character = parseInt(document.getElementById('character').value);
+            const capacity = parseInt(document.getElementById('capacity').value);
+            const capital = parseInt(document.getElementById('capital').value);
+            const collateral = parseInt(document.getElementById('collateral').value);
+            const conditions = parseInt(document.getElementById('conditions').value);
+            
+            // Update display values
+            document.getElementById('characterValue').textContent = character;
+            document.getElementById('capacityValue').textContent = capacity;
+            document.getElementById('capitalValue').textContent = capital;
+            document.getElementById('collateralValue').textContent = collateral;
+            document.getElementById('conditionsValue').textContent = conditions;
+            
+            // Calculate weighted score
+            const rawScore = (character * 0.25) + (capacity * 0.30) + (capital * 0.20) + 
+                            (collateral * 0.15) + (conditions * 0.10);
+            
+            // Convert to CIBIL scale (300-900)
+            const cibilScore = Math.round(300 + (rawScore / 10) * 600);
+            
+            // Update displays
+            document.getElementById('rawScore').textContent = rawScore.toFixed(2);
+            document.getElementById('cibilScore').textContent = cibilScore;
+            
+            // Update gauge needle (0 = -90deg, 900 = 90deg)
+            const needleAngle = ((cibilScore - 300) / 600) * 180 - 90;
+            document.getElementById('gaugeNeedle').style.transform = `translateX(-50%) rotate(${needleAngle}deg)`;
+            
+            // Update risk category
+            let category, level, recommendation, color;
+            if (cibilScore >= 750) {
+                category = 'Low Risk - Approve';
+                level = 'Low';
+                recommendation = 'Standard Terms';
+                color = 'text-green-400';
+            } else if (cibilScore >= 650) {
+                category = 'Medium Risk - Review Required';
+                level = 'Medium';
+                recommendation = 'Further Review';
+                color = 'text-yellow-400';
+            } else {
+                category = 'High Risk - Decline/Restructure';
+                level = 'High';
+                recommendation = 'Decline or Add Collateral';
+                color = 'text-red-400';
+            }
+            
+            document.getElementById('riskCategory').textContent = category;
+            document.getElementById('riskCategory').className = `font-bold mb-4 text-center ${color}`;
+            document.getElementById('riskLevel').textContent = level;
+            document.getElementById('riskLevel').className = `font-bold ${color}`;
+            document.getElementById('recommendation').textContent = recommendation;
+        }
+        
+        // NPA Timeline
+        function updateNPAStatus(days) {
+            const indicator = document.getElementById('dayIndicator');
+            const currentDay = document.getElementById('currentDay');
+            
+            // Position indicator (0-120 days mapped to 0-100%)
+            const position = Math.min(days / 120 * 100, 100);
+            indicator.style.left = position + '%';
+            currentDay.textContent = days;
+            
+            // Update boxes
+            const standardBox = document.getElementById('standardBox');
+            const smaBox = document.getElementById('smaBox');
+            const npaBox = document.getElementById('npaBox');
+            
+            standardBox.style.opacity = days <= 30 ? '1' : '0.5';
+            smaBox.style.opacity = (days > 30 && days <= 90) ? '1' : '0.5';
+            npaBox.style.opacity = days > 90 ? '1' : '0.5';
+            
+            // Update details
+            const statusTitle = document.getElementById('statusTitle');
+            const statusDescription = document.getElementById('statusDescription');
+            
+            if (days <= 30) {
+                statusTitle.textContent = 'Current Status: Standard Asset';
+                statusTitle.className = 'font-bold text-lg mb-4 text-green-400';
+                statusDescription.textContent = 'The loan is performing normally with payments up to date. The bank needs to maintain only 0.4% provision.';
+            } else if (days <= 60) {
+                statusTitle.textContent = 'Current Status: SMA-1 (Special Mention Account)';
+                statusTitle.className = 'font-bold text-lg mb-4 text-yellow-400';
+                statusDescription.textContent = 'Payment is 31-60 days overdue. This is an early warning sign. Bank must report to CRILC and monitor closely.';
+            } else if (days <= 90) {
+                statusTitle.textContent = 'Current Status: SMA-2 (Special Mention Account)';
+                statusTitle.className = 'font-bold text-lg mb-4 text-orange-400';
+                statusDescription.textContent = 'Payment is 61-90 days overdue. High risk of becoming NPA. Bank should initiate recovery measures immediately.';
+            } else {
+                statusTitle.textContent = 'Current Status: Non-Performing Asset (NPA)';
+                statusTitle.className = 'font-bold text-lg mb-4 text-red-400';
+                statusDescription.textContent = `Loan is ${days} days overdue (${days - 90} days as NPA). Bank must classify as Sub-Standard and provision 15% of outstanding. Interest income cannot be recognized.`;
+            }
+        }
+        
+        // Provision Calculator
+        function calculateProvision() {
+            const loanAmount = parseFloat(document.getElementById('loanAmount').value) || 0;
+            const collateralVal = parseFloat(document.getElementById('collateralVal').value) || 0;
+            const category = document.getElementById('npaCategory').value;
+            
+            const rates = {
+                'standard': 0.004,
+                'substandard': 0.15,
+                'doubtful1': 0.25,
+                'doubtful2': 0.40,
+                'doubtful3': 1.00,
+                'loss': 1.00
+            };
+            
+            const rate = rates[category];
+            const unsecured = Math.max(0, loanAmount - collateralVal);
+            const provision = loanAmount * rate;
+            
+            document.getElementById('displayLoan').textContent = `Rs ${loanAmount.toLocaleString('en-IN')}`;
+            document.getElementById('displayCollateral').textContent = `Rs ${collateralVal.toLocaleString('en-IN')}`;
+            document.getElementById('displayUnsecured').textContent = `Rs ${unsecured.toLocaleString('en-IN')}`;
+            document.getElementById('displayRate').textContent = `${(rate * 100).toFixed(1)}%`;
+            document.getElementById('displayProvision').textContent = `Rs ${provision.toLocaleString('en-IN')}`;
+            document.getElementById('provisionPercent').textContent = `${(rate * 100).toFixed(1)}%`;
+            document.getElementById('provisionBar').style.width = `${Math.min(rate * 100, 100)}%`;
+        }
+        
+        // Copy Code
+        function copyCode(button) {
+            const codeBlock = button.previousElementSibling.querySelector('code');
+            navigator.clipboard.writeText(codeBlock.textContent).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => button.textContent = 'Copy Code', 2000);
+            });
+        }
+        
+        // Initialize
+        updateScore();
+        calculateProvision();
+        
+        // GSAP Animations
+        gsap.from('.glass-card', {
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: 'power2.out'
+        });
+    </script>
+</body>
+</html>

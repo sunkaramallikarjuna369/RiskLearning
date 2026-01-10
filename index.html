@@ -6,7 +6,6 @@
     <title>Financial Risk Masterclass - Interactive Learning Hub</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -18,32 +17,26 @@
             --glass-border: rgba(255, 255, 255, 0.2);
         }
         
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
             font-family: 'Inter', sans-serif;
             background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 50%, #0f0f23 100%);
             min-height: 100vh;
             color: white;
-            overflow-x: hidden;
         }
         
         .glass-card {
             background: var(--glass-bg);
             backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--glass-border);
             border-radius: 20px;
             transition: all 0.3s ease;
         }
         
         .glass-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 25px 50px rgba(0, 212, 255, 0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0, 212, 255, 0.2);
             border-color: var(--accent-cyan);
         }
         
@@ -54,142 +47,14 @@
             background-clip: text;
         }
         
-        .progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.1);
-            z-index: 1000;
-        }
-        
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
-            transition: width 0.5s ease;
-        }
-        
-        .nav-fixed {
-            position: fixed;
-            top: 4px;
-            left: 0;
-            right: 0;
-            z-index: 999;
-            background: rgba(26, 26, 46, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
         .module-icon {
-            width: 60px;
-            height: 60px;
+            width: 70px;
+            height: 70px;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 15px;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-            margin-bottom: 1rem;
-        }
-        
-        .heat-map-cell {
-            width: 100%;
-            aspect-ratio: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 0.75rem;
-            text-align: center;
-            padding: 0.5rem;
-        }
-        
-        .heat-map-cell:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-        
-        .risk-low { background: linear-gradient(135deg, #10b981, #059669); }
-        .risk-medium { background: linear-gradient(135deg, #f59e0b, #d97706); }
-        .risk-high { background: linear-gradient(135deg, #ef4444, #dc2626); }
-        
-        .glossary-term {
-            position: relative;
-            border-bottom: 1px dashed var(--accent-cyan);
-            cursor: help;
-        }
-        
-        .glossary-tooltip {
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--primary-dark);
-            border: 1px solid var(--accent-cyan);
-            padding: 0.75rem 1rem;
-            border-radius: 10px;
-            width: 250px;
-            font-size: 0.85rem;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 100;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-        
-        .glossary-term:hover .glossary-tooltip {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        .risk-cycle-svg {
-            width: 300px;
-            height: 300px;
-        }
-        
-        .cycle-step {
-            fill: var(--accent-cyan);
-            opacity: 0.3;
-            transition: all 0.3s ease;
-        }
-        
-        .cycle-step.active {
-            opacity: 1;
-        }
-        
-        .quiz-option {
-            background: var(--glass-bg);
-            border: 2px solid var(--glass-border);
-            padding: 1rem 1.5rem;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-bottom: 0.75rem;
-        }
-        
-        .quiz-option:hover {
-            border-color: var(--accent-cyan);
-            background: rgba(0, 212, 255, 0.1);
-        }
-        
-        .quiz-option.selected {
-            border-color: var(--accent-cyan);
-            background: rgba(0, 212, 255, 0.2);
-        }
-        
-        .quiz-option.correct {
-            border-color: #10b981;
-            background: rgba(16, 185, 129, 0.2);
-        }
-        
-        .quiz-option.incorrect {
-            border-color: #ef4444;
-            background: rgba(239, 68, 68, 0.2);
+            border-radius: 18px;
+            margin-bottom: 1.5rem;
         }
         
         .floating {
@@ -210,78 +75,55 @@
             50% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.6); }
         }
         
-        .module-content {
-            display: none;
+        .chapter-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
         }
         
-        .module-content.active {
-            display: block;
+        .progress-ring {
+            transform: rotate(-90deg);
         }
         
-        .tab-btn {
-            padding: 0.75rem 1.5rem;
-            border-radius: 10px;
-            background: transparent;
-            border: 1px solid var(--glass-border);
-            color: white;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin: 0.25rem;
-        }
-        
-        .tab-btn:hover, .tab-btn.active {
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
-            border-color: transparent;
-        }
-        
-        .cert-card {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            border-radius: 15px;
-            padding: 1.5rem;
-            transition: all 0.3s ease;
-        }
-        
-        .cert-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-cyan);
-            box-shadow: 0 15px 40px rgba(0, 212, 255, 0.2);
-        }
-        
-        .scroll-section {
-            scroll-margin-top: 80px;
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s;
         }
     </style>
 </head>
 <body>
-    <!-- Progress Bar -->
-    <div class="progress-bar">
-        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
-    </div>
-    
     <!-- Navigation -->
-    <nav class="nav-fixed">
-        <div class="flex items-center gap-4">
-            <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <span class="text-xl font-bold gradient-text">Risk Masterclass</span>
             </div>
-            <span class="text-xl font-bold gradient-text">Risk Masterclass</span>
-        </div>
-        <div class="flex items-center gap-4">
-            <span class="text-sm text-gray-400">Progress: <span id="progressText">0%</span></span>
-            <span class="text-sm text-gray-400">Modules: <span id="modulesCompleted">0</span>/9</span>
+            <div class="flex items-center gap-6">
+                <a href="#chapters" class="text-gray-300 hover:text-white transition-colors">Chapters</a>
+                <a href="certifications/index.html" class="text-gray-300 hover:text-white transition-colors">Certifications</a>
+            </div>
         </div>
     </nav>
-    
+
     <!-- Hero Section -->
     <section class="min-h-screen flex items-center justify-center pt-20 px-4">
         <div class="text-center max-w-4xl">
             <div class="floating mb-8">
                 <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center pulse-glow">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    <svg class="w-16 h-16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                     </svg>
                 </div>
             </div>
@@ -291,1469 +133,286 @@
             </h1>
             <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
                 Master the fundamentals of Risk Management in Banking and Insurance. 
-                Based on Paper 20B curriculum from the Institute of Cost Accountants of India.
+                Interactive visualizations and Python programs for hands-on learning.
             </p>
             <div class="flex flex-wrap justify-center gap-4 mb-12">
                 <div class="glass-card px-6 py-3">
-                    <span class="text-cyan-400 font-bold">8</span> Learning Modules
+                    <span class="text-cyan-400 font-bold">8</span> Interactive Chapters
                 </div>
                 <div class="glass-card px-6 py-3">
-                    <span class="text-cyan-400 font-bold">Interactive</span> Visualizations
+                    <span class="text-cyan-400 font-bold">Rich</span> Visualizations
                 </div>
                 <div class="glass-card px-6 py-3">
-                    <span class="text-cyan-400 font-bold">10</span> Quiz Questions
+                    <span class="text-cyan-400 font-bold">Python</span> Code Examples
                 </div>
             </div>
-            <a href="#modules" class="inline-block px-8 py-4 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full font-semibold text-lg hover:shadow-lg hover:shadow-cyan-500/30 transition-all">
+            <a href="#chapters" class="inline-block px-8 py-4 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full font-semibold text-lg hover:shadow-lg hover:shadow-cyan-500/30 transition-all">
                 Start Learning
             </a>
         </div>
     </section>
-    
-    <!-- Modules Section -->
-    <section id="modules" class="scroll-section py-20 px-4">
+
+    <!-- Chapters Section -->
+    <section id="chapters" class="py-20 px-4">
         <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-4 gradient-text">Learning Modules</h2>
-            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">Click on any module to explore the content. Complete all modules to unlock the final quiz challenge.</p>
+            <h2 class="text-4xl font-bold text-center mb-4 gradient-text">Learning Chapters</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">
+                Each chapter includes interactive visualizations and Python code examples. Click any chapter to begin learning.
+            </p>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Module 1 -->
-                <div class="glass-card p-6 cursor-pointer module-card" data-module="1" onclick="openModule(1)">
-                    <div class="module-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                <!-- Chapter 1 -->
+                <a href="chapter1-intro-to-risk/index.html" class="glass-card p-6 relative block">
+                    <div class="chapter-number bg-gradient-to-r from-blue-500 to-cyan-500">1</div>
+                    <div class="module-icon bg-gradient-to-r from-blue-500 to-cyan-500">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Introduction to Risk</h3>
-                    <p class="text-gray-400 text-sm mb-4">Risk vs. Uncertainty, Types of Risk, Risk Management Concepts</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-cyan-400">Module 1</span>
-                        <span class="text-xs text-gray-500" id="module1-status">Not Started</span>
+                    <p class="text-gray-400 text-sm mb-4">Risk vs Uncertainty, Risk Appetite, Key Concepts</p>
+                    <div class="flex items-center gap-2 text-xs text-cyan-400">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Interactive Demo + Python Code
                     </div>
-                </div>
+                </a>
                 
-                <!-- Module 2 -->
-                <div class="glass-card p-6 cursor-pointer module-card" data-module="2" onclick="openModule(2)">
-                    <div class="module-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                <!-- Chapter 2 -->
+                <a href="chapter2-banking-risks/index.html" class="glass-card p-6 relative block">
+                    <div class="chapter-number bg-gradient-to-r from-green-500 to-emerald-500">2</div>
+                    <div class="module-icon bg-gradient-to-r from-green-500 to-emerald-500">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Banking Risks</h3>
-                    <p class="text-gray-400 text-sm mb-4">Credit, Market, Liquidity, Operational, Compliance Risks</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-cyan-400">Module 2</span>
-                        <span class="text-xs text-gray-500" id="module2-status">Not Started</span>
+                    <p class="text-gray-400 text-sm mb-4">7 Types of Banking Risks, VaR Calculator</p>
+                    <div class="flex items-center gap-2 text-xs text-cyan-400">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Risk Wheel + Domino Effect
                     </div>
-                </div>
+                </a>
                 
-                <!-- Module 3 -->
-                <div class="glass-card p-6 cursor-pointer module-card" data-module="3" onclick="openModule(3)">
-                    <div class="module-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                <!-- Chapter 3 -->
+                <a href="chapter3-management-strategies/index.html" class="glass-card p-6 relative block">
+                    <div class="chapter-number bg-gradient-to-r from-yellow-500 to-orange-500">3</div>
+                    <div class="module-icon bg-gradient-to-r from-yellow-500 to-orange-500">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Management Strategies</h3>
-                    <p class="text-gray-400 text-sm mb-4">Avoidance, Diversification, Transfer, Retention, Sharing</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-cyan-400">Module 3</span>
-                        <span class="text-xs text-gray-500" id="module3-status">Not Started</span>
+                    <p class="text-gray-400 text-sm mb-4">6 Strategies, Decision Flowchart, Scenario Game</p>
+                    <div class="flex items-center gap-2 text-xs text-cyan-400">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Strategy Optimizer
                     </div>
-                </div>
+                </a>
                 
-                <!-- Module 4 -->
-                <div class="glass-card p-6 cursor-pointer module-card" data-module="4" onclick="openModule(4)">
-                    <div class="module-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                <!-- Chapter 4 -->
+                <a href="chapter4-credit-risk-npa/index.html" class="glass-card p-6 relative block">
+                    <div class="chapter-number bg-gradient-to-r from-red-500 to-pink-500">4</div>
+                    <div class="module-icon bg-gradient-to-r from-red-500 to-pink-500">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Credit Risk & NPAs</h3>
-                    <p class="text-gray-400 text-sm mb-4">The 5 C's of Credit, 90-day NPA Rule, Asset Classification</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-cyan-400">Module 4</span>
-                        <span class="text-xs text-gray-500" id="module4-status">Not Started</span>
+                    <p class="text-gray-400 text-sm mb-4">5 C's Calculator, 90-Day NPA Rule, Provisioning</p>
+                    <div class="flex items-center gap-2 text-xs text-cyan-400">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Credit Scoring + NPA Classifier
                     </div>
-                </div>
+                </a>
                 
-                <!-- Module 5 -->
-                <div class="glass-card p-6 cursor-pointer module-card" data-module="5" onclick="openModule(5)">
-                    <div class="module-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                <!-- Chapter 5 -->
+                <a href="chapter5-interest-liquidity/index.html" class="glass-card p-6 relative block">
+                    <div class="chapter-number bg-gradient-to-r from-purple-500 to-indigo-500">5</div>
+                    <div class="module-icon bg-gradient-to-r from-purple-500 to-indigo-500">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Interest Rate & Liquidity</h3>
-                    <p class="text-gray-400 text-sm mb-4">Asset-Liability Management, Gap Analysis, ALM Framework</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-cyan-400">Module 5</span>
-                        <span class="text-xs text-gray-500" id="module5-status">Not Started</span>
+                    <p class="text-gray-400 text-sm mb-4">Gap Analysis, LCR/NSFR Gauges, ALM</p>
+                    <div class="flex items-center gap-2 text-xs text-cyan-400">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Gap Simulator + Liquidity Ratios
                     </div>
-                </div>
+                </a>
                 
-                <!-- Module 6 -->
-                <div class="glass-card p-6 cursor-pointer module-card" data-module="6" onclick="openModule(6)">
-                    <div class="module-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                <!-- Chapter 6 -->
+                <a href="chapter6-operational-risk/index.html" class="glass-card p-6 relative block">
+                    <div class="chapter-number bg-gradient-to-r from-orange-500 to-red-500">6</div>
+                    <div class="module-icon bg-gradient-to-r from-orange-500 to-red-500">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Operational Risk</h3>
-                    <p class="text-gray-400 text-sm mb-4">People, Process, System Failures, Basel Norms, Case Studies</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-cyan-400">Module 6</span>
-                        <span class="text-xs text-gray-500" id="module6-status">Not Started</span>
+                    <p class="text-gray-400 text-sm mb-4">Barings Bank Case Study, Basel II Categories</p>
+                    <div class="flex items-center gap-2 text-xs text-cyan-400">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Risk Tracker + Capital Calculator
                     </div>
-                </div>
+                </a>
                 
-                <!-- Module 7 -->
-                <div class="glass-card p-6 cursor-pointer module-card" data-module="7" onclick="openModule(7)">
-                    <div class="module-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                <!-- Chapter 7 -->
+                <a href="chapter7-insurance-principles/index.html" class="glass-card p-6 relative block">
+                    <div class="chapter-number bg-gradient-to-r from-teal-500 to-cyan-500">7</div>
+                    <div class="module-icon bg-gradient-to-r from-teal-500 to-cyan-500">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Insurance Principles</h3>
-                    <p class="text-gray-400 text-sm mb-4">Indemnity, Utmost Good Faith, Insurable Interest, Subrogation</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-cyan-400">Module 7</span>
-                        <span class="text-xs text-gray-500" id="module7-status">Not Started</span>
+                    <p class="text-gray-400 text-sm mb-4">7 Principles, Claim Scenarios, Subrogation Flow</p>
+                    <div class="flex items-center gap-2 text-xs text-cyan-400">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Premium Calculator
                     </div>
-                </div>
+                </a>
                 
-                <!-- Module 8 -->
-                <div class="glass-card p-6 cursor-pointer module-card" data-module="8" onclick="openModule(8)">
-                    <div class="module-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                <!-- Chapter 8 -->
+                <a href="chapter8-insurance-risk/index.html" class="glass-card p-6 relative block">
+                    <div class="chapter-number bg-gradient-to-r from-pink-500 to-rose-500">8</div>
+                    <div class="module-icon bg-gradient-to-r from-pink-500 to-rose-500">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                         </svg>
                     </div>
                     <h3 class="text-xl font-bold mb-2">Insurance Risk</h3>
-                    <p class="text-gray-400 text-sm mb-4">Underwriting, Solvency Margins, IRDAI Regulations</p>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs text-cyan-400">Module 8</span>
-                        <span class="text-xs text-gray-500" id="module8-status">Not Started</span>
+                    <p class="text-gray-400 text-sm mb-4">Solvency Margin, Underwriting, IRDAI Compliance</p>
+                    <div class="flex items-center gap-2 text-xs text-cyan-400">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Solvency Calculator
                     </div>
-                </div>
+                </a>
             </div>
         </div>
     </section>
-    
-    <!-- Module Content Modal -->
-    <div id="moduleModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden overflow-y-auto">
-        <div class="min-h-screen py-20 px-4">
-            <div class="max-w-4xl mx-auto glass-card p-8">
-                <div class="flex justify-between items-center mb-6">
-                    <h2 id="modalTitle" class="text-3xl font-bold gradient-text"></h2>
-                    <button onclick="closeModule()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
-                </div>
-                <div id="modalContent"></div>
-                <div class="mt-8 flex justify-between">
-                    <button onclick="markComplete()" class="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg font-semibold hover:shadow-lg transition-all">
-                        Mark as Complete
-                    </button>
-                    <button onclick="closeModule()" class="px-6 py-3 border border-gray-600 rounded-lg hover:border-cyan-400 transition-all">
-                        Close
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Risk Heat Map Section -->
-    <section id="heatmap" class="scroll-section py-20 px-4 bg-black/20">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-4 gradient-text">Risk Heat Map</h2>
-            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">Click on any cell to learn about risk management strategies based on Impact vs. Likelihood assessment.</p>
-            
-            <div class="glass-card p-8">
-                <div class="grid grid-cols-4 gap-4">
-                    <!-- Header Row -->
-                    <div class="text-center font-bold text-gray-400"></div>
-                    <div class="text-center font-bold text-cyan-400">Low Impact</div>
-                    <div class="text-center font-bold text-cyan-400">Medium Impact</div>
-                    <div class="text-center font-bold text-cyan-400">High Impact</div>
-                    
-                    <!-- High Likelihood Row -->
-                    <div class="text-right font-bold text-cyan-400 flex items-center justify-end pr-4">High<br>Likelihood</div>
-                    <div class="heat-map-cell risk-medium" onclick="showHeatmapInfo('high-low')">
-                        <span>Transfer<br>Risk</span>
-                    </div>
-                    <div class="heat-map-cell risk-high" onclick="showHeatmapInfo('high-medium')">
-                        <span>Mitigate<br>& Monitor</span>
-                    </div>
-                    <div class="heat-map-cell risk-high" onclick="showHeatmapInfo('high-high')">
-                        <span>Avoid<br>Risk</span>
-                    </div>
-                    
-                    <!-- Medium Likelihood Row -->
-                    <div class="text-right font-bold text-cyan-400 flex items-center justify-end pr-4">Medium<br>Likelihood</div>
-                    <div class="heat-map-cell risk-low" onclick="showHeatmapInfo('medium-low')">
-                        <span>Accept<br>Risk</span>
-                    </div>
-                    <div class="heat-map-cell risk-medium" onclick="showHeatmapInfo('medium-medium')">
-                        <span>Share<br>Risk</span>
-                    </div>
-                    <div class="heat-map-cell risk-high" onclick="showHeatmapInfo('medium-high')">
-                        <span>Reduce<br>Risk</span>
-                    </div>
-                    
-                    <!-- Low Likelihood Row -->
-                    <div class="text-right font-bold text-cyan-400 flex items-center justify-end pr-4">Low<br>Likelihood</div>
-                    <div class="heat-map-cell risk-low" onclick="showHeatmapInfo('low-low')">
-                        <span>Retain<br>Risk</span>
-                    </div>
-                    <div class="heat-map-cell risk-low" onclick="showHeatmapInfo('low-medium')">
-                        <span>Monitor<br>Risk</span>
-                    </div>
-                    <div class="heat-map-cell risk-medium" onclick="showHeatmapInfo('low-high')">
-                        <span>Insure<br>Risk</span>
-                    </div>
-                </div>
-                
-                <!-- Heat Map Info Panel -->
-                <div id="heatmapInfo" class="mt-8 p-6 bg-black/30 rounded-xl hidden">
-                    <h4 id="heatmapTitle" class="text-xl font-bold mb-3 gradient-text"></h4>
-                    <p id="heatmapDescription" class="text-gray-300"></p>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- Risk Cycle Animation Section -->
-    <section id="cycle" class="scroll-section py-20 px-4">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-4 gradient-text">Risk Management Cycle</h2>
-            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">The continuous process of managing risk involves four key stages. Watch the animation to understand the cycle.</p>
-            
-            <div class="flex flex-col lg:flex-row items-center justify-center gap-12">
-                <!-- SVG Animation -->
-                <div class="relative">
-                    <svg class="risk-cycle-svg" viewBox="0 0 300 300">
-                        <!-- Outer Circle -->
-                        <circle cx="150" cy="150" r="120" fill="none" stroke="rgba(0, 212, 255, 0.2)" stroke-width="4"/>
-                        
-                        <!-- Animated Arc -->
-                        <circle cx="150" cy="150" r="120" fill="none" stroke="url(#cycleGradient)" stroke-width="4" 
-                                stroke-dasharray="754" stroke-dashoffset="754" id="cycleArc"
-                                transform="rotate(-90 150 150)"/>
-                        
-                        <!-- Gradient Definition -->
-                        <defs>
-                            <linearGradient id="cycleGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" style="stop-color:#00d4ff"/>
-                                <stop offset="100%" style="stop-color:#4facfe"/>
-                            </linearGradient>
-                        </defs>
-                        
-                        <!-- Step Circles -->
-                        <g id="step1" class="cycle-step" onclick="highlightStep(1)">
-                            <circle cx="150" cy="30" r="25" fill="currentColor"/>
-                            <text x="150" y="35" text-anchor="middle" fill="white" font-size="10" font-weight="bold">IDENTIFY</text>
-                        </g>
-                        
-                        <g id="step2" class="cycle-step" onclick="highlightStep(2)">
-                            <circle cx="270" cy="150" r="25" fill="currentColor"/>
-                            <text x="270" y="155" text-anchor="middle" fill="white" font-size="10" font-weight="bold">ASSESS</text>
-                        </g>
-                        
-                        <g id="step3" class="cycle-step" onclick="highlightStep(3)">
-                            <circle cx="150" cy="270" r="25" fill="currentColor"/>
-                            <text x="150" y="275" text-anchor="middle" fill="white" font-size="10" font-weight="bold">MANAGE</text>
-                        </g>
-                        
-                        <g id="step4" class="cycle-step" onclick="highlightStep(4)">
-                            <circle cx="30" cy="150" r="25" fill="currentColor"/>
-                            <text x="30" y="155" text-anchor="middle" fill="white" font-size="10" font-weight="bold">MEASURE</text>
-                        </g>
-                        
-                        <!-- Center Text -->
-                        <text x="150" y="145" text-anchor="middle" fill="white" font-size="14" font-weight="bold">RISK</text>
-                        <text x="150" y="165" text-anchor="middle" fill="white" font-size="14" font-weight="bold">CYCLE</text>
+
+    <!-- Certifications CTA -->
+    <section class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-card p-8 text-center">
+                <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center mb-6">
+                    <svg class="w-10 h-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
                     </svg>
                 </div>
-                
-                <!-- Step Descriptions -->
-                <div class="glass-card p-6 max-w-md">
-                    <div id="cycleDescription">
-                        <h4 class="text-xl font-bold mb-4 gradient-text">Click a step to learn more</h4>
-                        <p class="text-gray-400">The Risk Management Cycle is a continuous process that helps organizations systematically identify, assess, manage, and measure risks.</p>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="flex justify-center mt-8">
-                <button onclick="animateCycle()" class="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg font-semibold hover:shadow-lg transition-all">
-                    Play Animation
-                </button>
+                <h2 class="text-3xl font-bold mb-4 gradient-text">Ready for Certification?</h2>
+                <p class="text-gray-400 mb-6 max-w-xl mx-auto">
+                    After completing all chapters, you'll be well-prepared for professional certifications like JAIIB, CAIIB, FRM, CMA, and more.
+                </p>
+                <a href="certifications/index.html" class="inline-block px-8 py-4 bg-gradient-to-r from-yellow-400 to-orange-500 rounded-full font-semibold text-lg hover:shadow-lg transition-all">
+                    View Certifications
+                </a>
             </div>
         </div>
     </section>
-    
-    <!-- Certifications Section -->
-    <section id="certifications" class="scroll-section py-20 px-4 bg-black/20">
+
+    <!-- Features Section -->
+    <section class="py-20 px-4 bg-black/20">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-4 gradient-text">Professional Certifications</h2>
-            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">After completing this masterclass, you'll be well-prepared for these industry-recognized certifications.</p>
+            <h2 class="text-3xl font-bold text-center mb-12 gradient-text">What You'll Learn</h2>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Banking Certifications -->
-                <div class="cert-card">
-                    <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">JAIIB</h3>
-                    <p class="text-gray-400 text-sm mb-3">Junior Associate of Indian Institute of Bankers</p>
-                    <ul class="text-sm text-gray-300 space-y-1">
-                        <li>Foundation level banking certification</li>
-                        <li>Covers banking principles & operations</li>
-                        <li>Offered by IIBF</li>
-                    </ul>
-                    <div class="mt-4 pt-4 border-t border-gray-700">
-                        <span class="text-xs text-cyan-400">Difficulty: Beginner</span>
-                    </div>
+                    <h3 class="text-xl font-bold mb-2">Risk Fundamentals</h3>
+                    <p class="text-gray-400 text-sm">Understand the difference between risk and uncertainty, learn risk classification, and master risk management frameworks.</p>
                 </div>
                 
-                <div class="cert-card">
-                    <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">CAIIB</h3>
-                    <p class="text-gray-400 text-sm mb-3">Certified Associate of Indian Institute of Bankers</p>
-                    <ul class="text-sm text-gray-300 space-y-1">
-                        <li>Advanced banking certification</li>
-                        <li>Risk Management elective available</li>
-                        <li>Prerequisite: JAIIB</li>
-                    </ul>
-                    <div class="mt-4 pt-4 border-t border-gray-700">
-                        <span class="text-xs text-cyan-400">Difficulty: Intermediate</span>
-                    </div>
+                    <h3 class="text-xl font-bold mb-2">Banking & Insurance</h3>
+                    <p class="text-gray-400 text-sm">Deep dive into credit risk, market risk, operational risk, insurance principles, and regulatory requirements.</p>
                 </div>
                 
-                <div class="cert-card">
-                    <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center mb-4">
+                        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-bold mb-2">FRM</h3>
-                    <p class="text-gray-400 text-sm mb-3">Financial Risk Manager by GARP</p>
-                    <ul class="text-sm text-gray-300 space-y-1">
-                        <li>Globally recognized certification</li>
-                        <li>Two-part examination</li>
-                        <li>Focus on risk management practices</li>
-                    </ul>
-                    <div class="mt-4 pt-4 border-t border-gray-700">
-                        <span class="text-xs text-cyan-400">Difficulty: Advanced</span>
-                    </div>
-                </div>
-                
-                <!-- Insurance Certifications -->
-                <div class="cert-card">
-                    <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Licentiate (LIII)</h3>
-                    <p class="text-gray-400 text-sm mb-3">Insurance Institute of India</p>
-                    <ul class="text-sm text-gray-300 space-y-1">
-                        <li>Entry-level insurance certification</li>
-                        <li>Covers insurance fundamentals</li>
-                        <li>Recognized by IRDAI</li>
-                    </ul>
-                    <div class="mt-4 pt-4 border-t border-gray-700">
-                        <span class="text-xs text-green-400">Difficulty: Beginner</span>
-                    </div>
-                </div>
-                
-                <div class="cert-card">
-                    <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Associate (AIII)</h3>
-                    <p class="text-gray-400 text-sm mb-3">Insurance Institute of India</p>
-                    <ul class="text-sm text-gray-300 space-y-1">
-                        <li>Intermediate insurance certification</li>
-                        <li>Specialized tracks available</li>
-                        <li>Prerequisite: Licentiate</li>
-                    </ul>
-                    <div class="mt-4 pt-4 border-t border-gray-700">
-                        <span class="text-xs text-green-400">Difficulty: Intermediate</span>
-                    </div>
-                </div>
-                
-                <div class="cert-card">
-                    <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">Fellowship (FIII)</h3>
-                    <p class="text-gray-400 text-sm mb-3">Insurance Institute of India</p>
-                    <ul class="text-sm text-gray-300 space-y-1">
-                        <li>Highest insurance qualification</li>
-                        <li>Expert-level knowledge</li>
-                        <li>Prerequisite: Associate</li>
-                    </ul>
-                    <div class="mt-4 pt-4 border-t border-gray-700">
-                        <span class="text-xs text-green-400">Difficulty: Advanced</span>
-                    </div>
-                </div>
-                
-                <!-- Cost Accounting & Finance -->
-                <div class="cert-card">
-                    <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-purple-400 to-pink-500 flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">CMA India</h3>
-                    <p class="text-gray-400 text-sm mb-3">Cost and Management Accountant</p>
-                    <ul class="text-sm text-gray-300 space-y-1">
-                        <li>Paper 20B is part of this curriculum</li>
-                        <li>Offered by ICMAI</li>
-                        <li>Comprehensive finance qualification</li>
-                    </ul>
-                    <div class="mt-4 pt-4 border-t border-gray-700">
-                        <span class="text-xs text-purple-400">Difficulty: Advanced</span>
-                    </div>
-                </div>
-                
-                <div class="cert-card">
-                    <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-purple-400 to-pink-500 flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">CFA</h3>
-                    <p class="text-gray-400 text-sm mb-3">Chartered Financial Analyst</p>
-                    <ul class="text-sm text-gray-300 space-y-1">
-                        <li>Globally prestigious certification</li>
-                        <li>Three-level examination</li>
-                        <li>Risk management is key component</li>
-                    </ul>
-                    <div class="mt-4 pt-4 border-t border-gray-700">
-                        <span class="text-xs text-purple-400">Difficulty: Advanced</span>
-                    </div>
-                </div>
-                
-                <div class="cert-card">
-                    <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-purple-400 to-pink-500 flex items-center justify-center mb-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                    </div>
-                    <h3 class="text-xl font-bold mb-2">PRM</h3>
-                    <p class="text-gray-400 text-sm mb-3">Professional Risk Manager by PRMIA</p>
-                    <ul class="text-sm text-gray-300 space-y-1">
-                        <li>Four-exam certification</li>
-                        <li>Focus on risk management</li>
-                        <li>Self-paced learning</li>
-                    </ul>
-                    <div class="mt-4 pt-4 border-t border-gray-700">
-                        <span class="text-xs text-purple-400">Difficulty: Advanced</span>
-                    </div>
+                    <h3 class="text-xl font-bold mb-2">Practical Python</h3>
+                    <p class="text-gray-400 text-sm">Apply concepts with real Python code for VaR calculation, credit scoring, gap analysis, and solvency calculations.</p>
                 </div>
             </div>
         </div>
     </section>
-    
-    <!-- Quiz Section -->
-    <section id="quiz" class="scroll-section py-20 px-4">
-        <div class="max-w-3xl mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-4 gradient-text">Risk Manager Challenge</h2>
-            <p class="text-gray-400 text-center mb-12">Test your knowledge with 10 questions. Score 70% or higher to pass!</p>
-            
-            <div class="glass-card p-8">
-                <div id="quizContainer">
-                    <div id="quizStart" class="text-center">
-                        <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center mb-6">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                            </svg>
-                        </div>
-                        <h3 class="text-2xl font-bold mb-4">Ready to Test Your Knowledge?</h3>
-                        <p class="text-gray-400 mb-6">Complete all modules first for the best results. The quiz covers all 8 modules.</p>
-                        <button onclick="startQuiz()" class="px-8 py-4 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg font-semibold text-lg hover:shadow-lg transition-all">
-                            Start Quiz
-                        </button>
-                    </div>
-                    
-                    <div id="quizQuestions" class="hidden">
-                        <div class="flex justify-between items-center mb-6">
-                            <span class="text-sm text-gray-400">Question <span id="currentQuestion">1</span>/10</span>
-                            <span class="text-sm text-cyan-400">Score: <span id="currentScore">0</span></span>
-                        </div>
-                        <div class="w-full bg-gray-700 rounded-full h-2 mb-6">
-                            <div id="quizProgress" class="bg-gradient-to-r from-cyan-400 to-blue-500 h-2 rounded-full transition-all" style="width: 10%"></div>
-                        </div>
-                        <h3 id="questionText" class="text-xl font-bold mb-6"></h3>
-                        <div id="optionsContainer"></div>
-                        <button id="nextBtn" onclick="nextQuestion()" class="mt-6 px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg font-semibold hover:shadow-lg transition-all hidden">
-                            Next Question
-                        </button>
-                    </div>
-                    
-                    <div id="quizResults" class="hidden text-center">
-                        <div id="resultIcon" class="w-24 h-24 mx-auto rounded-full flex items-center justify-center mb-6"></div>
-                        <h3 id="resultTitle" class="text-3xl font-bold mb-4"></h3>
-                        <p id="resultText" class="text-gray-400 mb-6"></p>
-                        <div class="text-5xl font-bold gradient-text mb-6"><span id="finalScore">0</span>/10</div>
-                        <button onclick="restartQuiz()" class="px-8 py-4 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg font-semibold text-lg hover:shadow-lg transition-all">
-                            Try Again
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
+
     <!-- Footer -->
-    <footer class="py-12 px-4 border-t border-gray-800">
+    <footer class="py-8 px-4 border-t border-white/10">
         <div class="max-w-6xl mx-auto text-center">
-            <div class="flex justify-center items-center gap-4 mb-6">
-                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                </div>
-                <span class="text-xl font-bold gradient-text">Financial Risk Masterclass</span>
-            </div>
-            <p class="text-gray-400 mb-4">Based on Paper 20B: Risk Management in Banking and Insurance</p>
-            <p class="text-gray-500 text-sm">Content sourced from The Institute of Cost Accountants of India (ICMAI)</p>
+            <p class="text-gray-500 mb-2">Financial Risk Masterclass | Based on Paper 20B</p>
+            <p class="text-gray-600 text-sm">Institute of Cost Accountants of India (ICMAI)</p>
         </div>
     </footer>
 
     <script>
-        // Module Content Data
-        const moduleContent = {
-            1: {
-                title: "Introduction to Risk",
-                content: `
-                    <div class="space-y-6">
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">What is Risk?</h4>
-                            <p class="text-gray-300 mb-4">Risk is the possibility of an adverse outcome or the chance of a loss. In finance, risk represents the uncertainty of returns and the potential for financial loss.</p>
-                            <p class="text-gray-300">Banks are in the business of taking risk for profit - this differs from other industries. Without good risk management, banks would fail with disastrous consequences.</p>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Risk vs. Uncertainty</h4>
-                            <div class="grid md:grid-cols-2 gap-4">
-                                <div class="p-4 border border-cyan-400/30 rounded-lg">
-                                    <h5 class="font-bold mb-2">Risk</h5>
-                                    <p class="text-gray-400 text-sm">Measurable uncertainty where probabilities can be assigned to outcomes. Example: Rolling a dice - you know there's a 1/6 chance for each number.</p>
-                                </div>
-                                <div class="p-4 border border-cyan-400/30 rounded-lg">
-                                    <h5 class="font-bold mb-2">Uncertainty</h5>
-                                    <p class="text-gray-400 text-sm">Unmeasurable situations where probabilities cannot be assigned. Example: Impact of a new technology on markets.</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Key Concepts</h4>
-                            <ul class="space-y-2 text-gray-300">
-                                <li><span class="glossary-term">Objective Risk<span class="glossary-tooltip">The relative variation of actual loss from expected loss. Decreases as the number of exposures increases.</span></span> - Measurable variation from expected outcomes</li>
-                                <li><span class="glossary-term">Subjective Risk<span class="glossary-tooltip">Uncertainty based on a person's mental condition or state of mind.</span></span> - Personal perception of risk</li>
-                                <li><span class="glossary-term">Hazard<span class="glossary-tooltip">A condition that creates or increases the chance of loss. Has an inherent tendency to amplify the degree of risk.</span></span> - Conditions that increase loss probability</li>
-                                <li><span class="glossary-term">Peril<span class="glossary-tooltip">The cause of a possible loss. Examples include fire, theft, earthquake, flood.</span></span> - The actual cause of loss</li>
-                            </ul>
-                        </div>
-                    </div>
-                `
-            },
-            2: {
-                title: "Banking Risks",
-                content: `
-                    <div class="space-y-6">
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Types of Banking Risks</h4>
-                            <p class="text-gray-300 mb-4">Banks face multiple types of risks that must be carefully managed to ensure stability and profitability.</p>
-                        </div>
-                        
-                        <div class="grid md:grid-cols-2 gap-4">
-                            <div class="bg-black/30 p-4 rounded-xl border-l-4 border-red-500">
-                                <h5 class="font-bold mb-2 text-red-400">Credit Risk</h5>
-                                <p class="text-gray-400 text-sm">The risk that a borrower fails to repay a loan or meet contractual obligations. This is the most significant risk for banks.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-4 rounded-xl border-l-4 border-yellow-500">
-                                <h5 class="font-bold mb-2 text-yellow-400">Market Risk</h5>
-                                <p class="text-gray-400 text-sm">Risk of losses due to changes in market prices including interest rates, equity prices, foreign exchange rates, and commodity prices.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-4 rounded-xl border-l-4 border-blue-500">
-                                <h5 class="font-bold mb-2 text-blue-400">Liquidity Risk</h5>
-                                <p class="text-gray-400 text-sm">The risk that a bank cannot meet its financial obligations when they come due without incurring unacceptable losses.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-4 rounded-xl border-l-4 border-orange-500">
-                                <h5 class="font-bold mb-2 text-orange-400">Operational Risk</h5>
-                                <p class="text-gray-400 text-sm">Risk of loss from inadequate or failed internal processes, people, systems, or external events.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-4 rounded-xl border-l-4 border-purple-500">
-                                <h5 class="font-bold mb-2 text-purple-400">Compliance Risk</h5>
-                                <p class="text-gray-400 text-sm">Risk of legal or regulatory sanctions, financial loss, or reputation damage due to failure to comply with laws and regulations.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-4 rounded-xl border-l-4 border-pink-500">
-                                <h5 class="font-bold mb-2 text-pink-400">Reputational Risk</h5>
-                                <p class="text-gray-400 text-sm">Risk of damage to a bank's reputation resulting in loss of revenue, increased costs, or destruction of shareholder value.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-4 rounded-xl border-l-4 border-green-500 md:col-span-2">
-                                <h5 class="font-bold mb-2 text-green-400">Business/Strategic Risk</h5>
-                                <p class="text-gray-400 text-sm">Risk arising from adverse business decisions, improper implementation of decisions, or lack of responsiveness to industry changes.</p>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            3: {
-                title: "Risk Management Strategies",
-                content: `
-                    <div class="space-y-6">
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Six Key Strategies</h4>
-                            <p class="text-gray-300 mb-4">Organizations use various strategies to manage risk effectively. The choice depends on the nature of risk, cost-benefit analysis, and organizational risk appetite.</p>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <div class="bg-black/30 p-5 rounded-xl">
-                                <div class="flex items-center gap-3 mb-3">
-                                    <div class="w-10 h-10 rounded-lg bg-red-500/20 flex items-center justify-center">
-                                        <span class="text-red-400 font-bold">1</span>
-                                    </div>
-                                    <h5 class="font-bold text-red-400">Risk Avoidance</h5>
-                                </div>
-                                <p class="text-gray-400 text-sm">Eliminating the risk entirely by not engaging in the activity. This method reduces the chance of loss to zero but may also eliminate potential gains.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-5 rounded-xl">
-                                <div class="flex items-center gap-3 mb-3">
-                                    <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                                        <span class="text-blue-400 font-bold">2</span>
-                                    </div>
-                                    <h5 class="font-bold text-blue-400">Risk Diversification</h5>
-                                </div>
-                                <p class="text-gray-400 text-sm">Spreading risk across different assets, sectors, or geographies. "Don't put all your eggs in one basket" - reduces unsystematic risk.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-5 rounded-xl">
-                                <div class="flex items-center gap-3 mb-3">
-                                    <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center">
-                                        <span class="text-green-400 font-bold">3</span>
-                                    </div>
-                                    <h5 class="font-bold text-green-400">Risk Transfer</h5>
-                                </div>
-                                <p class="text-gray-400 text-sm">Shifting risk to another party through insurance, hedging, or contractual agreements. Common in "excess-of-loss" or "stop-loss" contracts.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-5 rounded-xl">
-                                <div class="flex items-center gap-3 mb-3">
-                                    <div class="w-10 h-10 rounded-lg bg-yellow-500/20 flex items-center justify-center">
-                                        <span class="text-yellow-400 font-bold">4</span>
-                                    </div>
-                                    <h5 class="font-bold text-yellow-400">Risk Retention</h5>
-                                </div>
-                                <p class="text-gray-400 text-sm">Accepting and absorbing the risk internally. Finances the loss by retaining operating revenues and earnings. Suitable for low-impact, low-likelihood risks.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-5 rounded-xl">
-                                <div class="flex items-center gap-3 mb-3">
-                                    <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
-                                        <span class="text-purple-400 font-bold">5</span>
-                                    </div>
-                                    <h5 class="font-bold text-purple-400">Risk Sharing</h5>
-                                </div>
-                                <p class="text-gray-400 text-sm">Distributing risk among multiple parties. In risk combination strategy, risks are retained in proportion so that overall risk is reduced.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-5 rounded-xl">
-                                <div class="flex items-center gap-3 mb-3">
-                                    <div class="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center">
-                                        <span class="text-cyan-400 font-bold">6</span>
-                                    </div>
-                                    <h5 class="font-bold text-cyan-400">Loss Control</h5>
-                                </div>
-                                <p class="text-gray-400 text-sm">Implementing measures to reduce the frequency or severity of losses. Includes loss prevention (reducing frequency) and loss reduction (minimizing impact).</p>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            4: {
-                title: "Credit Risk & NPAs",
-                content: `
-                    <div class="space-y-6">
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">The 5 C's of Credit</h4>
-                            <p class="text-gray-300 mb-4">Banks evaluate creditworthiness using five key factors:</p>
-                            <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-                                <div class="text-center p-3 bg-cyan-500/10 rounded-lg">
-                                    <div class="text-2xl font-bold text-cyan-400 mb-1">C</div>
-                                    <div class="text-sm">Character</div>
-                                </div>
-                                <div class="text-center p-3 bg-cyan-500/10 rounded-lg">
-                                    <div class="text-2xl font-bold text-cyan-400 mb-1">C</div>
-                                    <div class="text-sm">Capacity</div>
-                                </div>
-                                <div class="text-center p-3 bg-cyan-500/10 rounded-lg">
-                                    <div class="text-2xl font-bold text-cyan-400 mb-1">C</div>
-                                    <div class="text-sm">Capital</div>
-                                </div>
-                                <div class="text-center p-3 bg-cyan-500/10 rounded-lg">
-                                    <div class="text-2xl font-bold text-cyan-400 mb-1">C</div>
-                                    <div class="text-sm">Collateral</div>
-                                </div>
-                                <div class="text-center p-3 bg-cyan-500/10 rounded-lg">
-                                    <div class="text-2xl font-bold text-cyan-400 mb-1">C</div>
-                                    <div class="text-sm">Conditions</div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Non-Performing Assets (NPAs)</h4>
-                            <div class="bg-red-500/10 border border-red-500/30 p-4 rounded-lg mb-4">
-                                <h5 class="font-bold text-red-400 mb-2">90-Day NPA Rule</h5>
-                                <p class="text-gray-300 text-sm">An asset becomes non-performing when it ceases to generate income for the bank. A loan is classified as NPA if interest or principal remains overdue for more than 90 days.</p>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">NPA Classification</h4>
-                            <div class="space-y-3">
-                                <div class="flex items-center gap-4 p-3 bg-yellow-500/10 rounded-lg">
-                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                                    <div>
-                                        <span class="font-bold text-yellow-400">Sub-standard Assets</span>
-                                        <p class="text-gray-400 text-sm">NPA for less than 12 months</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-4 p-3 bg-orange-500/10 rounded-lg">
-                                    <div class="w-3 h-3 rounded-full bg-orange-500"></div>
-                                    <div>
-                                        <span class="font-bold text-orange-400">Doubtful Assets</span>
-                                        <p class="text-gray-400 text-sm">NPA for more than 12 months</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-4 p-3 bg-red-500/10 rounded-lg">
-                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                                    <div>
-                                        <span class="font-bold text-red-400">Loss Assets</span>
-                                        <p class="text-gray-400 text-sm">Identified as uncollectible by bank/auditors/RBI</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">NPA Management Options</h4>
-                            <ul class="space-y-2 text-gray-300 text-sm">
-                                <li>Restructuring of loans</li>
-                                <li>Recovery through legal proceedings</li>
-                                <li>Sale to Asset Reconstruction Companies (ARCs)</li>
-                                <li>One-time settlement (OTS)</li>
-                                <li>Write-off of bad debts</li>
-                            </ul>
-                        </div>
-                    </div>
-                `
-            },
-            5: {
-                title: "Interest Rate & Liquidity Risk",
-                content: `
-                    <div class="space-y-6">
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Interest Rate Risk</h4>
-                            <p class="text-gray-300 mb-4">Interest Rate Risk in the Banking Book (IRRBB) arises because interest rates can vary significantly over time, while banking typically involves intermediation activity that produces exposures to both maturity mismatch and rate mismatch.</p>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Asset-Liability Management (ALM)</h4>
-                            <p class="text-gray-300 mb-4">ALM is a comprehensive framework for measuring, monitoring, and managing liquidity, interest rate, foreign exchange, and equity risks.</p>
-                            <div class="grid md:grid-cols-2 gap-4">
-                                <div class="p-4 border border-cyan-400/30 rounded-lg">
-                                    <h5 class="font-bold mb-2 text-cyan-400">ALCO</h5>
-                                    <p class="text-gray-400 text-sm">Asset-Liability Management Committee - the top operational unit for managing the balance sheet within performance/risk parameters.</p>
-                                </div>
-                                <div class="p-4 border border-cyan-400/30 rounded-lg">
-                                    <h5 class="font-bold mb-2 text-cyan-400">Middle Office</h5>
-                                    <p class="text-gray-400 text-sm">Independent unit that tracks market risk in real-time, separate from Treasury Department.</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Gap Analysis</h4>
-                            <p class="text-gray-300 mb-4">A technique to measure interest rate risk by comparing rate-sensitive assets (RSA) with rate-sensitive liabilities (RSL).</p>
-                            <div class="bg-cyan-500/10 p-4 rounded-lg">
-                                <p class="text-center font-mono text-cyan-400">Gap = RSA - RSL</p>
-                                <div class="mt-3 text-sm text-gray-400">
-                                    <p><strong>Positive Gap:</strong> Assets reprice faster than liabilities - benefits from rising rates</p>
-                                    <p><strong>Negative Gap:</strong> Liabilities reprice faster than assets - benefits from falling rates</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Liquidity Risk Types</h4>
-                            <div class="grid md:grid-cols-2 gap-4">
-                                <div class="p-4 bg-blue-500/10 rounded-lg">
-                                    <h5 class="font-bold mb-2 text-blue-400">Funding Liquidity Risk</h5>
-                                    <p class="text-gray-400 text-sm">Risk that a bank cannot efficiently meet expected and unexpected cash flow needs.</p>
-                                </div>
-                                <div class="p-4 bg-purple-500/10 rounded-lg">
-                                    <h5 class="font-bold mb-2 text-purple-400">Market Liquidity Risk</h5>
-                                    <p class="text-gray-400 text-sm">Risk that a bank cannot easily offset positions without significantly affecting market price.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            6: {
-                title: "Operational Risk",
-                content: `
-                    <div class="space-y-6">
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Definition</h4>
-                            <p class="text-gray-300">Operational risk is the risk of loss resulting from inadequate or failed internal processes, people, and systems, or from external events. This includes legal risk but excludes strategic and reputational risk.</p>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Sources of Operational Risk</h4>
-                            <div class="grid md:grid-cols-3 gap-4">
-                                <div class="p-4 bg-red-500/10 rounded-lg text-center">
-                                    <div class="text-3xl mb-2">People</div>
-                                    <p class="text-gray-400 text-sm">Human errors, fraud, inadequate training, key person dependency</p>
-                                </div>
-                                <div class="p-4 bg-yellow-500/10 rounded-lg text-center">
-                                    <div class="text-3xl mb-2">Process</div>
-                                    <p class="text-gray-400 text-sm">Failed procedures, documentation errors, compliance failures</p>
-                                </div>
-                                <div class="p-4 bg-blue-500/10 rounded-lg text-center">
-                                    <div class="text-3xl mb-2">Systems</div>
-                                    <p class="text-gray-400 text-sm">IT failures, cyber attacks, data breaches, system downtime</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Case Study: Barings Bank (1995)</h4>
-                            <div class="bg-red-500/10 border border-red-500/30 p-4 rounded-lg">
-                                <p class="text-gray-300 mb-3">One of the most famous operational risk failures in banking history.</p>
-                                <ul class="space-y-2 text-gray-400 text-sm">
-                                    <li><strong>What happened:</strong> Nick Leeson, a derivatives trader, accumulated $1.3 billion in losses through unauthorized trading</li>
-                                    <li><strong>Root cause:</strong> Lack of segregation of duties - Leeson controlled both trading and back-office operations</li>
-                                    <li><strong>Result:</strong> 233-year-old bank collapsed and was sold for 1</li>
-                                    <li><strong>Lesson:</strong> Importance of internal controls, segregation of duties, and independent risk monitoring</li>
-                                </ul>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Basel Approaches for Operational Risk</h4>
-                            <div class="space-y-3">
-                                <div class="p-3 bg-green-500/10 rounded-lg">
-                                    <span class="font-bold text-green-400">Basic Indicator Approach (BIA)</span>
-                                    <p class="text-gray-400 text-sm">Capital = 15% of average gross income over 3 years</p>
-                                </div>
-                                <div class="p-3 bg-yellow-500/10 rounded-lg">
-                                    <span class="font-bold text-yellow-400">Standardized Approach (TSA)</span>
-                                    <p class="text-gray-400 text-sm">Different percentages (12-18%) applied to 8 business lines</p>
-                                </div>
-                                <div class="p-3 bg-red-500/10 rounded-lg">
-                                    <span class="font-bold text-red-400">Advanced Measurement Approach (AMA)</span>
-                                    <p class="text-gray-400 text-sm">Banks use internal models with regulatory approval</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            7: {
-                title: "Insurance Principles",
-                content: `
-                    <div class="space-y-6">
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Fundamental Principles of Insurance</h4>
-                            <p class="text-gray-300 mb-4">Insurance contracts are governed by several fundamental principles that ensure fairness and validity.</p>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <div class="bg-black/30 p-5 rounded-xl border-l-4 border-cyan-500">
-                                <h5 class="font-bold text-cyan-400 mb-2">1. Principle of Indemnity</h5>
-                                <p class="text-gray-400 text-sm">Insurance compensates the insured for actual loss suffered, no more, no less. The insured should not profit from insurance - only be restored to the pre-loss financial position.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-5 rounded-xl border-l-4 border-blue-500">
-                                <h5 class="font-bold text-blue-400 mb-2">2. Principle of Utmost Good Faith (Uberrimae Fidei)</h5>
-                                <p class="text-gray-400 text-sm">Both parties must disclose all material facts honestly. The insured must reveal all relevant information that could affect the insurer's decision to accept the risk or set the premium.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-5 rounded-xl border-l-4 border-green-500">
-                                <h5 class="font-bold text-green-400 mb-2">3. Principle of Insurable Interest</h5>
-                                <p class="text-gray-400 text-sm">The insured must have a financial interest in the subject matter of insurance. You can only insure something where you would suffer a financial loss if it were damaged or lost.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-5 rounded-xl border-l-4 border-yellow-500">
-                                <h5 class="font-bold text-yellow-400 mb-2">4. Principle of Subrogation</h5>
-                                <p class="text-gray-400 text-sm">After paying a claim, the insurer acquires the right to recover the loss from the third party responsible. This prevents the insured from receiving double compensation.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-5 rounded-xl border-l-4 border-purple-500">
-                                <h5 class="font-bold text-purple-400 mb-2">5. Principle of Contribution</h5>
-                                <p class="text-gray-400 text-sm">If multiple insurers cover the same risk, each contributes proportionally to the loss. Prevents over-insurance and double recovery.</p>
-                            </div>
-                            
-                            <div class="bg-black/30 p-5 rounded-xl border-l-4 border-pink-500">
-                                <h5 class="font-bold text-pink-400 mb-2">6. Principle of Proximate Cause</h5>
-                                <p class="text-gray-400 text-sm">The insurer is liable only if the proximate (nearest) cause of loss is an insured peril. The dominant or effective cause of loss determines coverage.</p>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            8: {
-                title: "Insurance Risk Management",
-                content: `
-                    <div class="space-y-6">
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Types of Insurance Risks</h4>
-                            <div class="grid md:grid-cols-2 gap-4">
-                                <div class="p-4 bg-red-500/10 rounded-lg">
-                                    <h5 class="font-bold text-red-400 mb-2">Underwriting Risk</h5>
-                                    <p class="text-gray-400 text-sm">Risk that premiums collected will be insufficient to cover claims and expenses.</p>
-                                </div>
-                                <div class="p-4 bg-blue-500/10 rounded-lg">
-                                    <h5 class="font-bold text-blue-400 mb-2">Portfolio Risk</h5>
-                                    <p class="text-gray-400 text-sm">Risk from concentration in specific types of policies or geographic areas.</p>
-                                </div>
-                                <div class="p-4 bg-yellow-500/10 rounded-lg">
-                                    <h5 class="font-bold text-yellow-400 mb-2">Solvency Risk</h5>
-                                    <p class="text-gray-400 text-sm">Risk that the insurer cannot meet its financial obligations to policyholders.</p>
-                                </div>
-                                <div class="p-4 bg-green-500/10 rounded-lg">
-                                    <h5 class="font-bold text-green-400 mb-2">Market Risk</h5>
-                                    <p class="text-gray-400 text-sm">Risk from changes in interest rates, equity prices, and other market factors affecting investments.</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Solvency Margin</h4>
-                            <div class="bg-cyan-500/10 p-4 rounded-lg mb-4">
-                                <p class="text-gray-300"><span class="glossary-term">Solvency Margin<span class="glossary-tooltip">The excess of assets over liabilities of an insurance company. Equivalent to Net Worth, indicating financial health.</span></span> denotes the excess of assets over liabilities. As per IRDAI Regulations, the minimum statutory solvency ratio must be <strong class="text-cyan-400">1.5</strong> at all times.</p>
-                            </div>
-                            <div class="bg-black/50 p-4 rounded-lg font-mono text-sm">
-                                <p class="text-cyan-400">Solvency Ratio = (Net Income + Depreciation) / Liabilities</p>
-                                <p class="text-gray-400 mt-2">Assets must be 1.5 times of Liabilities at all times</p>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">IRDAI Regulations</h4>
-                            <p class="text-gray-300 mb-4">The Insurance Regulatory and Development Authority of India (IRDAI) oversees the insurance sector with key regulations:</p>
-                            <ul class="space-y-2 text-gray-400 text-sm">
-                                <li>Minimum capital requirements for insurers</li>
-                                <li>Investment norms and asset allocation limits</li>
-                                <li>Solvency margin requirements</li>
-                                <li>Policyholder protection guidelines</li>
-                                <li>Corporate governance standards</li>
-                                <li>Disclosure and reporting requirements</li>
-                            </ul>
-                        </div>
-                        
-                        <div class="bg-black/30 p-6 rounded-xl">
-                            <h4 class="text-lg font-bold mb-3 text-cyan-400">Risk Management Process</h4>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="px-3 py-1 bg-cyan-500/20 rounded-full text-sm">Risk Identification</span>
-                                <span class="px-3 py-1 bg-cyan-500/20 rounded-full text-sm">Risk Assessment</span>
-                                <span class="px-3 py-1 bg-cyan-500/20 rounded-full text-sm">Risk Treatment</span>
-                                <span class="px-3 py-1 bg-cyan-500/20 rounded-full text-sm">Risk Reduction</span>
-                                <span class="px-3 py-1 bg-cyan-500/20 rounded-full text-sm">Risk Review & Monitoring</span>
-                            </div>
-                        </div>
-                    </div>
-                `
+        // GSAP Animations
+        gsap.from('.glass-card', {
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: '#chapters',
+                start: 'top 80%'
             }
-        };
-        
-        // Heat Map Information
-        const heatmapInfo = {
-            'high-low': {
-                title: 'Transfer Risk',
-                description: 'High likelihood but low impact risks should be transferred to third parties through insurance or contracts. The cost of transfer is justified by the frequency of occurrence.'
-            },
-            'high-medium': {
-                title: 'Mitigate & Monitor',
-                description: 'These risks require active management. Implement controls to reduce likelihood and continuously monitor. Consider partial transfer through insurance.'
-            },
-            'high-high': {
-                title: 'Avoid Risk',
-                description: 'Critical risks that should be avoided entirely if possible. If unavoidable, implement maximum controls and have contingency plans ready.'
-            },
-            'medium-low': {
-                title: 'Accept Risk',
-                description: 'Low impact risks with moderate likelihood can often be accepted as part of normal business operations. Document and review periodically.'
-            },
-            'medium-medium': {
-                title: 'Share Risk',
-                description: 'Moderate risks are good candidates for risk sharing arrangements like joint ventures, partnerships, or partial insurance coverage.'
-            },
-            'medium-high': {
-                title: 'Reduce Risk',
-                description: 'High impact risks need active reduction strategies. Implement controls to reduce either the likelihood or the potential impact.'
-            },
-            'low-low': {
-                title: 'Retain Risk',
-                description: 'Minor risks with low probability can be retained. The cost of managing these risks often exceeds the potential loss.'
-            },
-            'low-medium': {
-                title: 'Monitor Risk',
-                description: 'Keep these risks on the radar. While current likelihood is low, changes in circumstances could elevate the risk level.'
-            },
-            'low-high': {
-                title: 'Insure Risk',
-                description: 'Low probability but high impact events (like natural disasters) are ideal candidates for insurance coverage.'
-            }
-        };
-        
-        // Quiz Questions
-        const quizQuestions = [
-            {
-                question: "What is the key difference between Risk and Uncertainty?",
-                options: [
-                    "Risk is always negative, uncertainty can be positive",
-                    "Risk has measurable probabilities, uncertainty does not",
-                    "Risk applies to finance only, uncertainty is general",
-                    "There is no difference between them"
-                ],
-                correct: 1
-            },
-            {
-                question: "Which of the following increases the probability of loss due to dishonesty or character defects?",
-                options: [
-                    "Physical Hazard",
-                    "Morale Hazard",
-                    "Moral Hazard",
-                    "Legal Hazard"
-                ],
-                correct: 2
-            },
-            {
-                question: "After how many days does a loan become a Non-Performing Asset (NPA)?",
-                options: [
-                    "30 days",
-                    "60 days",
-                    "90 days",
-                    "120 days"
-                ],
-                correct: 2
-            },
-            {
-                question: "What is the minimum solvency ratio required by IRDAI for insurance companies?",
-                options: [
-                    "1.0",
-                    "1.25",
-                    "1.5",
-                    "2.0"
-                ],
-                correct: 2
-            },
-            {
-                question: "Which risk management strategy reduces the chance of loss to zero?",
-                options: [
-                    "Risk Transfer",
-                    "Risk Avoidance",
-                    "Risk Retention",
-                    "Risk Sharing"
-                ],
-                correct: 1
-            },
-            {
-                question: "The Barings Bank collapse was primarily due to failure in which type of risk management?",
-                options: [
-                    "Credit Risk",
-                    "Market Risk",
-                    "Operational Risk",
-                    "Liquidity Risk"
-                ],
-                correct: 2
-            },
-            {
-                question: "What does the principle of Subrogation in insurance mean?",
-                options: [
-                    "Payment of premium by insured",
-                    "Transfer of rights from insured to insurer after claim payment",
-                    "Making good the loss",
-                    "Something of monetary value"
-                ],
-                correct: 1
-            },
-            {
-                question: "Which committee functions as the top operational unit for managing bank's balance sheet?",
-                options: [
-                    "Board Risk Committee",
-                    "Audit Committee",
-                    "ALCO (Asset-Liability Management Committee)",
-                    "Credit Committee"
-                ],
-                correct: 2
-            },
-            {
-                question: "What are the 5 C's of Credit assessment?",
-                options: [
-                    "Cash, Credit, Capital, Collateral, Conditions",
-                    "Character, Capacity, Capital, Collateral, Conditions",
-                    "Character, Cash, Credit, Collateral, Compliance",
-                    "Capacity, Cash, Capital, Credit, Conditions"
-                ],
-                correct: 1
-            },
-            {
-                question: "Insurance is primarily applicable to which type of risks?",
-                options: [
-                    "Speculative risks",
-                    "Pure risks",
-                    "Dynamic risks",
-                    "Strategic risks"
-                ],
-                correct: 1
-            }
-        ];
-        
-        // State Management
-        let completedModules = new Set();
-        let currentModule = null;
-        let currentQuestionIndex = 0;
-        let score = 0;
-        let quizAnswered = false;
-        
-        // Cycle Animation Steps
-        const cycleSteps = {
-            1: {
-                title: 'Risk Identification',
-                description: 'The first step involves systematically identifying all potential risks that could affect the organization. This includes internal and external threats, using techniques like brainstorming, checklists, and historical data analysis.'
-            },
-            2: {
-                title: 'Risk Assessment',
-                description: 'Once identified, risks are assessed based on their likelihood of occurrence and potential impact. This helps prioritize which risks need immediate attention and resources.'
-            },
-            3: {
-                title: 'Risk Management',
-                description: 'Implementing appropriate strategies to handle identified risks - whether through avoidance, mitigation, transfer, or acceptance. This includes developing action plans and allocating resources.'
-            },
-            4: {
-                title: 'Risk Measurement',
-                description: 'Continuously measuring and monitoring the effectiveness of risk management strategies. This involves tracking key risk indicators and adjusting approaches as needed.'
-            }
-        };
-        
-        // Functions
-        function updateProgress() {
-            const progress = (completedModules.size / 9) * 100;
-            document.getElementById('progressFill').style.width = progress + '%';
-            document.getElementById('progressText').textContent = Math.round(progress) + '%';
-            document.getElementById('modulesCompleted').textContent = completedModules.size;
-        }
-        
-        function openModule(moduleNum) {
-            currentModule = moduleNum;
-            const modal = document.getElementById('moduleModal');
-            const content = moduleContent[moduleNum];
-            
-            document.getElementById('modalTitle').textContent = content.title;
-            document.getElementById('modalContent').innerHTML = content.content;
-            
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-            
-            // Animate modal entry
-            gsap.from('#moduleModal > div > div', {
-                y: 50,
-                opacity: 0,
-                duration: 0.5,
-                ease: 'power2.out'
-            });
-        }
-        
-        function closeModule() {
-            document.getElementById('moduleModal').classList.add('hidden');
-            document.body.style.overflow = 'auto';
-            currentModule = null;
-        }
-        
-        function markComplete() {
-            if (currentModule) {
-                completedModules.add(currentModule);
-                document.getElementById(`module${currentModule}-status`).textContent = 'Completed';
-                document.getElementById(`module${currentModule}-status`).classList.add('text-green-400');
-                document.querySelector(`[data-module="${currentModule}"]`).classList.add('border-green-500');
-                updateProgress();
-                closeModule();
-            }
-        }
-        
-        function showHeatmapInfo(cell) {
-            const info = heatmapInfo[cell];
-            document.getElementById('heatmapTitle').textContent = info.title;
-            document.getElementById('heatmapDescription').textContent = info.description;
-            document.getElementById('heatmapInfo').classList.remove('hidden');
-            
-            gsap.from('#heatmapInfo', {
-                y: 20,
-                opacity: 0,
-                duration: 0.3
-            });
-        }
-        
-        function highlightStep(step) {
-            // Reset all steps
-            for (let i = 1; i <= 4; i++) {
-                document.getElementById(`step${i}`).classList.remove('active');
-            }
-            // Highlight selected step
-            document.getElementById(`step${step}`).classList.add('active');
-            
-            // Update description
-            const stepInfo = cycleSteps[step];
-            document.getElementById('cycleDescription').innerHTML = `
-                <h4 class="text-xl font-bold mb-4 gradient-text">${stepInfo.title}</h4>
-                <p class="text-gray-300">${stepInfo.description}</p>
-            `;
-        }
-        
-        function animateCycle() {
-            const arc = document.getElementById('cycleArc');
-            let currentStep = 0;
-            
-            gsap.to(arc, {
-                strokeDashoffset: 0,
-                duration: 4,
-                ease: 'none',
-                onUpdate: function() {
-                    const progress = this.progress();
-                    const newStep = Math.floor(progress * 4) + 1;
-                    if (newStep !== currentStep && newStep <= 4) {
-                        currentStep = newStep;
-                        highlightStep(currentStep);
-                    }
-                },
-                onComplete: function() {
-                    // Reset for next animation
-                    setTimeout(() => {
-                        gsap.set(arc, { strokeDashoffset: 754 });
-                        for (let i = 1; i <= 4; i++) {
-                            document.getElementById(`step${i}`).classList.remove('active');
-                        }
-                    }, 2000);
-                }
-            });
-        }
-        
-        function startQuiz() {
-            document.getElementById('quizStart').classList.add('hidden');
-            document.getElementById('quizQuestions').classList.remove('hidden');
-            currentQuestionIndex = 0;
-            score = 0;
-            showQuestion();
-        }
-        
-        function showQuestion() {
-            const question = quizQuestions[currentQuestionIndex];
-            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
-            document.getElementById('currentScore').textContent = score;
-            document.getElementById('quizProgress').style.width = ((currentQuestionIndex + 1) / 10 * 100) + '%';
-            document.getElementById('questionText').textContent = question.question;
-            
-            const optionsContainer = document.getElementById('optionsContainer');
-            optionsContainer.innerHTML = '';
-            
-            question.options.forEach((option, index) => {
-                const optionDiv = document.createElement('div');
-                optionDiv.className = 'quiz-option';
-                optionDiv.textContent = option;
-                optionDiv.onclick = () => selectAnswer(index);
-                optionsContainer.appendChild(optionDiv);
-            });
-            
-            document.getElementById('nextBtn').classList.add('hidden');
-            quizAnswered = false;
-        }
-        
-        function selectAnswer(index) {
-            if (quizAnswered) return;
-            quizAnswered = true;
-            
-            const question = quizQuestions[currentQuestionIndex];
-            const options = document.querySelectorAll('.quiz-option');
-            
-            options.forEach((opt, i) => {
-                opt.style.pointerEvents = 'none';
-                if (i === question.correct) {
-                    opt.classList.add('correct');
-                } else if (i === index && index !== question.correct) {
-                    opt.classList.add('incorrect');
-                }
-            });
-            
-            if (index === question.correct) {
-                score++;
-                document.getElementById('currentScore').textContent = score;
-            }
-            
-            document.getElementById('nextBtn').classList.remove('hidden');
-            document.getElementById('nextBtn').textContent = currentQuestionIndex === 9 ? 'See Results' : 'Next Question';
-        }
-        
-        function nextQuestion() {
-            currentQuestionIndex++;
-            if (currentQuestionIndex < 10) {
-                showQuestion();
-            } else {
-                showResults();
-            }
-        }
-        
-        function showResults() {
-            document.getElementById('quizQuestions').classList.add('hidden');
-            document.getElementById('quizResults').classList.remove('hidden');
-            document.getElementById('finalScore').textContent = score;
-            
-            const resultIcon = document.getElementById('resultIcon');
-            const resultTitle = document.getElementById('resultTitle');
-            const resultText = document.getElementById('resultText');
-            
-            if (score >= 7) {
-                resultIcon.className = 'w-24 h-24 mx-auto rounded-full bg-gradient-to-r from-green-400 to-emerald-500 flex items-center justify-center mb-6';
-                resultIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>';
-                resultTitle.textContent = 'Congratulations!';
-                resultTitle.className = 'text-3xl font-bold mb-4 text-green-400';
-                resultText.textContent = 'You passed the Risk Manager Challenge! You have demonstrated strong knowledge of risk management concepts.';
-                
-                // Trigger confetti
-                confetti({
-                    particleCount: 100,
-                    spread: 70,
-                    origin: { y: 0.6 }
-                });
-                
-                setTimeout(() => {
-                    confetti({
-                        particleCount: 50,
-                        angle: 60,
-                        spread: 55,
-                        origin: { x: 0 }
-                    });
-                    confetti({
-                        particleCount: 50,
-                        angle: 120,
-                        spread: 55,
-                        origin: { x: 1 }
-                    });
-                }, 500);
-                
-                // Mark quiz as completed
-                completedModules.add('quiz');
-                updateProgress();
-            } else {
-                resultIcon.className = 'w-24 h-24 mx-auto rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center mb-6';
-                resultIcon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>';
-                resultTitle.textContent = 'Keep Learning!';
-                resultTitle.className = 'text-3xl font-bold mb-4 text-yellow-400';
-                resultText.textContent = 'You need 70% to pass. Review the modules and try again. You\'re on the right track!';
-            }
-        }
-        
-        function restartQuiz() {
-            document.getElementById('quizResults').classList.add('hidden');
-            document.getElementById('quizStart').classList.remove('hidden');
-            currentQuestionIndex = 0;
-            score = 0;
-        }
-        
-        // Initialize GSAP animations
-        document.addEventListener('DOMContentLoaded', function() {
-            // Animate hero section
-            gsap.from('.floating', {
-                y: 30,
-                opacity: 0,
-                duration: 1,
-                ease: 'power2.out'
-            });
-            
-            gsap.from('h1', {
-                y: 50,
-                opacity: 0,
-                duration: 1,
-                delay: 0.3,
-                ease: 'power2.out'
-            });
-            
-            // Animate module cards on scroll
-            gsap.utils.toArray('.module-card').forEach((card, i) => {
-                gsap.from(card, {
-                    scrollTrigger: {
-                        trigger: card,
-                        start: 'top 80%',
-                    },
-                    y: 50,
-                    opacity: 0,
-                    duration: 0.6,
-                    delay: i * 0.1
-                });
-            });
-            
-            // Animate certification cards
-            gsap.utils.toArray('.cert-card').forEach((card, i) => {
-                gsap.from(card, {
-                    scrollTrigger: {
-                        trigger: card,
-                        start: 'top 80%',
-                    },
-                    y: 30,
-                    opacity: 0,
-                    duration: 0.5,
-                    delay: i * 0.1
-                });
-            });
         });
         
-        // Smooth scroll for navigation
+        gsap.from('.module-icon', {
+            scale: 0,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: 'back.out(1.7)',
+            delay: 0.3
+        });
+        
+        // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+            anchor.addEventListener('click', function(e) {
                 e.preventDefault();
                 document.querySelector(this.getAttribute('href')).scrollIntoView({
                     behavior: 'smooth'
                 });
             });
-        });
-        
-        // Close modal on escape key
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeModule();
-            }
-        });
-        
-        // Close modal on backdrop click
-        document.getElementById('moduleModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeModule();
-            }
         });
     </script>
 </body>

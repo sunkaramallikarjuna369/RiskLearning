@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3: Risk Management Strategies | Financial Risk Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary-medium: #16213e;
+            --accent-cyan: #00d4ff;
+            --accent-blue: #4facfe;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .strategy-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .strategy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .strategy-card:hover::before {
+            left: 100%;
+        }
+        
+        .strategy-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        .strategy-card.selected {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        .decision-node {
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .decision-node:hover {
+            border-color: var(--accent-cyan);
+            transform: scale(1.05);
+        }
+        
+        .decision-node.active {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            border-color: transparent;
+        }
+        
+        .connector-line {
+            stroke: var(--glass-border);
+            stroke-width: 2;
+            fill: none;
+        }
+        
+        .connector-line.active {
+            stroke: var(--accent-cyan);
+            stroke-width: 3;
+        }
+        
+        .scenario-option {
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .scenario-option:hover {
+            border-color: var(--accent-cyan);
+            transform: translateX(10px);
+        }
+        
+        .scenario-option.correct {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.2);
+        }
+        
+        .scenario-option.incorrect {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.2);
+        }
+        
+        .cost-benefit-bar {
+            height: 30px;
+            border-radius: 15px;
+            transition: width 0.5s ease;
+        }
+        
+        pre code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+        
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background: var(--glass-bg);
+        }
+        
+        .flowchart-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .flowchart-row {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                </div>
+                <span class="font-bold">Back to Dashboard</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="../chapter2-banking-risks/index.html" class="nav-link">Previous</a>
+                <span class="text-cyan-400">Chapter 3 of 8</span>
+                <a href="../chapter4-credit-risk-npa/index.html" class="nav-link flex items-center gap-2">
+                    Next Chapter
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block px-4 py-2 bg-green-500/20 rounded-full text-green-400 text-sm mb-6">
+                Module 3
+            </div>
+            <h1 class="text-5xl font-bold mb-6">
+                <span class="gradient-text">Risk Management Strategies</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Learn the 6 key strategies to manage risk: Avoidance, Diversification, Transfer, Retention, Sharing, and Loss Control.
+            </p>
+        </div>
+    </section>
+
+    <!-- Strategy Cards Overview -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-8 gradient-text text-center">The 6 Risk Management Strategies</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Avoidance -->
+                    <div class="strategy-card glass-card p-6" onclick="showStrategy('avoidance')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-red-500 to-pink-500 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Avoidance</h3>
+                        <p class="text-gray-400 text-sm">Eliminate the risk by not engaging in the activity at all.</p>
+                        <div class="mt-4 text-xs text-red-400">Click to learn more</div>
+                    </div>
+                    
+                    <!-- Diversification -->
+                    <div class="strategy-card glass-card p-6" onclick="showStrategy('diversification')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Diversification</h3>
+                        <p class="text-gray-400 text-sm">Spread risk across multiple assets or activities.</p>
+                        <div class="mt-4 text-xs text-blue-400">Click to learn more</div>
+                    </div>
+                    
+                    <!-- Transfer -->
+                    <div class="strategy-card glass-card p-6" onclick="showStrategy('transfer')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Transfer</h3>
+                        <p class="text-gray-400 text-sm">Shift the risk to another party (insurance, hedging).</p>
+                        <div class="mt-4 text-xs text-purple-400">Click to learn more</div>
+                    </div>
+                    
+                    <!-- Retention -->
+                    <div class="strategy-card glass-card p-6" onclick="showStrategy('retention')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Retention</h3>
+                        <p class="text-gray-400 text-sm">Accept and absorb the risk internally.</p>
+                        <div class="mt-4 text-xs text-yellow-400">Click to learn more</div>
+                    </div>
+                    
+                    <!-- Sharing -->
+                    <div class="strategy-card glass-card p-6" onclick="showStrategy('sharing')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-green-500 to-teal-500 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Sharing</h3>
+                        <p class="text-gray-400 text-sm">Distribute risk among multiple parties.</p>
+                        <div class="mt-4 text-xs text-green-400">Click to learn more</div>
+                    </div>
+                    
+                    <!-- Loss Control -->
+                    <div class="strategy-card glass-card p-6" onclick="showStrategy('losscontrol')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-pink-500 to-rose-500 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Loss Control</h3>
+                        <p class="text-gray-400 text-sm">Reduce frequency or severity of losses.</p>
+                        <div class="mt-4 text-xs text-pink-400">Click to learn more</div>
+                    </div>
+                </div>
+                
+                <!-- Strategy Details Panel -->
+                <div id="strategyDetails" class="mt-8 bg-black/30 rounded-xl p-6 hidden">
+                    <div id="strategyContent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Decision Tree -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">Strategy Decision Flowchart</h2>
+                <p class="text-gray-400 mb-8 text-center">Answer the questions to find the best strategy for your risk scenario.</p>
+                
+                <div class="flowchart-container" id="flowchart">
+                    <!-- Question 1 -->
+                    <div class="decision-node w-64" id="q1" onclick="answerQuestion(1)">
+                        <p class="font-bold mb-2">Can you eliminate the risk entirely?</p>
+                        <div class="flex justify-center gap-4 mt-3">
+                            <button class="px-4 py-2 bg-green-500/20 text-green-400 rounded-lg text-sm" onclick="event.stopPropagation(); selectAnswer(1, 'yes')">Yes</button>
+                            <button class="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg text-sm" onclick="event.stopPropagation(); selectAnswer(1, 'no')">No</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 2 (shown after Q1 = No) -->
+                    <div class="decision-node w-64 hidden" id="q2">
+                        <p class="font-bold mb-2">Is the risk transferable to another party?</p>
+                        <div class="flex justify-center gap-4 mt-3">
+                            <button class="px-4 py-2 bg-green-500/20 text-green-400 rounded-lg text-sm" onclick="selectAnswer(2, 'yes')">Yes</button>
+                            <button class="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg text-sm" onclick="selectAnswer(2, 'no')">No</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 3 (shown after Q2 = No) -->
+                    <div class="decision-node w-64 hidden" id="q3">
+                        <p class="font-bold mb-2">Can you spread the risk across multiple areas?</p>
+                        <div class="flex justify-center gap-4 mt-3">
+                            <button class="px-4 py-2 bg-green-500/20 text-green-400 rounded-lg text-sm" onclick="selectAnswer(3, 'yes')">Yes</button>
+                            <button class="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg text-sm" onclick="selectAnswer(3, 'no')">No</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Question 4 (shown after Q3 = No) -->
+                    <div class="decision-node w-64 hidden" id="q4">
+                        <p class="font-bold mb-2">Can you reduce the impact if it occurs?</p>
+                        <div class="flex justify-center gap-4 mt-3">
+                            <button class="px-4 py-2 bg-green-500/20 text-green-400 rounded-lg text-sm" onclick="selectAnswer(4, 'yes')">Yes</button>
+                            <button class="px-4 py-2 bg-red-500/20 text-red-400 rounded-lg text-sm" onclick="selectAnswer(4, 'no')">No</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Result -->
+                    <div class="decision-node w-80 hidden bg-gradient-to-r from-cyan-500/20 to-blue-500/20" id="result">
+                        <p class="font-bold text-lg mb-2" id="resultTitle">Recommended Strategy</p>
+                        <p class="text-gray-300" id="resultText"></p>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button onclick="resetFlowchart()" class="px-6 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition-all">
+                        Reset Flowchart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scenario Matching Game -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Match the Scenario to Strategy</h2>
+                <p class="text-gray-400 mb-8">Select the best risk management strategy for each scenario.</p>
+                
+                <div id="scenarioGame">
+                    <div class="bg-black/30 rounded-xl p-6 mb-6">
+                        <h3 class="font-bold text-xl mb-4" id="scenarioQuestion">Scenario 1: A bank wants to reduce exposure to a volatile emerging market.</h3>
+                        <div class="grid md:grid-cols-2 gap-4" id="scenarioOptions">
+                            <div class="scenario-option glass-card p-4 rounded-lg" onclick="checkScenarioAnswer(0, 'avoidance')">
+                                <span class="font-bold text-red-400">Avoidance</span>
+                                <p class="text-sm text-gray-400">Exit the market completely</p>
+                            </div>
+                            <div class="scenario-option glass-card p-4 rounded-lg" onclick="checkScenarioAnswer(0, 'diversification')">
+                                <span class="font-bold text-blue-400">Diversification</span>
+                                <p class="text-sm text-gray-400">Spread investments across markets</p>
+                            </div>
+                            <div class="scenario-option glass-card p-4 rounded-lg" onclick="checkScenarioAnswer(0, 'transfer')">
+                                <span class="font-bold text-purple-400">Transfer</span>
+                                <p class="text-sm text-gray-400">Buy currency hedging instruments</p>
+                            </div>
+                            <div class="scenario-option glass-card p-4 rounded-lg" onclick="checkScenarioAnswer(0, 'retention')">
+                                <span class="font-bold text-yellow-400">Retention</span>
+                                <p class="text-sm text-gray-400">Accept the risk and set aside reserves</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="scenarioFeedback" class="text-center hidden">
+                        <p class="text-lg font-bold" id="feedbackText"></p>
+                        <button onclick="nextScenario()" class="mt-4 px-6 py-3 bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all" id="nextBtn">
+                            Next Scenario
+                        </button>
+                    </div>
+                    
+                    <div class="flex justify-center gap-2 mt-6">
+                        <span class="w-3 h-3 rounded-full bg-cyan-500" id="dot0"></span>
+                        <span class="w-3 h-3 rounded-full bg-white/30" id="dot1"></span>
+                        <span class="w-3 h-3 rounded-full bg-white/30" id="dot2"></span>
+                        <span class="w-3 h-3 rounded-full bg-white/30" id="dot3"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Python Code Section -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Python: Risk Strategy Optimizer</h2>
+                <p class="text-gray-400 mb-6">Use this code to evaluate and compare different risk management strategies based on cost-benefit analysis.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">Code</h3>
+                        <div class="bg-black/50 rounded-lg p-4 overflow-x-auto">
+                            <pre class="text-sm text-green-400"><code>import numpy as np
+
+class RiskStrategyOptimizer:
+    """
+    Evaluate and compare risk management strategies
+    based on cost-benefit analysis
+    """
+    
+    def __init__(self, risk_exposure, probability, potential_loss):
+        self.risk_exposure = risk_exposure
+        self.probability = probability
+        self.potential_loss = potential_loss
+        self.expected_loss = probability * potential_loss
+    
+    def avoidance(self, opportunity_cost):
+        """
+        Strategy: Avoid the risk entirely
+        Cost: Lost opportunity/revenue
+        """
+        return {
+            'strategy': 'Avoidance',
+            'cost': opportunity_cost,
+            'residual_risk': 0,
+            'net_benefit': self.expected_loss - opportunity_cost,
+            'recommendation': 'Good if opportunity cost < expected loss'
+        }
+    
+    def transfer(self, premium, coverage_ratio=1.0):
+        """
+        Strategy: Transfer risk via insurance/hedging
+        Cost: Premium paid
+        """
+        residual = self.expected_loss * (1 - coverage_ratio)
+        return {
+            'strategy': 'Transfer (Insurance)',
+            'cost': premium,
+            'residual_risk': residual,
+            'net_benefit': self.expected_loss - premium - residual,
+            'recommendation': 'Good for low-frequency, high-severity risks'
+        }
+    
+    def diversification(self, num_segments, correlation=0.3):
+        """
+        Strategy: Spread risk across segments
+        Benefit: Reduced volatility
+        """
+        # Risk reduction from diversification
+        diversification_benefit = 1 - np.sqrt(
+            (1/num_segments) + 
+            ((num_segments-1)/num_segments) * correlation
+        )
+        reduced_loss = self.expected_loss * (1 - diversification_benefit)
+        return {
+            'strategy': 'Diversification',
+            'cost': 0,  # Assuming no additional cost
+            'residual_risk': reduced_loss,
+            'risk_reduction': f'{diversification_benefit*100:.1f}%',
+            'recommendation': f'Spread across {num_segments} uncorrelated segments'
+        }
+    
+    def retention(self, reserve_ratio=1.0):
+        """
+        Strategy: Accept and absorb the risk
+        Cost: Capital set aside as reserve
+        """
+        reserve_needed = self.expected_loss * reserve_ratio
+        return {
+            'strategy': 'Retention',
+            'cost': reserve_needed * 0.05,  # Cost of capital
+            'residual_risk': self.expected_loss,
+            'reserve_needed': reserve_needed,
+            'recommendation': 'Good for high-frequency, low-severity risks'
+        }
+    
+    def loss_control(self, investment, reduction_factor):
+        """
+        Strategy: Invest in reducing loss frequency/severity
+        """
+        new_expected_loss = self.expected_loss * (1 - reduction_factor)
+        return {
+            'strategy': 'Loss Control',
+            'cost': investment,
+            'residual_risk': new_expected_loss,
+            'net_benefit': self.expected_loss - new_expected_loss - investment,
+            'recommendation': 'Good when prevention is cheaper than cure'
+        }
+    
+    def compare_strategies(self):
+        """Compare all strategies and recommend the best"""
+        strategies = [
+            self.avoidance(self.expected_loss * 0.5),
+            self.transfer(self.expected_loss * 0.3),
+            self.diversification(5),
+            self.retention(),
+            self.loss_control(self.expected_loss * 0.2, 0.4)
+        ]
+        
+        # Sort by net benefit or lowest residual risk
+        return sorted(strategies, 
+                     key=lambda x: x.get('net_benefit', -x['residual_risk']),
+                     reverse=True)
+
+# Example: Bank loan portfolio risk
+optimizer = RiskStrategyOptimizer(
+    risk_exposure=10000000,    # Rs 1 Crore exposure
+    probability=0.05,          # 5% default probability
+    potential_loss=8000000     # 80% loss given default
+)
+
+print("=== Risk Strategy Comparison ===")
+print(f"Expected Loss: Rs {optimizer.expected_loss:,.0f}")
+print()
+
+for strategy in optimizer.compare_strategies():
+    print(f"\n{strategy['strategy']}:")
+    print(f"  Cost: Rs {strategy['cost']:,.0f}")
+    print(f"  Residual Risk: Rs {strategy['residual_risk']:,.0f}")
+    if 'net_benefit' in strategy:
+        print(f"  Net Benefit: Rs {strategy['net_benefit']:,.0f}")
+    print(f"  Recommendation: {strategy['recommendation']}")</code></pre>
+                        </div>
+                        <button onclick="copyCode(this)" class="mt-4 px-4 py-2 text-sm bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all">
+                            Copy Code
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">How It Works</h3>
+                        <div class="space-y-4">
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <h4 class="font-bold text-white mb-2">1. Expected Loss Calculation</h4>
+                                <p class="text-gray-400 text-sm">Expected Loss = Probability × Potential Loss. This is the baseline for comparing strategies.</p>
+                            </div>
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <h4 class="font-bold text-white mb-2">2. Cost-Benefit Analysis</h4>
+                                <p class="text-gray-400 text-sm">Each strategy has a cost (premium, reserves, investment) and a benefit (risk reduction). Net Benefit = Expected Loss Saved - Cost.</p>
+                            </div>
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <h4 class="font-bold text-white mb-2">3. Diversification Math</h4>
+                                <p class="text-gray-400 text-sm">Uses portfolio theory: risk reduces with more uncorrelated assets. Lower correlation = better diversification.</p>
+                            </div>
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <h4 class="font-bold text-white mb-2">4. Strategy Selection</h4>
+                                <p class="text-gray-400 text-sm">The optimizer ranks strategies by net benefit, helping you choose the most cost-effective approach.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary & Navigation -->
+    <section class="py-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Chapter Summary</h2>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">1</div>
+                        <p class="text-gray-300"><strong class="text-white">Avoidance</strong> eliminates risk but may mean missing opportunities.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">2</div>
+                        <p class="text-gray-300"><strong class="text-white">Transfer</strong> (insurance/hedging) is best for low-frequency, high-severity risks.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">3</div>
+                        <p class="text-gray-300"><strong class="text-white">Diversification</strong> reduces risk through spreading - "don't put all eggs in one basket".</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">4</div>
+                        <p class="text-gray-300"><strong class="text-white">Retention</strong> makes sense for small, frequent risks where insurance is expensive.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">5</div>
+                        <p class="text-gray-300"><strong class="text-white">Loss Control</strong> invests in prevention - often the most cost-effective approach.</p>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center pt-6 border-t border-white/10">
+                    <a href="../chapter2-banking-risks/index.html" class="px-6 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition-all">
+                        Previous: Banking Risks
+                    </a>
+                    <a href="../chapter4-credit-risk-npa/index.html" class="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        Next: Credit Risk & NPAs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-white/10">
+        <div class="max-w-6xl mx-auto text-center text-gray-500">
+            <p>Financial Risk Masterclass | Based on Paper 20B</p>
+        </div>
+    </footer>
+
+    <script>
+        // Strategy Data
+        const strategyData = {
+            avoidance: {
+                title: 'Risk Avoidance',
+                color: 'text-red-400',
+                description: 'Completely eliminate the risk by not engaging in the activity that creates it.',
+                pros: ['100% risk elimination', 'No residual risk', 'Simple to implement'],
+                cons: ['May lose profitable opportunities', 'Not always possible', 'Can limit growth'],
+                examples: ['Bank refuses to lend to high-risk sectors', 'Company exits volatile markets', 'Not investing in speculative assets'],
+                when: 'Use when the risk is too high relative to potential reward, or when the activity is not core to business.'
+            },
+            diversification: {
+                title: 'Diversification',
+                color: 'text-blue-400',
+                description: 'Spread risk across multiple assets, markets, or activities to reduce overall exposure.',
+                pros: ['Reduces concentration risk', 'Maintains growth potential', 'Proven effective'],
+                cons: ['Requires expertise in multiple areas', 'May dilute returns', 'Correlation can increase in crisis'],
+                examples: ['Loan portfolio across industries', 'Investment in multiple asset classes', 'Geographic expansion'],
+                when: 'Use when you want to maintain exposure but reduce volatility. Works best with uncorrelated risks.'
+            },
+            transfer: {
+                title: 'Risk Transfer',
+                color: 'text-purple-400',
+                description: 'Shift the financial burden of risk to another party through insurance, hedging, or contracts.',
+                pros: ['Predictable cost (premium)', 'Professional risk management', 'Frees up capital'],
+                cons: ['Ongoing premium costs', 'May not cover all losses', 'Counterparty risk'],
+                examples: ['Property insurance', 'Currency hedging', 'Credit default swaps', 'Outsourcing'],
+                when: 'Use for low-frequency, high-severity risks where the premium is less than expected loss.'
+            },
+            retention: {
+                title: 'Risk Retention',
+                color: 'text-yellow-400',
+                description: 'Accept the risk and absorb potential losses internally, often by setting aside reserves.',
+                pros: ['No premium costs', 'Retain profits from good outcomes', 'Builds risk management capability'],
+                cons: ['Requires capital reserves', 'Unpredictable cash flows', 'Can be catastrophic if underestimated'],
+                examples: ['Self-insurance for small claims', 'Deductibles on insurance', 'Accepting currency fluctuations'],
+                when: 'Use for high-frequency, low-severity risks where insurance premiums exceed expected losses.'
+            },
+            sharing: {
+                title: 'Risk Sharing',
+                color: 'text-green-400',
+                description: 'Distribute risk among multiple parties through partnerships, joint ventures, or syndication.',
+                pros: ['Reduces individual exposure', 'Access to larger opportunities', 'Shared expertise'],
+                cons: ['Shared profits too', 'Coordination challenges', 'Potential conflicts'],
+                examples: ['Loan syndication', 'Reinsurance', 'Joint ventures', 'Consortium lending'],
+                when: 'Use for large risks that exceed individual capacity, or when specialized expertise is needed.'
+            },
+            losscontrol: {
+                title: 'Loss Control',
+                color: 'text-pink-400',
+                description: 'Reduce the frequency or severity of losses through prevention and mitigation measures.',
+                pros: ['Addresses root cause', 'Long-term benefits', 'Can reduce insurance costs'],
+                cons: ['Upfront investment required', 'May not eliminate risk', 'Requires ongoing effort'],
+                examples: ['Credit scoring systems', 'Fire safety equipment', 'Cybersecurity measures', 'Staff training'],
+                when: 'Use when prevention is cheaper than cure, and when you can identify specific risk factors.'
+            }
+        };
+        
+        function showStrategy(strategy) {
+            const data = strategyData[strategy];
+            const details = document.getElementById('strategyDetails');
+            const content = document.getElementById('strategyContent');
+            
+            details.classList.remove('hidden');
+            
+            content.innerHTML = `
+                <h3 class="text-2xl font-bold mb-4 ${data.color}">${data.title}</h3>
+                <p class="text-gray-300 mb-6">${data.description}</p>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h4 class="font-bold text-green-400 mb-2">Advantages</h4>
+                        <ul class="text-gray-400 text-sm space-y-1">
+                            ${data.pros.map(p => `<li>+ ${p}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-red-400 mb-2">Disadvantages</h4>
+                        <ul class="text-gray-400 text-sm space-y-1">
+                            ${data.cons.map(c => `<li>- ${c}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="font-bold text-cyan-400 mb-2">Examples</h4>
+                    <div class="flex flex-wrap gap-2">
+                        ${data.examples.map(e => `<span class="px-3 py-1 bg-white/10 rounded-full text-sm">${e}</span>`).join('')}
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-lg p-4 border border-cyan-500/30">
+                    <h4 class="font-bold text-white mb-2">When to Use</h4>
+                    <p class="text-gray-300 text-sm">${data.when}</p>
+                </div>
+            `;
+            
+            gsap.from(content, { opacity: 0, y: 20, duration: 0.5 });
+        }
+        
+        // Decision Flowchart
+        function selectAnswer(question, answer) {
+            const currentQ = document.getElementById(`q${question}`);
+            currentQ.classList.add('active');
+            
+            if (question === 1) {
+                if (answer === 'yes') {
+                    showResult('Avoidance', 'Since you can eliminate the risk entirely, avoidance is the best strategy. Exit the activity that creates this risk.');
+                } else {
+                    document.getElementById('q2').classList.remove('hidden');
+                    gsap.from('#q2', { opacity: 0, y: 20, duration: 0.5 });
+                }
+            } else if (question === 2) {
+                if (answer === 'yes') {
+                    showResult('Transfer', 'Transfer the risk through insurance, hedging, or contractual arrangements. Pay a premium for peace of mind.');
+                } else {
+                    document.getElementById('q3').classList.remove('hidden');
+                    gsap.from('#q3', { opacity: 0, y: 20, duration: 0.5 });
+                }
+            } else if (question === 3) {
+                if (answer === 'yes') {
+                    showResult('Diversification', 'Spread your exposure across multiple uncorrelated areas. Don\'t put all your eggs in one basket.');
+                } else {
+                    document.getElementById('q4').classList.remove('hidden');
+                    gsap.from('#q4', { opacity: 0, y: 20, duration: 0.5 });
+                }
+            } else if (question === 4) {
+                if (answer === 'yes') {
+                    showResult('Loss Control', 'Invest in prevention and mitigation measures to reduce the frequency or severity of losses.');
+                } else {
+                    showResult('Retention', 'Accept the risk and set aside reserves to absorb potential losses. Build this into your business model.');
+                }
+            }
+        }
+        
+        function showResult(strategy, text) {
+            const result = document.getElementById('result');
+            document.getElementById('resultTitle').textContent = `Recommended: ${strategy}`;
+            document.getElementById('resultText').textContent = text;
+            result.classList.remove('hidden');
+            gsap.from(result, { scale: 0.8, opacity: 0, duration: 0.5 });
+        }
+        
+        function resetFlowchart() {
+            ['q1', 'q2', 'q3', 'q4'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove('active');
+                if (id !== 'q1') el.classList.add('hidden');
+            });
+            document.getElementById('result').classList.add('hidden');
+        }
+        
+        // Scenario Game
+        const scenarios = [
+            {
+                question: 'Scenario 1: A bank wants to reduce exposure to a volatile emerging market.',
+                correct: 'diversification',
+                explanation: 'Diversification is best here - spread investments across multiple markets rather than exiting entirely.'
+            },
+            {
+                question: 'Scenario 2: A company faces potential lawsuits from product defects.',
+                correct: 'transfer',
+                explanation: 'Transfer via liability insurance is ideal for low-frequency, high-severity legal risks.'
+            },
+            {
+                question: 'Scenario 3: A bank experiences frequent small frauds in ATM transactions.',
+                correct: 'losscontrol',
+                explanation: 'Loss Control - invest in better fraud detection systems to reduce frequency of these events.'
+            },
+            {
+                question: 'Scenario 4: A startup is offered to invest in a highly speculative cryptocurrency project.',
+                correct: 'avoidance',
+                explanation: 'Avoidance is prudent when the risk far exceeds potential reward and is outside core competency.'
+            }
+        ];
+        
+        let currentScenario = 0;
+        
+        function checkScenarioAnswer(scenarioIndex, answer) {
+            const options = document.querySelectorAll('.scenario-option');
+            const feedback = document.getElementById('scenarioFeedback');
+            const feedbackText = document.getElementById('feedbackText');
+            
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+                if (opt.textContent.toLowerCase().includes(scenarios[currentScenario].correct)) {
+                    opt.classList.add('correct');
+                }
+            });
+            
+            if (answer === scenarios[currentScenario].correct) {
+                feedbackText.textContent = 'Correct! ' + scenarios[currentScenario].explanation;
+                feedbackText.className = 'text-lg font-bold text-green-400';
+            } else {
+                event.currentTarget.classList.add('incorrect');
+                feedbackText.textContent = 'Not quite. ' + scenarios[currentScenario].explanation;
+                feedbackText.className = 'text-lg font-bold text-yellow-400';
+            }
+            
+            feedback.classList.remove('hidden');
+            
+            if (currentScenario >= scenarios.length - 1) {
+                document.getElementById('nextBtn').textContent = 'Restart Game';
+            }
+        }
+        
+        function nextScenario() {
+            currentScenario++;
+            if (currentScenario >= scenarios.length) {
+                currentScenario = 0;
+            }
+            
+            document.getElementById('scenarioQuestion').textContent = scenarios[currentScenario].question;
+            document.getElementById('scenarioFeedback').classList.add('hidden');
+            document.querySelectorAll('.scenario-option').forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+            });
+            
+            // Update dots
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`dot${i}`).className = i === currentScenario ? 
+                    'w-3 h-3 rounded-full bg-cyan-500' : 'w-3 h-3 rounded-full bg-white/30';
+            }
+            
+            document.getElementById('nextBtn').textContent = 'Next Scenario';
+        }
+        
+        // Copy Code
+        function copyCode(button) {
+            const codeBlock = button.previousElementSibling.querySelector('code');
+            navigator.clipboard.writeText(codeBlock.textContent).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => button.textContent = 'Copy Code', 2000);
+            });
+        }
+        
+        // GSAP Animations
+        gsap.from('.glass-card', {
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: 'power2.out'
+        });
+        
+        gsap.from('.strategy-card', {
+            scale: 0.8,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: 'back.out(1.7)',
+            delay: 0.3
+        });
+    </script>
+</body>
+</html>

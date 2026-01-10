@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 7: Insurance Principles | Financial Risk Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary-medium: #16213e;
+            --accent-cyan: #00d4ff;
+            --accent-blue: #4facfe;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .principle-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            perspective: 1000px;
+        }
+        
+        .principle-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .principle-card.active {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        .scenario-btn {
+            transition: all 0.3s;
+        }
+        
+        .scenario-btn:hover {
+            transform: scale(1.02);
+        }
+        
+        .scenario-btn.correct {
+            background: rgba(16, 185, 129, 0.3);
+            border-color: #10b981;
+        }
+        
+        .scenario-btn.incorrect {
+            background: rgba(239, 68, 68, 0.3);
+            border-color: #ef4444;
+        }
+        
+        .flow-step {
+            transition: all 0.3s;
+        }
+        
+        .flow-step.active {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+        
+        pre code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+        
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background: var(--glass-bg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                </div>
+                <span class="font-bold">Back to Dashboard</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="../chapter6-operational-risk/index.html" class="nav-link">Previous</a>
+                <span class="text-cyan-400">Chapter 7 of 8</span>
+                <a href="../chapter8-insurance-risk/index.html" class="nav-link flex items-center gap-2">
+                    Next Chapter
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block px-4 py-2 bg-green-500/20 rounded-full text-green-400 text-sm mb-6">
+                Module 7
+            </div>
+            <h1 class="text-5xl font-bold mb-6">
+                <span class="gradient-text">Insurance Principles</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Master the 7 fundamental principles of insurance: Indemnity, Utmost Good Faith, Insurable Interest, Proximate Cause, Subrogation, Contribution, and Loss Minimization.
+            </p>
+        </div>
+    </section>
+
+    <!-- 7 Principles Overview -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-8 gradient-text text-center">The 7 Principles of Insurance</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <!-- Principle 1: Indemnity -->
+                    <div class="principle-card glass-card p-4 border-2 border-transparent" onclick="showPrinciple('indemnity')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center mb-3">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-blue-400">Indemnity</h3>
+                        <p class="text-xs text-gray-400 mt-1">Restore to pre-loss position</p>
+                    </div>
+                    
+                    <!-- Principle 2: Utmost Good Faith -->
+                    <div class="principle-card glass-card p-4 border-2 border-transparent" onclick="showPrinciple('goodfaith')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center mb-3">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-green-400">Utmost Good Faith</h3>
+                        <p class="text-xs text-gray-400 mt-1">Full disclosure by both parties</p>
+                    </div>
+                    
+                    <!-- Principle 3: Insurable Interest -->
+                    <div class="principle-card glass-card p-4 border-2 border-transparent" onclick="showPrinciple('interest')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-center mb-3">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-yellow-400">Insurable Interest</h3>
+                        <p class="text-xs text-gray-400 mt-1">Financial stake in the subject</p>
+                    </div>
+                    
+                    <!-- Principle 4: Proximate Cause -->
+                    <div class="principle-card glass-card p-4 border-2 border-transparent" onclick="showPrinciple('proximate')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-red-500 to-pink-500 flex items-center justify-center mb-3">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-red-400">Proximate Cause</h3>
+                        <p class="text-xs text-gray-400 mt-1">Nearest cause of loss</p>
+                    </div>
+                    
+                    <!-- Principle 5: Subrogation -->
+                    <div class="principle-card glass-card p-4 border-2 border-transparent" onclick="showPrinciple('subrogation')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 flex items-center justify-center mb-3">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-purple-400">Subrogation</h3>
+                        <p class="text-xs text-gray-400 mt-1">Insurer's right to recover</p>
+                    </div>
+                    
+                    <!-- Principle 6: Contribution -->
+                    <div class="principle-card glass-card p-4 border-2 border-transparent" onclick="showPrinciple('contribution')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-pink-500 to-rose-500 flex items-center justify-center mb-3">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-pink-400">Contribution</h3>
+                        <p class="text-xs text-gray-400 mt-1">Multiple insurers share loss</p>
+                    </div>
+                    
+                    <!-- Principle 7: Loss Minimization -->
+                    <div class="principle-card glass-card p-4 border-2 border-transparent" onclick="showPrinciple('minimization')">
+                        <div class="w-12 h-12 rounded-lg bg-gradient-to-r from-cyan-500 to-teal-500 flex items-center justify-center mb-3">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-cyan-400">Loss Minimization</h3>
+                        <p class="text-xs text-gray-400 mt-1">Duty to reduce losses</p>
+                    </div>
+                    
+                    <!-- Click to Learn -->
+                    <div class="glass-card p-4 flex items-center justify-center">
+                        <p class="text-gray-400 text-sm text-center">Click any principle to learn more</p>
+                    </div>
+                </div>
+                
+                <!-- Principle Details -->
+                <div id="principleDetails" class="bg-black/30 rounded-xl p-6 hidden">
+                    <div id="principleContent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Claim Scenario -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">Interactive Claim Scenario</h2>
+                <p class="text-gray-400 mb-8 text-center">Apply insurance principles to real-world claim situations.</p>
+                
+                <div id="scenarioContainer">
+                    <div class="bg-black/30 rounded-xl p-6 mb-6">
+                        <h3 class="font-bold text-xl mb-4" id="scenarioTitle">Scenario 1: The House Fire</h3>
+                        <p class="text-gray-300 mb-4" id="scenarioDesc">Mr. Sharma's house (market value Rs 50 Lakhs) is insured for Rs 60 Lakhs. A fire destroys the house completely. How much should the insurer pay?</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-4" id="scenarioOptions">
+                            <button class="scenario-btn glass-card p-4 text-left border-2 border-transparent" onclick="checkAnswer(0, 'a')">
+                                <span class="font-bold text-cyan-400">A) Rs 60 Lakhs</span>
+                                <p class="text-sm text-gray-400 mt-1">Full sum insured as per policy</p>
+                            </button>
+                            <button class="scenario-btn glass-card p-4 text-left border-2 border-transparent" onclick="checkAnswer(0, 'b')">
+                                <span class="font-bold text-cyan-400">B) Rs 50 Lakhs</span>
+                                <p class="text-sm text-gray-400 mt-1">Market value (Indemnity principle)</p>
+                            </button>
+                            <button class="scenario-btn glass-card p-4 text-left border-2 border-transparent" onclick="checkAnswer(0, 'c')">
+                                <span class="font-bold text-cyan-400">C) Rs 55 Lakhs</span>
+                                <p class="text-sm text-gray-400 mt-1">Average of both values</p>
+                            </button>
+                            <button class="scenario-btn glass-card p-4 text-left border-2 border-transparent" onclick="checkAnswer(0, 'd')">
+                                <span class="font-bold text-cyan-400">D) Nothing</span>
+                                <p class="text-sm text-gray-400 mt-1">Over-insurance voids the policy</p>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="scenarioFeedback" class="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-xl p-6 border border-cyan-500/30 hidden">
+                        <h4 class="font-bold text-lg mb-2" id="feedbackTitle">Correct!</h4>
+                        <p class="text-gray-300" id="feedbackText"></p>
+                        <button onclick="nextScenario()" class="mt-4 px-6 py-2 bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all" id="nextBtn">
+                            Next Scenario
+                        </button>
+                    </div>
+                    
+                    <div class="flex justify-center gap-2 mt-6">
+                        <span class="w-3 h-3 rounded-full bg-cyan-500" id="dot0"></span>
+                        <span class="w-3 h-3 rounded-full bg-white/30" id="dot1"></span>
+                        <span class="w-3 h-3 rounded-full bg-white/30" id="dot2"></span>
+                        <span class="w-3 h-3 rounded-full bg-white/30" id="dot3"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subrogation Flow Diagram -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">Subrogation Process Flow</h2>
+                <p class="text-gray-400 mb-8 text-center">Click each step to understand how subrogation works.</p>
+                
+                <div class="flex flex-wrap justify-center items-center gap-4">
+                    <div class="flow-step bg-red-500/20 rounded-xl p-4 text-center cursor-pointer border border-red-500/30" onclick="showFlowStep(1)">
+                        <div class="w-12 h-12 rounded-full bg-red-500/30 flex items-center justify-center mx-auto mb-2">
+                            <span class="text-xl font-bold">1</span>
+                        </div>
+                        <p class="text-sm font-bold text-red-400">Loss Occurs</p>
+                        <p class="text-xs text-gray-400">Third party causes damage</p>
+                    </div>
+                    
+                    <svg class="w-8 h-8 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                    
+                    <div class="flow-step bg-yellow-500/20 rounded-xl p-4 text-center cursor-pointer border border-yellow-500/30" onclick="showFlowStep(2)">
+                        <div class="w-12 h-12 rounded-full bg-yellow-500/30 flex items-center justify-center mx-auto mb-2">
+                            <span class="text-xl font-bold">2</span>
+                        </div>
+                        <p class="text-sm font-bold text-yellow-400">Claim Filed</p>
+                        <p class="text-xs text-gray-400">Insured claims from insurer</p>
+                    </div>
+                    
+                    <svg class="w-8 h-8 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                    
+                    <div class="flow-step bg-green-500/20 rounded-xl p-4 text-center cursor-pointer border border-green-500/30" onclick="showFlowStep(3)">
+                        <div class="w-12 h-12 rounded-full bg-green-500/30 flex items-center justify-center mx-auto mb-2">
+                            <span class="text-xl font-bold">3</span>
+                        </div>
+                        <p class="text-sm font-bold text-green-400">Claim Paid</p>
+                        <p class="text-xs text-gray-400">Insurer pays the insured</p>
+                    </div>
+                    
+                    <svg class="w-8 h-8 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                    
+                    <div class="flow-step bg-blue-500/20 rounded-xl p-4 text-center cursor-pointer border border-blue-500/30" onclick="showFlowStep(4)">
+                        <div class="w-12 h-12 rounded-full bg-blue-500/30 flex items-center justify-center mx-auto mb-2">
+                            <span class="text-xl font-bold">4</span>
+                        </div>
+                        <p class="text-sm font-bold text-blue-400">Rights Transfer</p>
+                        <p class="text-xs text-gray-400">Insurer gets recovery rights</p>
+                    </div>
+                    
+                    <svg class="w-8 h-8 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                    
+                    <div class="flow-step bg-purple-500/20 rounded-xl p-4 text-center cursor-pointer border border-purple-500/30" onclick="showFlowStep(5)">
+                        <div class="w-12 h-12 rounded-full bg-purple-500/30 flex items-center justify-center mx-auto mb-2">
+                            <span class="text-xl font-bold">5</span>
+                        </div>
+                        <p class="text-sm font-bold text-purple-400">Recovery</p>
+                        <p class="text-xs text-gray-400">Insurer sues third party</p>
+                    </div>
+                </div>
+                
+                <div id="flowDetails" class="mt-8 bg-black/30 rounded-xl p-6 hidden">
+                    <p id="flowText" class="text-gray-300"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Python Code Section -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Python: Insurance Premium Calculator</h2>
+                <p class="text-gray-400 mb-6">Calculate insurance premiums based on risk factors and apply insurance principles.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">Premium Calculation</h3>
+                        <div class="bg-black/50 rounded-lg p-4 overflow-x-auto">
+                            <pre class="text-sm text-green-400"><code>class InsurancePremiumCalculator:
+    """
+    Calculate insurance premiums using actuarial principles
+    """
+    
+    def __init__(self):
+        self.base_rates = {
+            'fire': 0.001,      # 0.1% of sum insured
+            'motor': 0.025,     # 2.5% of IDV
+            'health': 0.03,     # 3% of sum insured
+            'life': 0.005       # 0.5% of sum assured
+        }
+    
+    def calculate_fire_premium(self, sum_insured, risk_factors):
+        """
+        Fire Insurance Premium
+        Factors: Construction type, location, fire protection
+        """
+        base_rate = self.base_rates['fire']
+        
+        # Risk loading factors
+        construction_factor = {
+            'rcc': 1.0,
+            'brick': 1.2,
+            'wooden': 2.0
+        }.get(risk_factors.get('construction', 'rcc'), 1.0)
+        
+        location_factor = {
+            'urban': 1.0,
+            'semi_urban': 0.9,
+            'rural': 0.8
+        }.get(risk_factors.get('location', 'urban'), 1.0)
+        
+        fire_protection = 0.9 if risk_factors.get('fire_extinguisher') else 1.0
+        
+        # Calculate premium
+        premium = sum_insured * base_rate * construction_factor * location_factor * fire_protection
+        
+        return {
+            'sum_insured': sum_insured,
+            'base_rate': f'{base_rate*100}%',
+            'construction_loading': construction_factor,
+            'location_factor': location_factor,
+            'fire_protection_discount': fire_protection,
+            'annual_premium': round(premium, 2)
+        }
+    
+    def calculate_motor_premium(self, idv, vehicle_type, age, ncb_years):
+        """
+        Motor Insurance Premium (Own Damage)
+        IDV = Insured Declared Value
+        NCB = No Claim Bonus
+        """
+        base_rate = self.base_rates['motor']
+        
+        # Vehicle type factor
+        type_factor = {
+            'two_wheeler': 0.8,
+            'car': 1.0,
+            'commercial': 1.5
+        }.get(vehicle_type, 1.0)
+        
+        # Age depreciation
+        age_factor = 1 + (age * 0.05)  # 5% increase per year
+        
+        # NCB discount (0-50%)
+        ncb_discount = min(ncb_years * 0.1, 0.5)
+        
+        # Calculate premium
+        gross_premium = idv * base_rate * type_factor * age_factor
+        ncb_amount = gross_premium * ncb_discount
+        net_premium = gross_premium - ncb_amount
+        
+        return {
+            'idv': idv,
+            'vehicle_type': vehicle_type,
+            'gross_premium': round(gross_premium, 2),
+            'ncb_discount': f'{ncb_discount*100}%',
+            'ncb_amount': round(ncb_amount, 2),
+            'net_premium': round(net_premium, 2)
+        }
+    
+    def apply_indemnity_principle(self, sum_insured, market_value, loss_amount):
+        """
+        Apply Indemnity Principle
+        Payout = min(loss, market_value, sum_insured)
+        """
+        # Under-insurance check
+        if sum_insured < market_value:
+            # Average clause applies
+            payout = (sum_insured / market_value) * loss_amount
+            clause = 'Average Clause Applied'
+        else:
+            payout = min(loss_amount, market_value)
+            clause = 'Full Indemnity'
+        
+        return {
+            'sum_insured': sum_insured,
+            'market_value': market_value,
+            'loss_amount': loss_amount,
+            'payout': round(payout, 2),
+            'clause_applied': clause,
+            'reason': 'Cannot profit from insurance (Indemnity Principle)'
+        }
+
+# Example usage
+calculator = InsurancePremiumCalculator()
+
+# Fire Insurance
+fire_result = calculator.calculate_fire_premium(
+    sum_insured=5000000,
+    risk_factors={
+        'construction': 'rcc',
+        'location': 'urban',
+        'fire_extinguisher': True
+    }
+)
+print("=== Fire Insurance Premium ===")
+print(f"Sum Insured: Rs {fire_result['sum_insured']:,}")
+print(f"Annual Premium: Rs {fire_result['annual_premium']:,}")
+
+# Motor Insurance
+motor_result = calculator.calculate_motor_premium(
+    idv=800000,
+    vehicle_type='car',
+    age=3,
+    ncb_years=2
+)
+print(f"\n=== Motor Insurance Premium ===")
+print(f"IDV: Rs {motor_result['idv']:,}")
+print(f"Gross Premium: Rs {motor_result['gross_premium']:,}")
+print(f"NCB Discount: {motor_result['ncb_discount']}")
+print(f"Net Premium: Rs {motor_result['net_premium']:,}")
+
+# Indemnity Example
+indemnity = calculator.apply_indemnity_principle(
+    sum_insured=6000000,
+    market_value=5000000,
+    loss_amount=5000000
+)
+print(f"\n=== Indemnity Principle ===")
+print(f"Claim Amount: Rs {indemnity['loss_amount']:,}")
+print(f"Payout: Rs {indemnity['payout']:,}")
+print(f"Reason: {indemnity['reason']}")</code></pre>
+                        </div>
+                        <button onclick="copyCode(this)" class="mt-4 px-4 py-2 text-sm bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all">
+                            Copy Code
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">Contribution & Subrogation</h3>
+                        <div class="bg-black/50 rounded-lg p-4 overflow-x-auto">
+                            <pre class="text-sm text-green-400"><code>class InsurancePrinciples:
+    """
+    Apply Contribution and Subrogation principles
+    """
+    
+    def calculate_contribution(self, policies, loss_amount):
+        """
+        Contribution Principle
+        When multiple policies cover same risk,
+        each insurer pays proportionally
+        """
+        total_sum_insured = sum(p['sum_insured'] for p in policies)
+        
+        contributions = []
+        for policy in policies:
+            # Proportional share
+            share = policy['sum_insured'] / total_sum_insured
+            contribution = min(loss_amount * share, policy['sum_insured'])
+            
+            contributions.append({
+                'insurer': policy['insurer'],
+                'sum_insured': policy['sum_insured'],
+                'share': f'{share*100:.1f}%',
+                'contribution': round(contribution, 2)
+            })
+        
+        total_payout = sum(c['contribution'] for c in contributions)
+        
+        return {
+            'loss_amount': loss_amount,
+            'total_sum_insured': total_sum_insured,
+            'contributions': contributions,
+            'total_payout': total_payout,
+            'principle': 'Each insurer pays proportional share'
+        }
+    
+    def calculate_subrogation(self, claim_paid, recovery_amount, 
+                              recovery_costs):
+        """
+        Subrogation Principle
+        Insurer's right to recover from third party
+        """
+        net_recovery = recovery_amount - recovery_costs
+        
+        # If recovery > claim paid, excess goes to insured
+        if net_recovery > claim_paid:
+            insurer_share = claim_paid
+            insured_share = net_recovery - claim_paid
+        else:
+            insurer_share = net_recovery
+            insured_share = 0
+        
+        return {
+            'claim_paid': claim_paid,
+            'recovery_amount': recovery_amount,
+            'recovery_costs': recovery_costs,
+            'net_recovery': net_recovery,
+            'insurer_receives': insurer_share,
+            'insured_receives': insured_share,
+            'principle': 'Insurer steps into shoes of insured'
+        }
+    
+    def check_insurable_interest(self, relationship, subject):
+        """
+        Check if insurable interest exists
+        """
+        valid_interests = {
+            'owner': ['property', 'vehicle', 'business'],
+            'mortgagee': ['property'],
+            'spouse': ['life'],
+            'employer': ['key_person'],
+            'creditor': ['debtor_life'],
+            'bailee': ['goods_in_custody']
+        }
+        
+        has_interest = subject in valid_interests.get(relationship, [])
+        
+        return {
+            'relationship': relationship,
+            'subject': subject,
+            'insurable_interest': has_interest,
+            'reason': 'Must have financial stake in subject matter'
+        }
+
+# Example: Contribution
+principles = InsurancePrinciples()
+
+policies = [
+    {'insurer': 'LIC', 'sum_insured': 3000000},
+    {'insurer': 'ICICI', 'sum_insured': 2000000}
+]
+
+contribution = principles.calculate_contribution(policies, 2500000)
+print("=== Contribution Principle ===")
+print(f"Total Loss: Rs {contribution['loss_amount']:,}")
+for c in contribution['contributions']:
+    print(f"{c['insurer']}: Rs {c['contribution']:,} ({c['share']})")
+
+# Example: Subrogation
+subrogation = principles.calculate_subrogation(
+    claim_paid=500000,
+    recovery_amount=600000,
+    recovery_costs=50000
+)
+print(f"\n=== Subrogation ===")
+print(f"Claim Paid: Rs {subrogation['claim_paid']:,}")
+print(f"Recovery: Rs {subrogation['recovery_amount']:,}")
+print(f"Insurer Gets: Rs {subrogation['insurer_receives']:,}")
+print(f"Insured Gets: Rs {subrogation['insured_receives']:,}")
+
+# Example: Insurable Interest
+interest = principles.check_insurable_interest('owner', 'property')
+print(f"\n=== Insurable Interest ===")
+print(f"Valid: {interest['insurable_interest']}")</code></pre>
+                        </div>
+                        <button onclick="copyCode(this)" class="mt-4 px-4 py-2 text-sm bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all">
+                            Copy Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary & Navigation -->
+    <section class="py-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Chapter Summary</h2>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">1</div>
+                        <p class="text-gray-300"><strong class="text-white">Indemnity</strong> ensures you're restored to pre-loss position - no profit from insurance.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">2</div>
+                        <p class="text-gray-300"><strong class="text-white">Utmost Good Faith</strong> requires full disclosure - hiding material facts voids the policy.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">3</div>
+                        <p class="text-gray-300"><strong class="text-white">Insurable Interest</strong> means you must have a financial stake in what you're insuring.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">4</div>
+                        <p class="text-gray-300"><strong class="text-white">Subrogation</strong> allows insurers to recover from third parties who caused the loss.</p>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center pt-6 border-t border-white/10">
+                    <a href="../chapter6-operational-risk/index.html" class="px-6 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition-all">
+                        Previous: Operational Risk
+                    </a>
+                    <a href="../chapter8-insurance-risk/index.html" class="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        Next: Insurance Risk
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-white/10">
+        <div class="max-w-6xl mx-auto text-center text-gray-500">
+            <p>Financial Risk Masterclass | Based on Paper 20B</p>
+        </div>
+    </footer>
+
+    <script>
+        // Principle Data
+        const principleData = {
+            indemnity: {
+                title: 'Principle of Indemnity',
+                color: 'text-blue-400',
+                definition: 'The insured should be restored to the same financial position they were in immediately before the loss occurred - no more, no less.',
+                key_points: [
+                    'Cannot profit from insurance',
+                    'Payout limited to actual loss or sum insured (whichever is lower)',
+                    'Market value, not replacement cost (unless specified)',
+                    'Does not apply to life insurance (valued policy)'
+                ],
+                example: 'Your car worth Rs 5 Lakhs is insured for Rs 6 Lakhs. If totally destroyed, you get Rs 5 Lakhs (market value), not Rs 6 Lakhs.',
+                exceptions: ['Life Insurance', 'Marine Insurance (valued policies)', 'Reinstatement policies']
+            },
+            goodfaith: {
+                title: 'Principle of Utmost Good Faith (Uberrimae Fidei)',
+                color: 'text-green-400',
+                definition: 'Both parties must disclose all material facts honestly. The insured must reveal everything that could affect the insurer\'s decision.',
+                key_points: [
+                    'Applies to both insurer and insured',
+                    'Material facts must be disclosed voluntarily',
+                    'Non-disclosure can void the policy',
+                    'Continues throughout the policy period'
+                ],
+                example: 'If you have a pre-existing heart condition and don\'t disclose it when buying health insurance, claims can be rejected.',
+                exceptions: ['Facts of common knowledge', 'Facts the insurer should know', 'Facts that reduce risk']
+            },
+            interest: {
+                title: 'Principle of Insurable Interest',
+                color: 'text-yellow-400',
+                definition: 'The insured must have a financial interest in the subject matter - they must stand to lose financially if the insured event occurs.',
+                key_points: [
+                    'Must exist at the time of loss (general insurance)',
+                    'Must exist at inception (life insurance)',
+                    'Prevents gambling/wagering contracts',
+                    'Can arise from ownership, contract, or relationship'
+                ],
+                example: 'You can insure your own house, but not your neighbor\'s house (unless you have a mortgage on it).',
+                exceptions: ['Life insurance on spouse/children', 'Marine insurance (interest at time of loss)']
+            },
+            proximate: {
+                title: 'Principle of Proximate Cause (Causa Proxima)',
+                color: 'text-red-400',
+                definition: 'The nearest or dominant cause of loss determines whether the claim is payable. The cause must be covered under the policy.',
+                key_points: [
+                    'Look for the "active, efficient cause"',
+                    'Not necessarily the last cause in chain',
+                    'Multiple causes may need analysis',
+                    'Excluded perils break the chain'
+                ],
+                example: 'Storm damages roof → Rain enters → Goods damaged. Proximate cause is storm (covered), not rain.',
+                exceptions: ['Concurrent causes', 'Intervening causes that break the chain']
+            },
+            subrogation: {
+                title: 'Principle of Subrogation',
+                color: 'text-purple-400',
+                definition: 'After paying a claim, the insurer "steps into the shoes" of the insured and can recover the loss from the third party who caused it.',
+                key_points: [
+                    'Arises only after claim is paid',
+                    'Insurer can sue in insured\'s name',
+                    'Prevents double recovery by insured',
+                    'Corollary to indemnity principle'
+                ],
+                example: 'Your car is hit by another driver. Insurance pays you. Insurer then sues the other driver to recover.',
+                exceptions: ['Life insurance', 'Personal accident insurance', 'When insured waives rights']
+            },
+            contribution: {
+                title: 'Principle of Contribution',
+                color: 'text-pink-400',
+                definition: 'When the same risk is covered by multiple policies, each insurer pays a proportionate share of the loss.',
+                key_points: [
+                    'Applies when same subject, same risk, same insured',
+                    'Each insurer pays ratably',
+                    'Prevents profit from multiple policies',
+                    'Insurers can claim from each other'
+                ],
+                example: 'Property worth Rs 10L insured with Company A (Rs 6L) and Company B (Rs 4L). On Rs 5L loss: A pays Rs 3L, B pays Rs 2L.',
+                exceptions: ['Life insurance', 'Personal accident', 'Different risks covered']
+            },
+            minimization: {
+                title: 'Principle of Loss Minimization',
+                color: 'text-cyan-400',
+                definition: 'The insured has a duty to take reasonable steps to minimize the loss, as if they were uninsured.',
+                key_points: [
+                    'Act as a prudent uninsured person',
+                    'Reasonable expenses are reimbursed',
+                    'Failure may reduce claim',
+                    'Cannot abandon property to insurer'
+                ],
+                example: 'If your shop catches fire, you must try to save goods and call fire brigade - not just watch it burn because you\'re insured.',
+                exceptions: ['Expenses must be reasonable', 'Cannot risk life to save property']
+            }
+        };
+        
+        function showPrinciple(principle) {
+            const data = principleData[principle];
+            const details = document.getElementById('principleDetails');
+            const content = document.getElementById('principleContent');
+            
+            // Remove active from all cards
+            document.querySelectorAll('.principle-card').forEach(card => card.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            details.classList.remove('hidden');
+            
+            content.innerHTML = `
+                <h3 class="text-2xl font-bold mb-4 ${data.color}">${data.title}</h3>
+                <p class="text-gray-300 mb-6 text-lg">${data.definition}</p>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h4 class="font-bold text-white mb-3">Key Points</h4>
+                        <ul class="space-y-2">
+                            ${data.key_points.map(p => `
+                                <li class="flex items-start gap-2 text-sm text-gray-300">
+                                    <svg class="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    ${p}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white mb-3">Exceptions</h4>
+                        <ul class="space-y-2">
+                            ${data.exceptions.map(e => `
+                                <li class="flex items-start gap-2 text-sm text-gray-400">
+                                    <svg class="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                    </svg>
+                                    ${e}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-lg p-4 border border-cyan-500/30">
+                    <h4 class="font-bold text-cyan-400 mb-2">Example</h4>
+                    <p class="text-gray-300 text-sm">${data.example}</p>
+                </div>
+            `;
+            
+            gsap.from(content, { opacity: 0, y: 20, duration: 0.5 });
+        }
+        
+        // Scenario Game
+        const scenarios = [
+            {
+                title: 'Scenario 1: The House Fire',
+                desc: 'Mr. Sharma\'s house (market value Rs 50 Lakhs) is insured for Rs 60 Lakhs. A fire destroys the house completely. How much should the insurer pay?',
+                correct: 'b',
+                explanation: 'The Indemnity Principle applies. The insured cannot profit from insurance. Maximum payout is the market value (Rs 50 Lakhs), not the sum insured.'
+            },
+            {
+                title: 'Scenario 2: Non-Disclosure',
+                desc: 'Mrs. Patel buys health insurance but doesn\'t mention her diabetes. Later she claims for heart surgery. What happens?',
+                correct: 'c',
+                explanation: 'Utmost Good Faith was violated. Non-disclosure of material facts (diabetes) can void the policy. The claim may be rejected entirely.'
+            },
+            {
+                title: 'Scenario 3: Car Accident',
+                desc: 'Your parked car is hit by a drunk driver. Your insurer pays Rs 2 Lakhs for repairs. What happens next?',
+                correct: 'a',
+                explanation: 'Subrogation applies. The insurer can now sue the drunk driver to recover the Rs 2 Lakhs they paid you.'
+            },
+            {
+                title: 'Scenario 4: Double Insurance',
+                desc: 'A factory worth Rs 1 Crore is insured with Company A (Rs 60L) and Company B (Rs 40L). Fire causes Rs 50L damage. How is it paid?',
+                correct: 'b',
+                explanation: 'Contribution Principle applies. A pays 60% (Rs 30L), B pays 40% (Rs 20L). Total = Rs 50L. You cannot claim full amount from both.'
+            }
+        ];
+        
+        const scenarioOptions = [
+            [
+                { id: 'a', text: 'Rs 60 Lakhs', sub: 'Full sum insured as per policy' },
+                { id: 'b', text: 'Rs 50 Lakhs', sub: 'Market value (Indemnity principle)' },
+                { id: 'c', text: 'Rs 55 Lakhs', sub: 'Average of both values' },
+                { id: 'd', text: 'Nothing', sub: 'Over-insurance voids the policy' }
+            ],
+            [
+                { id: 'a', text: 'Claim is paid in full', sub: 'Insurance must honor the policy' },
+                { id: 'b', text: 'Claim is reduced by 50%', sub: 'Partial penalty for non-disclosure' },
+                { id: 'c', text: 'Claim may be rejected', sub: 'Utmost Good Faith violated' },
+                { id: 'd', text: 'Only diabetes-related claims rejected', sub: 'Other claims still valid' }
+            ],
+            [
+                { id: 'a', text: 'Insurer sues the drunk driver', sub: 'Subrogation - recover from third party' },
+                { id: 'b', text: 'You sue the drunk driver', sub: 'You keep any recovery' },
+                { id: 'c', text: 'Nothing - case closed', sub: 'Insurance paid, matter ends' },
+                { id: 'd', text: 'Police handle everything', sub: 'Criminal case only' }
+            ],
+            [
+                { id: 'a', text: 'A pays Rs 50L, B pays Rs 50L', sub: 'Each pays full claim' },
+                { id: 'b', text: 'A pays Rs 30L, B pays Rs 20L', sub: 'Proportional contribution' },
+                { id: 'c', text: 'You choose which insurer pays', sub: 'Insured\'s choice' },
+                { id: 'd', text: 'First policy pays, second is void', sub: 'Only one policy valid' }
+            ]
+        ];
+        
+        let currentScenario = 0;
+        
+        function checkAnswer(scenarioIdx, answer) {
+            const correct = scenarios[scenarioIdx].correct;
+            const buttons = document.querySelectorAll('.scenario-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('correct', 'incorrect');
+                const btnAnswer = btn.getAttribute('onclick').match(/'(\w)'/)[1];
+                if (btnAnswer === correct) {
+                    btn.classList.add('correct');
+                } else if (btnAnswer === answer && answer !== correct) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            const feedback = document.getElementById('scenarioFeedback');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackText = document.getElementById('feedbackText');
+            
+            if (answer === correct) {
+                feedbackTitle.textContent = 'Correct!';
+                feedbackTitle.className = 'font-bold text-lg mb-2 text-green-400';
+            } else {
+                feedbackTitle.textContent = 'Not quite right';
+                feedbackTitle.className = 'font-bold text-lg mb-2 text-yellow-400';
+            }
+            
+            feedbackText.textContent = scenarios[scenarioIdx].explanation;
+            feedback.classList.remove('hidden');
+            
+            if (currentScenario >= scenarios.length - 1) {
+                document.getElementById('nextBtn').textContent = 'Restart Quiz';
+            }
+        }
+        
+        function nextScenario() {
+            currentScenario++;
+            if (currentScenario >= scenarios.length) {
+                currentScenario = 0;
+            }
+            
+            document.getElementById('scenarioTitle').textContent = scenarios[currentScenario].title;
+            document.getElementById('scenarioDesc').textContent = scenarios[currentScenario].desc;
+            
+            const optionsContainer = document.getElementById('scenarioOptions');
+            optionsContainer.innerHTML = scenarioOptions[currentScenario].map(opt => `
+                <button class="scenario-btn glass-card p-4 text-left border-2 border-transparent" onclick="checkAnswer(${currentScenario}, '${opt.id}')">
+                    <span class="font-bold text-cyan-400">${opt.id.toUpperCase()}) ${opt.text}</span>
+                    <p class="text-sm text-gray-400 mt-1">${opt.sub}</p>
+                </button>
+            `).join('');
+            
+            document.getElementById('scenarioFeedback').classList.add('hidden');
+            document.getElementById('nextBtn').textContent = 'Next Scenario';
+            
+            // Update dots
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`dot${i}`).className = i === currentScenario ? 
+                    'w-3 h-3 rounded-full bg-cyan-500' : 'w-3 h-3 rounded-full bg-white/30';
+            }
+        }
+        
+        // Flow Steps
+        const flowSteps = [
+            'Step 1: A third party (e.g., another driver) causes damage to the insured\'s property (e.g., car accident).',
+            'Step 2: The insured files a claim with their insurance company for the damage suffered.',
+            'Step 3: The insurer investigates and pays the claim to the insured, restoring them to pre-loss position.',
+            'Step 4: Upon payment, the insurer acquires the insured\'s legal rights to pursue the third party.',
+            'Step 5: The insurer sues the third party (or their insurer) to recover the amount paid. Any excess goes to the insured.'
+        ];
+        
+        function showFlowStep(step) {
+            document.querySelectorAll('.flow-step').forEach((el, idx) => {
+                el.classList.toggle('active', idx === step - 1);
+            });
+            
+            const details = document.getElementById('flowDetails');
+            const text = document.getElementById('flowText');
+            
+            details.classList.remove('hidden');
+            text.textContent = flowSteps[step - 1];
+            
+            gsap.from(details, { opacity: 0, y: 10, duration: 0.3 });
+        }
+        
+        // Copy Code
+        function copyCode(button) {
+            const codeBlock = button.previousElementSibling.querySelector('code');
+            navigator.clipboard.writeText(codeBlock.textContent).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => button.textContent = 'Copy Code', 2000);
+            });
+        }
+        
+        // GSAP Animations
+        gsap.from('.glass-card', {
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: 'power2.out'
+        });
+        
+        gsap.from('.principle-card', {
+            scale: 0.8,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: 'back.out(1.7)',
+            delay: 0.3
+        });
+    </script>
+</body>
+</html>

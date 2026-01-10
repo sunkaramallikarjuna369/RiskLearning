@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 1: Introduction to Risk | Financial Risk Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary-medium: #16213e;
+            --accent-cyan: #00d4ff;
+            --accent-blue: #4facfe;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .dice {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            color: #1a1a2e;
+        }
+        
+        .dice:hover { transform: scale(1.1); }
+        
+        .dice.rolling {
+            animation: roll 0.5s ease-in-out;
+        }
+        
+        @keyframes roll {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(90deg); }
+            50% { transform: rotate(180deg); }
+            75% { transform: rotate(270deg); }
+        }
+        
+        .mystery-box {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .mystery-box:hover { transform: scale(1.1); box-shadow: 0 0 30px rgba(102, 126, 234, 0.5); }
+        
+        .draggable {
+            cursor: grab;
+            user-select: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .draggable:active { cursor: grabbing; }
+        
+        .draggable.dragging {
+            opacity: 0.5;
+            transform: scale(1.05);
+        }
+        
+        .drop-zone {
+            min-height: 150px;
+            border: 2px dashed var(--glass-border);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+        
+        .drop-zone.drag-over {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 212, 255, 0.1);
+        }
+        
+        .scenario-card {
+            padding: 1rem;
+            background: var(--glass-bg);
+            border-radius: 10px;
+            margin: 0.5rem;
+            border: 1px solid var(--glass-border);
+        }
+        
+        .risk-meter {
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .risk-indicator {
+            width: 20px;
+            height: 40px;
+            background: white;
+            border-radius: 5px;
+            position: absolute;
+            top: -5px;
+            transform: translateX(-50%);
+            transition: left 0.5s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .concept-card {
+            perspective: 1000px;
+        }
+        
+        .concept-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .concept-card:hover .concept-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .concept-front, .concept-back {
+            backface-visibility: hidden;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+        
+        .concept-front {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+        }
+        
+        .concept-back {
+            background: var(--glass-bg);
+            transform: rotateY(180deg);
+            border: 1px solid var(--glass-border);
+        }
+        
+        pre code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+        
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background: var(--glass-bg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                </div>
+                <span class="font-bold">Back to Dashboard</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <span class="text-cyan-400">Chapter 1 of 8</span>
+                <a href="../chapter2-banking-risks/index.html" class="nav-link flex items-center gap-2">
+                    Next Chapter
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block px-4 py-2 bg-cyan-500/20 rounded-full text-cyan-400 text-sm mb-6">
+                Module 1
+            </div>
+            <h1 class="text-5xl font-bold mb-6">
+                <span class="gradient-text">Introduction to Risk</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Understand the fundamental concepts of risk, uncertainty, and why risk management is crucial in banking and insurance.
+            </p>
+        </div>
+    </section>
+
+    <!-- Interactive Visualization 1: Risk vs Uncertainty -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Risk vs Uncertainty: Interactive Demo</h2>
+                <p class="text-gray-400 mb-8">Click on each to see the difference between measurable risk and unmeasurable uncertainty.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Risk Demo -->
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold mb-4 text-green-400">RISK (Measurable)</h3>
+                        <div class="bg-black/30 rounded-xl p-6">
+                            <div class="flex justify-center mb-4">
+                                <div class="dice" id="dice" onclick="rollDice()">
+                                    <span id="diceValue">?</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-4">Click the dice to roll</p>
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <p class="text-cyan-400 font-bold mb-2">Probability Known:</p>
+                                <div class="grid grid-cols-6 gap-2 text-sm">
+                                    <div class="bg-white/10 rounded p-2">1: 16.7%</div>
+                                    <div class="bg-white/10 rounded p-2">2: 16.7%</div>
+                                    <div class="bg-white/10 rounded p-2">3: 16.7%</div>
+                                    <div class="bg-white/10 rounded p-2">4: 16.7%</div>
+                                    <div class="bg-white/10 rounded p-2">5: 16.7%</div>
+                                    <div class="bg-white/10 rounded p-2">6: 16.7%</div>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-sm text-gray-300">You can calculate expected outcomes and make informed decisions.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Uncertainty Demo -->
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold mb-4 text-purple-400">UNCERTAINTY (Unmeasurable)</h3>
+                        <div class="bg-black/30 rounded-xl p-6">
+                            <div class="flex justify-center mb-4">
+                                <div class="mystery-box" id="mysteryBox" onclick="openMystery()">
+                                    <span id="mysteryValue">?</span>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-400 mb-4">Click the box to reveal</p>
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <p class="text-purple-400 font-bold mb-2">Probability Unknown:</p>
+                                <div class="text-sm text-gray-400">
+                                    <p>Could be anything...</p>
+                                    <p>New technology impact?</p>
+                                    <p>Black swan event?</p>
+                                    <p>Unknown unknowns?</p>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-sm text-gray-300">Cannot assign probabilities - must use judgment and scenarios.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 p-6 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-xl border border-cyan-500/30">
+                    <h4 class="font-bold text-lg mb-2">Key Insight</h4>
+                    <p class="text-gray-300"><strong class="text-cyan-400">Frank Knight (1921)</strong> distinguished between risk (quantifiable) and uncertainty (unquantifiable). Banks deal with both - credit risk can be modeled, but a pandemic's impact cannot.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Visualization 2: Drag & Drop Classification -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Classify the Scenarios</h2>
+                <p class="text-gray-400 mb-8">Drag each scenario to the correct category. Test your understanding!</p>
+                
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- Scenarios to drag -->
+                    <div>
+                        <h3 class="font-bold mb-4 text-center">Scenarios</h3>
+                        <div id="scenariosContainer" class="space-y-3">
+                            <div class="scenario-card draggable" draggable="true" data-type="risk" data-id="1">
+                                Loan default based on credit score
+                            </div>
+                            <div class="scenario-card draggable" draggable="true" data-type="uncertainty" data-id="2">
+                                Impact of AI on banking jobs
+                            </div>
+                            <div class="scenario-card draggable" draggable="true" data-type="risk" data-id="3">
+                                Stock price volatility (historical)
+                            </div>
+                            <div class="scenario-card draggable" draggable="true" data-type="uncertainty" data-id="4">
+                                Next pandemic timing
+                            </div>
+                            <div class="scenario-card draggable" draggable="true" data-type="risk" data-id="5">
+                                Insurance claim frequency
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Risk Drop Zone -->
+                    <div>
+                        <h3 class="font-bold mb-4 text-center text-green-400">RISK</h3>
+                        <div id="riskZone" class="drop-zone p-4" data-zone="risk">
+                            <p class="text-gray-500 text-center text-sm">Drop risk scenarios here</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Uncertainty Drop Zone -->
+                    <div>
+                        <h3 class="font-bold mb-4 text-center text-purple-400">UNCERTAINTY</h3>
+                        <div id="uncertaintyZone" class="drop-zone p-4" data-zone="uncertainty">
+                            <p class="text-gray-500 text-center text-sm">Drop uncertainty scenarios here</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="feedback" class="mt-6 text-center hidden">
+                    <p class="text-lg font-bold" id="feedbackText"></p>
+                </div>
+                
+                <button onclick="resetDragDrop()" class="mt-6 px-6 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition-all">
+                    Reset Exercise
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Visualization 3: Risk Spectrum Slider -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Risk Appetite Spectrum</h2>
+                <p class="text-gray-400 mb-8">Adjust the slider to see how different risk appetites affect decision-making.</p>
+                
+                <div class="mb-8">
+                    <div class="risk-meter">
+                        <div class="risk-indicator" id="riskIndicator" style="left: 50%"></div>
+                    </div>
+                    <div class="flex justify-between mt-2 text-sm">
+                        <span class="text-green-400">Risk Averse</span>
+                        <span class="text-yellow-400">Moderate</span>
+                        <span class="text-red-400">Risk Seeking</span>
+                    </div>
+                </div>
+                
+                <input type="range" min="0" max="100" value="50" class="w-full mb-6" id="riskSlider" oninput="updateRiskProfile(this.value)">
+                
+                <div id="riskProfile" class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-black/30 rounded-xl p-6">
+                        <h4 class="font-bold text-cyan-400 mb-2">Investment Strategy</h4>
+                        <p id="investmentStrategy" class="text-gray-300">Balanced portfolio with mix of stocks and bonds</p>
+                    </div>
+                    <div class="bg-black/30 rounded-xl p-6">
+                        <h4 class="font-bold text-cyan-400 mb-2">Insurance Coverage</h4>
+                        <p id="insuranceCoverage" class="text-gray-300">Standard coverage with moderate deductibles</p>
+                    </div>
+                    <div class="bg-black/30 rounded-xl p-6">
+                        <h4 class="font-bold text-cyan-400 mb-2">Business Decisions</h4>
+                        <p id="businessDecisions" class="text-gray-300">Calculated expansion with contingency plans</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Concepts with Flip Cards -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold mb-8 text-center gradient-text">Key Concepts (Hover to Learn)</h2>
+            
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="concept-card h-48">
+                    <div class="concept-card-inner relative w-full h-full">
+                        <div class="concept-front flex items-center justify-center">
+                            <h3 class="text-xl font-bold">Hazard</h3>
+                        </div>
+                        <div class="concept-back flex items-center justify-center">
+                            <p class="text-sm">A condition that increases the probability or severity of loss. Example: Wet floor increases slip risk.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="concept-card h-48">
+                    <div class="concept-card-inner relative w-full h-full">
+                        <div class="concept-front flex items-center justify-center bg-gradient-to-r from-purple-500 to-pink-500">
+                            <h3 class="text-xl font-bold">Peril</h3>
+                        </div>
+                        <div class="concept-back flex items-center justify-center">
+                            <p class="text-sm">The actual cause of loss. Example: Fire, theft, accident. The event that triggers the loss.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="concept-card h-48">
+                    <div class="concept-card-inner relative w-full h-full">
+                        <div class="concept-front flex items-center justify-center bg-gradient-to-r from-orange-500 to-red-500">
+                            <h3 class="text-xl font-bold">Exposure</h3>
+                        </div>
+                        <div class="concept-back flex items-center justify-center">
+                            <p class="text-sm">The extent to which you are subject to risk. Example: A bank's loan portfolio size is its credit exposure.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="concept-card h-48">
+                    <div class="concept-card-inner relative w-full h-full">
+                        <div class="concept-front flex items-center justify-center bg-gradient-to-r from-green-500 to-teal-500">
+                            <h3 class="text-xl font-bold">Loss</h3>
+                        </div>
+                        <div class="concept-back flex items-center justify-center">
+                            <p class="text-sm">The actual financial damage suffered. Can be direct (property damage) or indirect (business interruption).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Python Code Section -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Python: Risk Probability Calculator</h2>
+                <p class="text-gray-400 mb-6">Learn to calculate and visualize risk probabilities with this Python code.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">Code</h3>
+                        <div class="bg-black/50 rounded-lg p-4 overflow-x-auto">
+                            <pre class="text-sm text-green-400"><code>import numpy as np
+import matplotlib.pyplot as plt
+
+def simulate_risk(probability, num_trials=10000):
+    """
+    Simulate risk events and calculate statistics
+    
+    Parameters:
+    - probability: chance of event occurring (0-1)
+    - num_trials: number of simulations
+    
+    Returns statistics about the risk
+    """
+    # Simulate events
+    events = np.random.random(num_trials) < probability
+    
+    # Calculate statistics
+    actual_rate = events.mean()
+    std_dev = events.std()
+    
+    # Confidence interval (95%)
+    ci_lower = actual_rate - 1.96 * std_dev / np.sqrt(num_trials)
+    ci_upper = actual_rate + 1.96 * std_dev / np.sqrt(num_trials)
+    
+    return {
+        'expected_probability': probability,
+        'simulated_rate': round(actual_rate, 4),
+        'std_deviation': round(std_dev, 4),
+        'confidence_interval': (round(ci_lower, 4), round(ci_upper, 4)),
+        'events_occurred': events.sum()
+    }
+
+def risk_vs_uncertainty_demo():
+    """
+    Demonstrate the difference between risk and uncertainty
+    """
+    print("=== RISK (Measurable) ===")
+    print("Example: Dice roll probability")
+    
+    # Risk: We know the probability
+    dice_prob = 1/6  # Probability of rolling a 6
+    result = simulate_risk(dice_prob)
+    
+    print(f"Expected P(rolling 6): {dice_prob:.4f}")
+    print(f"Simulated rate: {result['simulated_rate']}")
+    print(f"95% CI: {result['confidence_interval']}")
+    
+    print("\n=== UNCERTAINTY (Unmeasurable) ===")
+    print("Example: New technology disruption")
+    print("Cannot assign probability - use scenarios instead:")
+    
+    scenarios = {
+        'Best case': 'Gradual adoption, time to adapt',
+        'Base case': 'Moderate disruption, some job losses',
+        'Worst case': 'Rapid disruption, major restructuring'
+    }
+    
+    for scenario, description in scenarios.items():
+        print(f"  {scenario}: {description}")
+
+# Run demonstration
+risk_vs_uncertainty_demo()
+
+# Example output:
+# Expected P(rolling 6): 0.1667
+# Simulated rate: 0.1658
+# 95% CI: (0.1585, 0.1731)</code></pre>
+                        </div>
+                        <button onclick="copyCode(this)" class="mt-4 px-4 py-2 text-sm bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all">
+                            Copy Code
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">What This Code Does</h3>
+                        <div class="space-y-4">
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <h4 class="font-bold text-white mb-2">1. Risk Simulation</h4>
+                                <p class="text-gray-400 text-sm">Uses Monte Carlo simulation to model risk events. Runs 10,000 trials to estimate actual probability.</p>
+                            </div>
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <h4 class="font-bold text-white mb-2">2. Statistical Analysis</h4>
+                                <p class="text-gray-400 text-sm">Calculates mean, standard deviation, and 95% confidence interval to quantify uncertainty in our estimate.</p>
+                            </div>
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <h4 class="font-bold text-white mb-2">3. Risk vs Uncertainty</h4>
+                                <p class="text-gray-400 text-sm">Shows how risk can be modeled mathematically, while uncertainty requires scenario-based thinking.</p>
+                            </div>
+                            <div class="bg-black/30 rounded-lg p-4">
+                                <h4 class="font-bold text-white mb-2">4. Practical Application</h4>
+                                <p class="text-gray-400 text-sm">Banks use similar simulations for credit risk modeling, VaR calculations, and stress testing.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary & Quiz -->
+    <section class="py-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Chapter Summary</h2>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">1</div>
+                        <p class="text-gray-300"><strong class="text-white">Risk is measurable</strong> - we can assign probabilities and make calculations.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">2</div>
+                        <p class="text-gray-300"><strong class="text-white">Uncertainty is unmeasurable</strong> - we must use judgment and scenarios.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">3</div>
+                        <p class="text-gray-300"><strong class="text-white">Hazard increases risk</strong>, while <strong class="text-white">Peril causes loss</strong>.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">4</div>
+                        <p class="text-gray-300"><strong class="text-white">Risk appetite</strong> determines how much risk an organization is willing to take.</p>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center pt-6 border-t border-white/10">
+                    <a href="../index.html" class="px-6 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition-all">
+                        Back to Dashboard
+                    </a>
+                    <a href="../chapter2-banking-risks/index.html" class="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        Next: Banking Risks
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-white/10">
+        <div class="max-w-6xl mx-auto text-center text-gray-500">
+            <p>Financial Risk Masterclass | Based on Paper 20B</p>
+        </div>
+    </footer>
+
+    <script>
+        // Dice Roll Animation
+        function rollDice() {
+            const dice = document.getElementById('dice');
+            const diceValue = document.getElementById('diceValue');
+            
+            dice.classList.add('rolling');
+            
+            let rolls = 0;
+            const interval = setInterval(() => {
+                diceValue.textContent = Math.floor(Math.random() * 6) + 1;
+                rolls++;
+                if (rolls > 10) {
+                    clearInterval(interval);
+                    dice.classList.remove('rolling');
+                    const finalValue = Math.floor(Math.random() * 6) + 1;
+                    diceValue.textContent = finalValue;
+                }
+            }, 50);
+        }
+        
+        // Mystery Box
+        const mysteryOutcomes = ['Boom!', 'Crash!', 'Win!', 'Loss!', '???', 'Surprise!'];
+        function openMystery() {
+            const mysteryValue = document.getElementById('mysteryValue');
+            const mysteryBox = document.getElementById('mysteryBox');
+            
+            mysteryBox.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                mysteryValue.textContent = mysteryOutcomes[Math.floor(Math.random() * mysteryOutcomes.length)];
+                mysteryBox.style.transform = 'scale(1)';
+            }, 300);
+            
+            setTimeout(() => {
+                mysteryValue.textContent = '?';
+            }, 2000);
+        }
+        
+        // Drag and Drop
+        let draggedElement = null;
+        
+        document.querySelectorAll('.draggable').forEach(item => {
+            item.addEventListener('dragstart', function(e) {
+                draggedElement = this;
+                this.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+            });
+            
+            item.addEventListener('dragend', function() {
+                this.classList.remove('dragging');
+            });
+        });
+        
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            zone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('drag-over');
+            });
+            
+            zone.addEventListener('dragleave', function() {
+                this.classList.remove('drag-over');
+            });
+            
+            zone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('drag-over');
+                
+                if (draggedElement) {
+                    const correctZone = draggedElement.dataset.type;
+                    const droppedZone = this.dataset.zone;
+                    
+                    this.appendChild(draggedElement);
+                    
+                    const feedback = document.getElementById('feedback');
+                    const feedbackText = document.getElementById('feedbackText');
+                    feedback.classList.remove('hidden');
+                    
+                    if (correctZone === droppedZone) {
+                        feedbackText.textContent = 'Correct!';
+                        feedbackText.className = 'text-lg font-bold text-green-400';
+                        draggedElement.style.borderColor = '#10b981';
+                    } else {
+                        feedbackText.textContent = 'Try again!';
+                        feedbackText.className = 'text-lg font-bold text-red-400';
+                        draggedElement.style.borderColor = '#ef4444';
+                    }
+                    
+                    setTimeout(() => {
+                        feedback.classList.add('hidden');
+                    }, 1500);
+                }
+            });
+        });
+        
+        function resetDragDrop() {
+            const container = document.getElementById('scenariosContainer');
+            document.querySelectorAll('.scenario-card').forEach(card => {
+                card.style.borderColor = '';
+                container.appendChild(card);
+            });
+        }
+        
+        // Risk Slider
+        function updateRiskProfile(value) {
+            const indicator = document.getElementById('riskIndicator');
+            indicator.style.left = value + '%';
+            
+            const investment = document.getElementById('investmentStrategy');
+            const insurance = document.getElementById('insuranceCoverage');
+            const business = document.getElementById('businessDecisions');
+            
+            if (value < 33) {
+                investment.textContent = 'Conservative: 80% bonds, 20% stocks. Focus on capital preservation.';
+                insurance.textContent = 'Comprehensive coverage with low deductibles. Maximum protection.';
+                business.textContent = 'Slow, steady growth. Avoid new markets. Strong cash reserves.';
+            } else if (value < 66) {
+                investment.textContent = 'Balanced: 50% stocks, 40% bonds, 10% alternatives.';
+                insurance.textContent = 'Standard coverage with moderate deductibles.';
+                business.textContent = 'Calculated expansion with contingency plans.';
+            } else {
+                investment.textContent = 'Aggressive: 80% stocks, 15% crypto, 5% venture capital.';
+                insurance.textContent = 'Minimal coverage, high deductibles. Self-insure where possible.';
+                business.textContent = 'Rapid expansion, first-mover advantage, accept higher failure rate.';
+            }
+        }
+        
+        // Copy Code
+        function copyCode(button) {
+            const codeBlock = button.previousElementSibling.querySelector('code');
+            navigator.clipboard.writeText(codeBlock.textContent).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => button.textContent = 'Copy Code', 2000);
+            });
+        }
+        
+        // GSAP Animations
+        gsap.from('.glass-card', {
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: 'power2.out'
+        });
+    </script>
+</body>
+</html>

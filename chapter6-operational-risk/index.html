@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 6: Operational Risk | Financial Risk Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary-medium: #16213e;
+            --accent-cyan: #00d4ff;
+            --accent-blue: #4facfe;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            padding-bottom: 30px;
+            border-left: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            border: 2px solid var(--primary-dark);
+        }
+        
+        .timeline-item.active::before {
+            background: #ef4444;
+            box-shadow: 0 0 20px #ef4444;
+        }
+        
+        .failure-node {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .failure-node:hover {
+            transform: scale(1.05);
+        }
+        
+        .failure-node.selected {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        .risk-category {
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .risk-category:hover {
+            transform: translateY(-5px);
+        }
+        
+        .risk-category.active {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        pre code {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+        }
+        
+        .nav-link {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background: var(--glass-bg);
+        }
+        
+        .loss-bar {
+            height: 30px;
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-lg border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../index.html" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                </div>
+                <span class="font-bold">Back to Dashboard</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="../chapter5-interest-liquidity/index.html" class="nav-link">Previous</a>
+                <span class="text-cyan-400">Chapter 6 of 8</span>
+                <a href="../chapter7-insurance-principles/index.html" class="nav-link flex items-center gap-2">
+                    Next Chapter
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block px-4 py-2 bg-purple-500/20 rounded-full text-purple-400 text-sm mb-6">
+                Module 6
+            </div>
+            <h1 class="text-5xl font-bold mb-6">
+                <span class="gradient-text">Operational Risk</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                Learn about People, Process, and System failures through real case studies including the infamous Barings Bank collapse.
+            </p>
+        </div>
+    </section>
+
+    <!-- People, Process, Systems Framework -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">The Three Pillars of Operational Risk</h2>
+                <p class="text-gray-400 mb-8 text-center">Click on each category to explore common failures and controls.</p>
+                
+                <div class="grid md:grid-cols-3 gap-6 mb-8">
+                    <!-- People -->
+                    <div class="risk-category glass-card p-6 border-2 border-transparent" onclick="showCategory('people')">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-r from-red-500 to-pink-500 flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2 text-red-400">People Risk</h3>
+                        <p class="text-gray-400 text-sm text-center">Human errors, fraud, inadequate training, key person dependency</p>
+                    </div>
+                    
+                    <!-- Process -->
+                    <div class="risk-category glass-card p-6 border-2 border-transparent" onclick="showCategory('process')">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-r from-yellow-500 to-orange-500 flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2 text-yellow-400">Process Risk</h3>
+                        <p class="text-gray-400 text-sm text-center">Inadequate procedures, control failures, documentation gaps</p>
+                    </div>
+                    
+                    <!-- Systems -->
+                    <div class="risk-category glass-card p-6 border-2 border-transparent" onclick="showCategory('systems')">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-center mb-2 text-blue-400">Systems Risk</h3>
+                        <p class="text-gray-400 text-sm text-center">IT failures, cyber attacks, system outages, data breaches</p>
+                    </div>
+                </div>
+                
+                <!-- Category Details -->
+                <div id="categoryDetails" class="bg-black/30 rounded-xl p-6 hidden">
+                    <div id="categoryContent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barings Bank Case Study -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-2 gradient-text text-center">Case Study: Barings Bank Collapse</h2>
+                <p class="text-gray-400 mb-8 text-center">How one rogue trader brought down a 233-year-old bank in 1995</p>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Timeline -->
+                    <div>
+                        <h3 class="font-bold text-xl mb-6 text-red-400">Timeline of Disaster</h3>
+                        <div class="timeline">
+                            <div class="timeline-item" onclick="showTimelineDetail(0)">
+                                <div class="font-bold text-cyan-400">1992</div>
+                                <p class="text-gray-300">Nick Leeson joins Barings Singapore as General Manager of futures trading</p>
+                            </div>
+                            <div class="timeline-item" onclick="showTimelineDetail(1)">
+                                <div class="font-bold text-cyan-400">1992</div>
+                                <p class="text-gray-300">Creates secret "Error Account 88888" to hide trading losses</p>
+                            </div>
+                            <div class="timeline-item" onclick="showTimelineDetail(2)">
+                                <div class="font-bold text-cyan-400">1993-1994</div>
+                                <p class="text-gray-300">Losses accumulate as Leeson doubles down on bad bets</p>
+                            </div>
+                            <div class="timeline-item active" onclick="showTimelineDetail(3)">
+                                <div class="font-bold text-red-400">Jan 17, 1995</div>
+                                <p class="text-gray-300">Kobe earthquake crashes Nikkei index - Leeson's positions collapse</p>
+                            </div>
+                            <div class="timeline-item active" onclick="showTimelineDetail(4)">
+                                <div class="font-bold text-red-400">Feb 23, 1995</div>
+                                <p class="text-gray-300">Leeson flees Singapore. Losses reach £827 million ($1.3 billion)</p>
+                            </div>
+                            <div class="timeline-item active" onclick="showTimelineDetail(5)">
+                                <div class="font-bold text-red-400">Feb 26, 1995</div>
+                                <p class="text-gray-300">Barings Bank declared insolvent. Sold to ING for £1</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- What Went Wrong -->
+                    <div>
+                        <h3 class="font-bold text-xl mb-6 text-yellow-400">What Went Wrong?</h3>
+                        <div class="space-y-4">
+                            <div class="failure-node bg-red-500/20 rounded-xl p-4 border border-red-500/30" onclick="showFailure('segregation')">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-red-500/30 flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-red-400">No Segregation of Duties</h4>
+                                        <p class="text-sm text-gray-400">Leeson controlled both trading AND back-office settlement</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="failure-node bg-yellow-500/20 rounded-xl p-4 border border-yellow-500/30" onclick="showFailure('oversight')">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-yellow-500/30 flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-yellow-400">Weak Management Oversight</h4>
+                                        <p class="text-sm text-gray-400">London HQ didn't understand or question Singapore operations</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="failure-node bg-blue-500/20 rounded-xl p-4 border border-blue-500/30" onclick="showFailure('audit')">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-blue-500/30 flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-blue-400">Failed Internal Audit</h4>
+                                        <p class="text-sm text-gray-400">Auditors flagged risks but recommendations were ignored</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="failure-node bg-purple-500/20 rounded-xl p-4 border border-purple-500/30" onclick="showFailure('limits')">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-lg bg-purple-500/30 flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-purple-400">No Position Limits</h4>
+                                        <p class="text-sm text-gray-400">Leeson built positions worth more than the bank's capital</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Loss Visualization -->
+                <div class="mt-8 bg-black/30 rounded-xl p-6">
+                    <h3 class="font-bold text-lg mb-4">Loss Accumulation (Hidden in Account 88888)</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>End 1992</span>
+                                <span class="text-red-400">£2 million</span>
+                            </div>
+                            <div class="w-full bg-black/50 rounded-full h-6">
+                                <div class="loss-bar bg-gradient-to-r from-red-500 to-red-600 rounded-full" style="width: 0.2%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>End 1993</span>
+                                <span class="text-red-400">£23 million</span>
+                            </div>
+                            <div class="w-full bg-black/50 rounded-full h-6">
+                                <div class="loss-bar bg-gradient-to-r from-red-500 to-red-600 rounded-full" style="width: 2.8%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>End 1994</span>
+                                <span class="text-red-400">£208 million</span>
+                            </div>
+                            <div class="w-full bg-black/50 rounded-full h-6">
+                                <div class="loss-bar bg-gradient-to-r from-red-500 to-red-600 rounded-full" style="width: 25%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Feb 1995 (Final)</span>
+                                <span class="text-red-400 font-bold">£827 million</span>
+                            </div>
+                            <div class="w-full bg-black/50 rounded-full h-6">
+                                <div class="loss-bar bg-gradient-to-r from-red-500 to-red-600 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-center text-gray-400 mt-4">Bank's total capital: £470 million - Losses exceeded capital by £357 million</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Basel II Operational Risk Categories -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text text-center">Basel II: 7 Categories of Operational Risk</h2>
+                <p class="text-gray-400 mb-8 text-center">Banks must track and report losses across these categories.</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-red-500">
+                        <h4 class="font-bold text-red-400 mb-2">Internal Fraud</h4>
+                        <p class="text-xs text-gray-400">Unauthorized trading, theft by employees, intentional misreporting</p>
+                    </div>
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-orange-500">
+                        <h4 class="font-bold text-orange-400 mb-2">External Fraud</h4>
+                        <p class="text-xs text-gray-400">Robbery, forgery, hacking, identity theft, phishing</p>
+                    </div>
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-yellow-500">
+                        <h4 class="font-bold text-yellow-400 mb-2">Employment Practices</h4>
+                        <p class="text-xs text-gray-400">Discrimination, harassment, health & safety violations</p>
+                    </div>
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-green-500">
+                        <h4 class="font-bold text-green-400 mb-2">Clients & Products</h4>
+                        <p class="text-xs text-gray-400">Mis-selling, suitability issues, privacy breaches</p>
+                    </div>
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-cyan-500">
+                        <h4 class="font-bold text-cyan-400 mb-2">Physical Assets</h4>
+                        <p class="text-xs text-gray-400">Natural disasters, terrorism, vandalism</p>
+                    </div>
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-blue-500">
+                        <h4 class="font-bold text-blue-400 mb-2">Business Disruption</h4>
+                        <p class="text-xs text-gray-400">System failures, utility outages, software bugs</p>
+                    </div>
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-purple-500">
+                        <h4 class="font-bold text-purple-400 mb-2">Execution & Process</h4>
+                        <p class="text-xs text-gray-400">Data entry errors, failed settlements, vendor failures</p>
+                    </div>
+                    <div class="bg-black/30 rounded-xl p-4 border-l-4 border-pink-500">
+                        <h4 class="font-bold text-pink-400 mb-2">Example: Barings</h4>
+                        <p class="text-xs text-gray-400">Internal Fraud + Execution & Process Management failures</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Python Code Section -->
+    <section class="py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Python: Operational Risk Assessment</h2>
+                <p class="text-gray-400 mb-6">Tools for tracking, analyzing, and calculating operational risk capital.</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">Risk Event Tracker</h3>
+                        <div class="bg-black/50 rounded-lg p-4 overflow-x-auto">
+                            <pre class="text-sm text-green-400"><code>import pandas as pd
+from datetime import datetime
+from enum import Enum
+
+class RiskCategory(Enum):
+    INTERNAL_FRAUD = "Internal Fraud"
+    EXTERNAL_FRAUD = "External Fraud"
+    EMPLOYMENT = "Employment Practices"
+    CLIENTS_PRODUCTS = "Clients & Products"
+    PHYSICAL_ASSETS = "Physical Assets"
+    BUSINESS_DISRUPTION = "Business Disruption"
+    EXECUTION_PROCESS = "Execution & Process"
+
+class OperationalRiskTracker:
+    """
+    Track and analyze operational risk events
+    """
+    
+    def __init__(self):
+        self.events = []
+    
+    def log_event(self, category, description, loss_amount,
+                  date=None, business_line=None):
+        """Log a new operational risk event"""
+        event = {
+            'id': len(self.events) + 1,
+            'date': date or datetime.now(),
+            'category': category.value,
+            'description': description,
+            'loss_amount': loss_amount,
+            'business_line': business_line or 'Corporate'
+        }
+        self.events.append(event)
+        return event
+    
+    def get_loss_summary(self):
+        """Summarize losses by category"""
+        df = pd.DataFrame(self.events)
+        if df.empty:
+            return pd.DataFrame()
+        
+        summary = df.groupby('category').agg({
+            'loss_amount': ['sum', 'count', 'mean', 'max']
+        }).round(2)
+        summary.columns = ['Total Loss', 'Event Count', 
+                          'Avg Loss', 'Max Loss']
+        return summary.sort_values('Total Loss', ascending=False)
+    
+    def calculate_expected_loss(self, category):
+        """
+        Calculate Expected Loss for a category
+        EL = Frequency × Severity
+        """
+        df = pd.DataFrame(self.events)
+        cat_events = df[df['category'] == category.value]
+        
+        if cat_events.empty:
+            return 0
+        
+        # Annual frequency (assuming 1 year of data)
+        frequency = len(cat_events)
+        # Average severity
+        severity = cat_events['loss_amount'].mean()
+        
+        return frequency * severity
+
+# Example: Track operational risk events
+tracker = OperationalRiskTracker()
+
+# Log some events
+tracker.log_event(
+    RiskCategory.INTERNAL_FRAUD,
+    "Unauthorized trading by employee",
+    5000000,
+    business_line="Trading"
+)
+
+tracker.log_event(
+    RiskCategory.EXTERNAL_FRAUD,
+    "Phishing attack - customer accounts compromised",
+    1200000,
+    business_line="Retail Banking"
+)
+
+tracker.log_event(
+    RiskCategory.BUSINESS_DISRUPTION,
+    "Core banking system outage - 4 hours",
+    800000,
+    business_line="Operations"
+)
+
+tracker.log_event(
+    RiskCategory.EXECUTION_PROCESS,
+    "Failed trade settlement - penalty",
+    150000,
+    business_line="Trading"
+)
+
+print("=== Operational Risk Loss Summary ===")
+print(tracker.get_loss_summary())
+
+print(f"\nExpected Loss (Internal Fraud): Rs {tracker.calculate_expected_loss(RiskCategory.INTERNAL_FRAUD):,.0f}")</code></pre>
+                        </div>
+                        <button onclick="copyCode(this)" class="mt-4 px-4 py-2 text-sm bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all">
+                            Copy Code
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <h3 class="font-bold text-cyan-400 mb-4">Capital Calculation (Basel II)</h3>
+                        <div class="bg-black/50 rounded-lg p-4 overflow-x-auto">
+                            <pre class="text-sm text-green-400"><code>class OperationalRiskCapital:
+    """
+    Calculate Operational Risk Capital under Basel II
+    Three approaches: BIA, SA, AMA
+    """
+    
+    # Beta factors for Standardized Approach
+    BETA_FACTORS = {
+        'corporate_finance': 0.18,
+        'trading_sales': 0.18,
+        'retail_banking': 0.12,
+        'commercial_banking': 0.15,
+        'payment_settlement': 0.18,
+        'agency_services': 0.15,
+        'asset_management': 0.12,
+        'retail_brokerage': 0.12
+    }
+    
+    def basic_indicator_approach(self, gross_income_3yr):
+        """
+        BIA: Capital = 15% of average gross income
+        Simplest approach for smaller banks
+        """
+        avg_income = sum(gross_income_3yr) / len(gross_income_3yr)
+        capital = avg_income * 0.15
+        
+        return {
+            'approach': 'Basic Indicator Approach',
+            'avg_gross_income': avg_income,
+            'alpha_factor': '15%',
+            'capital_required': round(capital, 2)
+        }
+    
+    def standardized_approach(self, business_line_income):
+        """
+        SA: Capital = Sum of (Beta × Gross Income) per business line
+        More risk-sensitive than BIA
+        """
+        total_capital = 0
+        breakdown = []
+        
+        for line, income in business_line_income.items():
+            beta = self.BETA_FACTORS.get(line, 0.15)
+            line_capital = income * beta
+            total_capital += line_capital
+            breakdown.append({
+                'business_line': line,
+                'gross_income': income,
+                'beta': f'{beta*100}%',
+                'capital': round(line_capital, 2)
+            })
+        
+        return {
+            'approach': 'Standardized Approach',
+            'breakdown': breakdown,
+            'total_capital': round(total_capital, 2)
+        }
+    
+    def key_risk_indicators(self, metrics):
+        """
+        Calculate Key Risk Indicators (KRIs)
+        Used for monitoring and early warning
+        """
+        kris = []
+        
+        # Staff turnover KRI
+        if 'staff_turnover' in metrics:
+            turnover = metrics['staff_turnover']
+            status = 'Green' if turnover < 10 else 'Amber' if turnover < 20 else 'Red'
+            kris.append({'kri': 'Staff Turnover', 'value': f'{turnover}%', 'status': status})
+        
+        # System downtime KRI
+        if 'system_downtime_hours' in metrics:
+            downtime = metrics['system_downtime_hours']
+            status = 'Green' if downtime < 4 else 'Amber' if downtime < 12 else 'Red'
+            kris.append({'kri': 'System Downtime', 'value': f'{downtime}h', 'status': status})
+        
+        # Failed transactions KRI
+        if 'failed_transactions_pct' in metrics:
+            failed = metrics['failed_transactions_pct']
+            status = 'Green' if failed < 0.1 else 'Amber' if failed < 0.5 else 'Red'
+            kris.append({'kri': 'Failed Transactions', 'value': f'{failed}%', 'status': status})
+        
+        return kris
+
+# Example usage
+calculator = OperationalRiskCapital()
+
+# BIA Calculation
+gross_income = [500, 550, 600]  # 3 years in Crores
+bia = calculator.basic_indicator_approach(gross_income)
+print("=== Basic Indicator Approach ===")
+print(f"Capital Required: Rs {bia['capital_required']} Cr")
+
+# Standardized Approach
+business_lines = {
+    'retail_banking': 200,
+    'commercial_banking': 150,
+    'trading_sales': 100,
+    'asset_management': 50
+}
+sa = calculator.standardized_approach(business_lines)
+print(f"\n=== Standardized Approach ===")
+print(f"Total Capital: Rs {sa['total_capital']} Cr")
+
+# KRI Dashboard
+metrics = {
+    'staff_turnover': 15,
+    'system_downtime_hours': 6,
+    'failed_transactions_pct': 0.3
+}
+kris = calculator.key_risk_indicators(metrics)
+print("\n=== Key Risk Indicators ===")
+for kri in kris:
+    print(f"{kri['kri']}: {kri['value']} ({kri['status']})")</code></pre>
+                        </div>
+                        <button onclick="copyCode(this)" class="mt-4 px-4 py-2 text-sm bg-cyan-500/20 text-cyan-400 rounded-lg hover:bg-cyan-500/30 transition-all">
+                            Copy Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary & Navigation -->
+    <section class="py-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-card p-8">
+                <h2 class="text-3xl font-bold mb-6 gradient-text">Chapter Summary</h2>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">1</div>
+                        <p class="text-gray-300"><strong class="text-white">Operational Risk</strong> arises from People, Process, and System failures - plus external events.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">2</div>
+                        <p class="text-gray-300"><strong class="text-white">Barings Bank</strong> collapsed due to lack of segregation of duties, weak oversight, and ignored audit warnings.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">3</div>
+                        <p class="text-gray-300"><strong class="text-white">Basel II</strong> defines 7 categories of operational risk that banks must track and report.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center flex-shrink-0">4</div>
+                        <p class="text-gray-300"><strong class="text-white">Key controls</strong> include segregation of duties, position limits, independent oversight, and strong audit functions.</p>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center pt-6 border-t border-white/10">
+                    <a href="../chapter5-interest-liquidity/index.html" class="px-6 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition-all">
+                        Previous: Interest Rate & Liquidity
+                    </a>
+                    <a href="../chapter7-insurance-principles/index.html" class="px-6 py-3 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg font-semibold hover:shadow-lg transition-all">
+                        Next: Insurance Principles
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-white/10">
+        <div class="max-w-6xl mx-auto text-center text-gray-500">
+            <p>Financial Risk Masterclass | Based on Paper 20B</p>
+        </div>
+    </footer>
+
+    <script>
+        // Category Data
+        const categoryData = {
+            people: {
+                title: 'People Risk',
+                color: 'text-red-400',
+                failures: [
+                    { name: 'Human Error', desc: 'Data entry mistakes, calculation errors, miscommunication' },
+                    { name: 'Fraud', desc: 'Unauthorized trading, embezzlement, falsification of records' },
+                    { name: 'Inadequate Training', desc: 'Staff not equipped to handle complex products or situations' },
+                    { name: 'Key Person Dependency', desc: 'Critical knowledge held by few individuals' }
+                ],
+                controls: [
+                    'Background checks and vetting',
+                    'Mandatory leave policies',
+                    'Dual authorization for large transactions',
+                    'Regular training and certification',
+                    'Succession planning'
+                ]
+            },
+            process: {
+                title: 'Process Risk',
+                color: 'text-yellow-400',
+                failures: [
+                    { name: 'Inadequate Procedures', desc: 'Missing or outdated standard operating procedures' },
+                    { name: 'Control Failures', desc: 'Reconciliation gaps, approval bypasses' },
+                    { name: 'Documentation Gaps', desc: 'Incomplete records, missing audit trails' },
+                    { name: 'Vendor Management', desc: 'Third-party failures, outsourcing risks' }
+                ],
+                controls: [
+                    'Documented procedures with version control',
+                    'Regular process reviews and updates',
+                    'Maker-checker controls',
+                    'Independent reconciliation',
+                    'Vendor due diligence and monitoring'
+                ]
+            },
+            systems: {
+                title: 'Systems Risk',
+                color: 'text-blue-400',
+                failures: [
+                    { name: 'IT Failures', desc: 'Hardware crashes, software bugs, network outages' },
+                    { name: 'Cyber Attacks', desc: 'Hacking, ransomware, DDoS attacks' },
+                    { name: 'Data Breaches', desc: 'Unauthorized access to sensitive information' },
+                    { name: 'Integration Issues', desc: 'System incompatibility, data migration errors' }
+                ],
+                controls: [
+                    'Disaster recovery and business continuity plans',
+                    'Regular security testing and patching',
+                    'Data encryption and access controls',
+                    'System redundancy and failover',
+                    'Incident response procedures'
+                ]
+            }
+        };
+        
+        function showCategory(category) {
+            const data = categoryData[category];
+            const details = document.getElementById('categoryDetails');
+            const content = document.getElementById('categoryContent');
+            
+            // Remove active class from all categories
+            document.querySelectorAll('.risk-category').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            details.classList.remove('hidden');
+            
+            content.innerHTML = `
+                <h3 class="text-2xl font-bold mb-4 ${data.color}">${data.title}</h3>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-white mb-3">Common Failures</h4>
+                        <div class="space-y-3">
+                            ${data.failures.map(f => `
+                                <div class="bg-black/30 rounded-lg p-3">
+                                    <p class="font-bold text-sm">${f.name}</p>
+                                    <p class="text-xs text-gray-400">${f.desc}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white mb-3">Key Controls</h4>
+                        <ul class="space-y-2">
+                            ${data.controls.map(c => `
+                                <li class="flex items-center gap-2 text-sm text-gray-300">
+                                    <svg class="w-4 h-4 text-green-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    ${c}
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            gsap.from(content, { opacity: 0, y: 20, duration: 0.5 });
+        }
+        
+        // Timeline details
+        const timelineDetails = [
+            'Nick Leeson, age 25, was sent to Singapore to set up futures trading operations. He had no formal trading qualifications.',
+            'Leeson created a secret account (88888) to hide trading losses. This account was supposed to be for client errors but became his personal loss dump.',
+            'Instead of cutting losses, Leeson doubled down on his positions, hoping the market would turn. Classic gambler\'s fallacy.',
+            'The Kobe earthquake on January 17, 1995 caused the Nikkei to plunge. Leeson had bet it would rise. Losses exploded.',
+            'Leeson fled Singapore on February 23. He was later arrested in Germany and extradited to Singapore, serving 6.5 years in prison.',
+            'Barings, founded in 1762 and banker to the Queen, was sold to ING for just £1. 1,200 employees lost their jobs.'
+        ];
+        
+        function showTimelineDetail(index) {
+            alert(timelineDetails[index]);
+        }
+        
+        // Failure details
+        const failureDetails = {
+            segregation: 'Leeson was both the front-office trader AND the back-office settlement manager. He could make trades and then hide the results. This is a fundamental control failure - the person who executes transactions should never be the same person who records them.',
+            oversight: 'London management didn\'t understand derivatives trading. When Leeson reported huge profits, they didn\'t question how. They sent £742 million to Singapore without proper verification.',
+            audit: 'Internal audit identified the lack of segregation as a risk in 1994. The report was filed and forgotten. External auditors also missed the hidden account.',
+            limits: 'Leeson\'s positions grew to represent 40% of the entire Nikkei futures market. There were no position limits or risk controls to prevent this concentration.'
+        };
+        
+        function showFailure(type) {
+            alert(failureDetails[type]);
+        }
+        
+        // Copy Code
+        function copyCode(button) {
+            const codeBlock = button.previousElementSibling.querySelector('code');
+            navigator.clipboard.writeText(codeBlock.textContent).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => button.textContent = 'Copy Code', 2000);
+            });
+        }
+        
+        // GSAP Animations
+        gsap.from('.glass-card', {
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: 'power2.out'
+        });
+        
+        gsap.from('.timeline-item', {
+            x: -50,
+            opacity: 0,
+            duration: 0.5,
+            stagger: 0.1,
+            ease: 'power2.out',
+            delay: 0.5
+        });
+    </script>
+</body>
+</html>

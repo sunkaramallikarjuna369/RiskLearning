@@ -389,37 +389,39 @@
         </div>
     </footer>
 
-    <script>
-        // GSAP Animations
-        gsap.from('.glass-card', {
-            y: 50,
-            opacity: 0,
-            duration: 0.8,
-            stagger: 0.1,
-            ease: 'power2.out',
-            scrollTrigger: {
-                trigger: '#chapters',
-                start: 'top 80%'
-            }
-        });
+        <script>
+            // Ensure all cards are visible immediately
+            gsap.set('.glass-card', { opacity: 1, y: 0 });
+            gsap.set('.module-icon', { scale: 1 });
         
-        gsap.from('.module-icon', {
-            scale: 0,
-            duration: 0.5,
-            stagger: 0.1,
-            ease: 'back.out(1.7)',
-            delay: 0.3
-        });
+            // GSAP Animations - animate on page load
+            gsap.from('.glass-card', {
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.1,
+                ease: 'power2.out',
+                clearProps: 'all'
+            });
         
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
+            gsap.from('.module-icon', {
+                scale: 0,
+                duration: 0.5,
+                stagger: 0.1,
+                ease: 'back.out(1.7)',
+                delay: 0.3,
+                clearProps: 'all'
+            });
+        
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
                 });
             });
-        });
-    </script>
+        </script>
 </body>
 </html>

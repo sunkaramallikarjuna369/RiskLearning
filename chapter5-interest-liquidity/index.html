@@ -870,13 +870,15 @@ print(f"Stressed LCR: {stress['stressed_lcr']}%")</code></pre>
         updateLCR();
         updateNSFR();
         
-        // GSAP Animations
+        // GSAP Animations - animate all glass cards immediately
+        gsap.set('.glass-card', { opacity: 1, y: 0 });
         gsap.from('.glass-card', {
             y: 50,
             opacity: 0,
             duration: 0.8,
             stagger: 0.2,
-            ease: 'power2.out'
+            ease: 'power2.out',
+            clearProps: 'all'
         });
     </script>
 </body>
